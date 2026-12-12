@@ -1,0 +1,1829 @@
+{
+  "base": "GR-02",
+  "edit": "the runner claims platform_fault/run_deadline without the record",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "d7b23242-0835-43a9-a6c1-64aa6b8129d1",
+      "seq": 42
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-34",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/manifest/chain_head/chain_sha256",
+      "value": "fac9b734bc1e00d7b06dcfc06080c9cbc55228884836417050c22e1bf2eadb23"
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/chain_head/seq",
+      "value": 53
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/finished_at",
+      "value": "2026-10-08T13:00:05.021000Z"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/body",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/call_id",
+      "value": "c0010"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/cut_ns"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/elapsed_seconds"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/in_flight"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/op",
+      "value": "delete"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/params",
+      "value": {
+        "reason": "deleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/request_id",
+      "value": "close:2cd63c4a-38be-4906-ade4-9d0828a0bd98"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/sandbox_id",
+      "value": "2cd63c4a-38be-4906-ade4-9d0828a0bd98"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/signal_received_ns"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/source"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/trial_id",
+      "value": "ta"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/mono_end_ns",
+      "value": 3606007000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/mono_start_ns",
+      "value": 3606007000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/op",
+      "value": "sandbox_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/wall_time",
+      "value": "2026-10-08T13:00:05.007000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/signature",
+      "value": "PVLvHWzajRn64aP1AthahzRfXiBWsz4TO32TaW66j5q5mYUQt3hnbpzOIi+4SEJH+EVdUSbKW/spQ4KCtTNrDQ=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/records",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/result_sha256",
+      "value": "f4fdef5db4fc95e7d2643ed430344546dfb284ad0ce165bbd7c83682ba1374fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/mono_end_ns",
+      "value": 3606008000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/mono_start_ns",
+      "value": 3606008000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/prev_sha256",
+      "value": "b766e66e039909472ea7a8cfdad466c52b576b24077e0f26290dff7e0ad7fb62"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/wall_time",
+      "value": "2026-10-08T13:00:05.008000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/signature",
+      "value": "YqGllBAO5x6Ng7CvJWsB3AD5g07tL63SAZt76yqW0z/GxaBXqoMJmeer31elbi5rI/WpG8TkocyOHmqEKRYbCw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/class",
+      "value": "platform_fault"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/detail_codes",
+      "value": [
+        "run_deadline"
+      ]
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/http_status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/records"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/data/result_sha256",
+      "value": "883e9140ff83390afbbee4001b43988b533fa4779952df66dddcf6111109b258"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/reward_micros",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/sandbox_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/trial_id",
+      "value": "ta"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/mono_end_ns",
+      "value": 3606009000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/mono_start_ns",
+      "value": 3606009000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/op",
+      "value": "trial_result"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/prev_sha256",
+      "value": "740546d6c1ca8f4684227f2fc06643cd059e824ff0371fd22c3c324e68bab561"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/wall_time",
+      "value": "2026-10-08T13:00:05.009000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/signature",
+      "value": "wC7x88qrQLEP2fU89IM46uuX6UuW3x9lTo1sj52B/xN9F3yNj2g+vU7wx/l2gj0IBdn6JLY9OgROm6wnrEKACw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/attempt"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/class"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/conn_id",
+      "value": 7
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/detail_codes"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/result_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/reward_micros"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/mono_end_ns",
+      "value": 3606010000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/mono_start_ns",
+      "value": 3606010000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/prev_sha256",
+      "value": "c5bd7d88d38473a97e77c63a82a34c46f91cb574597aae2627c8bab54936f8ec"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/wall_time",
+      "value": "2026-10-08T13:00:05.010000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/signature",
+      "value": "4fJWcbmuuagGhgzDQReBaXv9oSjDHt/28v5Ng9QFwenz1EBBbmLHp9+8rPFws+ZShKktwYlwRAuPS6Z1JyDYDA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/44/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/44/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/44/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/mono_end_ns",
+      "value": 3606011000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/mono_start_ns",
+      "value": 3606011000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/prev_sha256",
+      "value": "1e2ef20871a20653ad6df7965ed4262d810f01f1c8fb79dcd5a15ab95e6f8ec5"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/wall_time",
+      "value": "2026-10-08T13:00:05.011000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/signature",
+      "value": "usC/W8fRW6iE+dxG3bzg4Vl7v2xQi6WNFJElBcH70WyeDTOO2hSnFf0LHb+JMpLvcHI14VQGkpmFoT04DNRRAA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/body_sha256",
+      "value": "883e9140ff83390afbbee4001b43988b533fa4779952df66dddcf6111109b258"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/call_id",
+      "value": "c0011"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/route",
+      "value": "result"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/trial_id",
+      "value": "ta"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/mono_end_ns",
+      "value": 3606012000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/mono_start_ns",
+      "value": 3606012000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/prev_sha256",
+      "value": "22ff5b67194cfcdfce49e847e4fdec7eda7ded11d6ee2fb098fbf7ea6c273bc0"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/wall_time",
+      "value": "2026-10-08T13:00:05.012000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/signature",
+      "value": "CL38VrHFu5fPfk0YVKUueLZAD1OB2t3tWGL/9VrhaHl8DTeTCJSMAbnVjghfV0wX3wzCjJfdO41kCGYSU4J8Ag=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/46/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/46/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/mono_end_ns",
+      "value": 3606013000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/mono_start_ns",
+      "value": 3606013000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/prev_sha256",
+      "value": "0bf9d9a5a217830dc78ec7604ae38423bcb219560103c89b423a63370cf4a223"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/wall_time",
+      "value": "2026-10-08T13:00:05.013000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/signature",
+      "value": "eAHGVrK0w/zVklF2CUP76mhj0iFrdHRtnT2iAooJ8H4i9ow8GdRqASJm5YLUA5xdLTXJquCSY6BJQRGU2qSeDg=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/body",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/data/call_id",
+      "value": "c0012"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/op",
+      "value": "delete"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/params",
+      "value": {
+        "reason": "deleted"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/request_id",
+      "value": "close:5f8eac99-f3d4-4690-bfff-ed3c86345ac7"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/sandbox_id",
+      "value": "5f8eac99-f3d4-4690-bfff-ed3c86345ac7"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47/record/data/status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/trial_id",
+      "value": "tb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/mono_end_ns",
+      "value": 3606014000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/mono_start_ns",
+      "value": 3606014000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/op",
+      "value": "sandbox_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/prev_sha256",
+      "value": "b6edaa2a02106b443c934b28bb7c6bbf08a40031e734f71064bd6ce898fc3445"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/wall_time",
+      "value": "2026-10-08T13:00:05.014000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/signature",
+      "value": "hETF/rvTPUcrAEwAGBnPzwFutPfkbQp3KTcw6mgGz8pCtLlPXcQvCu4z6mARlSzxhJZOJ0qxWBJCCDcGKHwICA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/records",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/result_sha256",
+      "value": "f4fdef5db4fc95e7d2643ed430344546dfb284ad0ce165bbd7c83682ba1374fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/48/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/mono_end_ns",
+      "value": 3606015000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/mono_start_ns",
+      "value": 3606015000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/prev_sha256",
+      "value": "c4f1565ff6ddd39ed3d13991cd733143d3447032b459cf02b5ff3c036d9d41e4"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/wall_time",
+      "value": "2026-10-08T13:00:05.015000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/signature",
+      "value": "yD/AK+j8nhooeVWHLBILW6qxpDzVs7hhyDGRRMFMHjqqERZQv4OEKavPuS1WfjhbHnAqXhWMq9XZeSDXxrNrAw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/49/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/49/record/data/class",
+      "value": "platform_fault"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/49/record/data/detail_codes",
+      "value": [
+        "run_deadline"
+      ]
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/http_status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/records"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/data/result_sha256",
+      "value": "6de4d06f489a7eee6a7a129e730bfe2e6d072d7102689a7bd105ca915925b9d8"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/49/record/data/reward_micros",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/sandbox_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/49/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/49/record/data/trial_id",
+      "value": "tb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/mono_end_ns",
+      "value": 3606016000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/mono_start_ns",
+      "value": 3606016000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/op",
+      "value": "trial_result"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/prev_sha256",
+      "value": "fdafde33795dfe8ab429a0c50e9672753b97fd170ea059b5ed6af37bfffdbf92"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/record/wall_time",
+      "value": "2026-10-08T13:00:05.016000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/49/signature",
+      "value": "Bl0gRD662abB+nqS71GNuS1CNudb/mgdfll9U+baPcWrQDZsnAmH6rtl6tDydEu9rwxHaSsBXwWhLZwE4VuABg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/attempt"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/class"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/50/record/data/conn_id",
+      "value": 8
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/50/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/detail_codes"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/50/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/result_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/reward_micros"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/50/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/50/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/mono_end_ns",
+      "value": 3606017000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/mono_start_ns",
+      "value": 3606017000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/prev_sha256",
+      "value": "ec0d819a607896ac3ec9d14693e57a6aae3ffc405c373c632a7417026f7b46a7"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/record/wall_time",
+      "value": "2026-10-08T13:00:05.017000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/50/signature",
+      "value": "7ZV7rWCGqDFtQ4jPbYdiVwzWFltXru+5bFuQhEsSJ5YwxLqtUNnNuY+W37iHhE5Ej9jZ6fvNat//hu2RU6NAAw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/51/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/51/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/51/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/51/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/51/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/51/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/mono_end_ns",
+      "value": 3606018000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/mono_start_ns",
+      "value": 3606018000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/prev_sha256",
+      "value": "bd639e77d9290797807955c67db40457c7ea311dbd842863acd05a30cf6460ab"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/record/wall_time",
+      "value": "2026-10-08T13:00:05.018000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/51/signature",
+      "value": "9tf6TgyjPsnkAGyr+ovHZKr7fcW+9QAHvBG8fcZS4t3OOE+E6ReQ/tCLbzG36Oo8+UQ3RO+revoKcwNAketuBA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/52/record/data/body_sha256",
+      "value": "6de4d06f489a7eee6a7a129e730bfe2e6d072d7102689a7bd105ca915925b9d8"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/52/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/52/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/52/record/data/call_id",
+      "value": "c0013"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/52/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/52/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/52/record/data/route",
+      "value": "result"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/52/record/data/trial_id",
+      "value": "tb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/mono_end_ns",
+      "value": 3606019000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/mono_start_ns",
+      "value": 3606019000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/prev_sha256",
+      "value": "69dd4cbe77e71fa0535ca4dee46bb4f73354e902e76d9584ceaa2041c311c09f"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/record/wall_time",
+      "value": "2026-10-08T13:00:05.019000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/52/signature",
+      "value": "XWbbQ3huOWvsjDeXuUTFDii6mvE1HqF0lE0PseTO8Lt5HKJq5VSah4O1VEiVERzMgCg921MBQQSgHumeQaDECA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/53/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/53/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/53/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/53/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/53/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/record/mono_end_ns",
+      "value": 3606020000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/record/mono_start_ns",
+      "value": 3606020000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/record/prev_sha256",
+      "value": "7c4b5d260ca017b4d43c53c7e9c5f4430c053e4264d546ee6222bd43a4cb25dd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/record/wall_time",
+      "value": "2026-10-08T13:00:05.020000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/53/signature",
+      "value": "scAHg+yH1Iu5j5hE+7jgbf1UaoIQpOXNUlzQ9kYNLCOwid8dgyL6g0XaKoJiJocaCWYHa6ZP+VD6sJF8Zmq6Aw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/54/record/data/call_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/54/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/54/record/data/manifest_sha256",
+      "value": "0d6a3cc8476823292a5ffa9135f3402b75113854b902afc06bb90d8261bb4896"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/54/record/data/run_id",
+      "value": "run-gr-02"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/data/status",
+      "value": "failed"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/mono_end_ns",
+      "value": 3606021000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/mono_start_ns",
+      "value": 3606021000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/op",
+      "value": "run_finish"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/prev_sha256",
+      "value": "fac9b734bc1e00d7b06dcfc06080c9cbc55228884836417050c22e1bf2eadb23"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/record/wall_time",
+      "value": "2026-10-08T13:00:05.021000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/54/signature",
+      "value": "Sv/wEalhMxbrtC9E8hipEq1T1Vey7NjskpSVyXyJmowrC0A/MMiUCWVU7e+++NjFQOZ0+sFkCknHCUl/xsenBw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/55/record/data/conn_id",
+      "value": 9
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/55/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/55/record/data/manifest_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/55/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/55/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/55/record/data/run_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/55/record/data/status"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/mono_end_ns",
+      "value": 3606022000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/mono_start_ns",
+      "value": 3606022000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/prev_sha256",
+      "value": "8437530a70299d04d36c4cae854b5884b550d3d5486ee63741d9929b6bb8c2fe"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/wall_time",
+      "value": "2026-10-08T13:00:05.022000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/signature",
+      "value": "fSNMjeGUqNUxBD1LgBPTs1/wWF5unZJyZgzLU/tyRpx7aO/uTZtWtikbliJ3Hq+bRPkSBqQW65lwHd9ctU4oBw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/56/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/56/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/56/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/56/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/56/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/56/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/mono_end_ns",
+      "value": 3606023000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/mono_start_ns",
+      "value": 3606023000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/prev_sha256",
+      "value": "84e58fc6676aee008ea28122601b037f4de8856d1333d86b25ca6928b235c4b1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/wall_time",
+      "value": "2026-10-08T13:00:05.023000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/signature",
+      "value": "sMF0+GtpF2mh61SBas5v5xJx+nlf5OkZqg2wZJMt5dDvirsLRR0eG9cNv3ZnYze+YK5+vfG5H2YKaLVx30j5Bw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/57/record/data/body_sha256",
+      "value": "53f2c691602f573c1c019dc941037c3a73ef5b3d807ad1c4aebbd0c932bd4e9a"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/57/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/57/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/57/record/data/call_id",
+      "value": "c0014"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/57/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/57/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/57/record/data/route",
+      "value": "finish"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/57/record/data/trial_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/mono_end_ns",
+      "value": 3606024000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/mono_start_ns",
+      "value": 3606024000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/prev_sha256",
+      "value": "ead5a9a809550ccef3ef40bd4da3226e9c2fa6917b6a116f4f5d1a7e7187f5fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/wall_time",
+      "value": "2026-10-08T13:00:05.024000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/signature",
+      "value": "JDIBdM4XcqVQX7p7Jp7jQh+Zpa4ufCH1DJAOTEQDrZjKpZObZfD+gahFfSv4dwDuh49T42oagOuXOuTQBXb4Dg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/58/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/58/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/58/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/58/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/58/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/mono_end_ns",
+      "value": 3606025000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/mono_start_ns",
+      "value": 3606025000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/prev_sha256",
+      "value": "c1692e0d5b074c87f16b5f518e01a5c759e9c7361b75736567ca0014d26fa3b0"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/wall_time",
+      "value": "2026-10-08T13:00:05.025000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/signature",
+      "value": "jX84xsZVOgOMniD1A0ps2hNN3dIdelfGz9/D8dzIbzym0okHoWE3lEfW5+uUHngpMaKMf9KvJSPm9OWVv65eDA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/59/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/59/record/data/cause",
+      "value": "exited"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/59/record/data/exit_code",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/59/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/59/record/data/oom_kill",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/59/record/data/status"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/mono_end_ns",
+      "value": 3606026000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/mono_start_ns",
+      "value": 3606026000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/op",
+      "value": "runner_exit"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/prev_sha256",
+      "value": "4d7dcf26c572590af745a04e99c5d478ebaa7c2e4f0bcbff66309f77a8015371"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/wall_time",
+      "value": "2026-10-08T13:00:05.026000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/signature",
+      "value": "b5cW20g/BxgeACwG0+gBDe9s5CdvtHzhLIsHFhSTM3uw7qWJUTjeV1mP4PFxX0hn6C7nJDuvk7Q5tb5RG8NMDw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/60/record/data/cause"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/60/record/data/exit_code"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/60/record/data/oom_kill"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/60/record/data/reason",
+      "value": "runner_exited"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/mono_end_ns",
+      "value": 3606027000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/mono_start_ns",
+      "value": 3606027000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/prev_sha256",
+      "value": "3edc76a7910cf6d7ce0acff6a67b7bb9200f4aa356820caa972a6ca15571e20c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/request_id",
+      "value": "self:d7b23242-0835-43a9-a6c1-64aa6b8129d1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/wall_time",
+      "value": "2026-10-08T13:00:05.027000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/signature",
+      "value": "riGkF4MkzWfN0xOgSiRSUjEcZVFqBBn57dPCgSZ+SRL4w8kXgBcIy5siLlY9TrrdV/BLTP9pWaIiChJfYDTDDg=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/accepted",
+      "value": 9
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/denied",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/denied_total",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/icmp_drops",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/61/record/data/reason"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/61/record/data/udp_drops",
+      "value": 0
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/mono_end_ns",
+      "value": 3606028000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/mono_start_ns",
+      "value": 3606028000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/op",
+      "value": "egress_summary"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/prev_sha256",
+      "value": "13b08b46da52c4cf990f4ff75abebe558086c32479e7e159743f2a4f51ca7bbb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/request_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/wall_time",
+      "value": "2026-10-08T13:00:05.028000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/signature",
+      "value": "V5dhcUP/Yfbe5LyspUZcSq4hbKQJRsQDb47cXUhgnOIXCghPKq1thPW0LMFU0Xw4DZ2XznpWOB0kEMZpUBmuCg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/accepted"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/denied"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/denied_total"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/62/record/data/dot_failures",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/62/record/data/fenced",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/icmp_drops"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/phase"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/62/record/data/restarts",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/62/record/data/udp_drops"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/mono_end_ns",
+      "value": 3606029000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/mono_start_ns",
+      "value": 3606029000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/op",
+      "value": "egress_health"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/prev_sha256",
+      "value": "813a2015b3fe0064d4e3c3ab4c9e35a5e0c0624c7e5fd9e87d4496b66f398e2e"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/wall_time",
+      "value": "2026-10-08T13:00:05.029000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/signature",
+      "value": "li9/Na9bKs7ALp9T9X5YutCU+my/vT0hhD+eI0XwzZrkq/cwMF75s5M1aTDM1eo0/QieiN75XLfHpj8pvvs6CA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/63/record/data/dot_failures"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/egress",
+      "value": {
+        "accepted": 9,
+        "denied_total": 0,
+        "icmp_drops": 0,
+        "udp_drops": 0
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/63/record/data/fenced"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/head_sha256",
+      "value": "19f1be355aebc7b2713932f105af06c9aeeb49160ff11b26a496bc1a8fb1c87c"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/reason",
+      "value": "runner_exited"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/records",
+      "value": 63
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/63/record/data/restarts"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/unknown_outcomes",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/63/record/data/work_events",
+      "value": {
+        "enospc": 0,
+        "oom_kill": 0,
+        "pids_max": 0
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/mono_end_ns",
+      "value": 3606030000500
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/mono_start_ns",
+      "value": 3606030000000
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/prev_sha256",
+      "value": "19f1be355aebc7b2713932f105af06c9aeeb49160ff11b26a496bc1a8fb1c87c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/request_id",
+      "value": "self:d7b23242-0835-43a9-a6c1-64aa6b8129d1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/wall_time",
+      "value": "2026-10-08T13:00:05.030000Z"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/signature",
+      "value": "Zkx95VxKR4FlD0M+ga8uXrHlz+H8oL+TYQaiYs1734vlkbQoLYth5vIo7zGpC0s7VbhQpjBB8H6pTTeuctYwAQ=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/64"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A cut claim with no run_deadline record"
+}

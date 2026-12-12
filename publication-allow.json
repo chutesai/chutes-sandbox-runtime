@@ -1,0 +1,222 @@
+{
+ "schema": "chutes.publication-allow.v1",
+ "entries": [
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/sandboxd/test_openshell_runner.py",
+   "reason": "A relay_call protocol id the module maps from a /v1/messages call",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/sandboxd/test_openshell_runner.py",
+   "reason": "An installed agent id a variant run's run_open signs; the module admits a run by it",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_chain_walk.py",
+   "reason": "An installed agent id a run_open record signs; the chain walk checks it against the run spec",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_credential_release.py",
+   "reason": "The relay credential variable an installed agent CLI reads, which the credential release places",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "label",
+   "path": "tests/unit/sandbox/test_openshell_capture_readback.py",
+   "reason": "The sandbox gateway's own log text for a protocol-layer tunnel cut, which the module matches verbatim",
+   "rule": "program-code",
+   "sha256": "031b52ffd3cdb68797252799e42588772700c8d8ba43b644d074a2feba14fb9e"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_openshell_hosted_relay.py",
+   "reason": "An installed agent id the hosted policy, relay profile and fence are built and digested for",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_openshell_hosted_relay.py",
+   "reason": "An installed agent id the hosted policy is built for (its policy equals the other agent's for an empty allow list)",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_openshell_hosted_relay.py",
+   "reason": "A relay_call protocol id the module maps from a /v1/messages call",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_openshell_start.py",
+   "reason": "An installed agent id of a hosted variant start's agent block",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_openshell_start.py",
+   "reason": "An installed agent id of a hosted variant start's agent block (the second agent)",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "label",
+   "path": "tests/unit/sandbox/test_record_v5.py",
+   "reason": "The sandbox gateway's own log text for a protocol-layer tunnel cut, which the module matches verbatim",
+   "rule": "program-code",
+   "sha256": "031b52ffd3cdb68797252799e42588772700c8d8ba43b644d074a2feba14fb9e"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_runner_records.py",
+   "reason": "A run spec v5 agent id, which an earlier record schema's run_open refuses as unknown",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_shared_gvisor_relay.py",
+   "reason": "An installed agent CLI's executable path in the measured variant image, which the hosted policy's binary rules name",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_shared_gvisor_relay.py",
+   "reason": "An installed agent CLI's executable path in the measured variant image, which the hosted policy's binary rules name",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_shared_run_spec_v5.py",
+   "reason": "A run spec v5 agent id (RUN_AGENTS_V5), and a harness that does not take it",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/unit/sandbox/test_shared_run_spec_v5.py",
+   "reason": "A run spec v5 agent id (RUN_AGENTS_V5)",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/openshell_policy.py",
+   "reason": "Code: an installed agent id (INSTALLED_AGENTS, AGENT_BINARIES and RELAY_CREDENTIALS keys; a variant run signs it as run_open.agent) and its executable's path in the variant image, which the run-relay profile's binary rule names; another value changes the signed policy and profile digests",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/openshell_policy.py",
+   "reason": "Code: an installed agent CLI's executable path in the variant image (its package directory) and the credential variable that CLI reads, where the gateway places the relay token; the policy's binary rule and the relay placement name them exactly",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/openshell_policy.py",
+   "reason": "Code: an installed agent id (INSTALLED_AGENTS, HARNESS_LABELS, AGENT_BINARIES and RELAY_CREDENTIALS keys; signed as run_open.agent) and its executable's path in the variant image",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/sandbox_session.py",
+   "reason": "Code: RUN_AGENTS_V5, the agent ids a run spec v4 and a variant runner chain sign (run_open.agent); another value refuses every recorded variant run of that agent",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/sandbox_session.py",
+   "reason": "Code: RELAY_PROTOCOLS, the relay's wire-protocol id for POST /v1/messages that every relay_call record signs; another value refuses every recorded relay call on that path",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/sandbox_session.py",
+   "reason": "Code: RUN_AGENTS_V5, the agent ids a run spec v4 and a variant runner chain sign (run_open.agent); another value refuses every recorded variant run of the second agent",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "label",
+   "path": "src/chutes-sandbox-common/chutes_sandbox_common/sandbox_session.py",
+   "reason": "Code: _CUT_MESSAGE, the sandbox gateway's own log text for a protocol-layer tunnel cut, matched verbatim to label cut decisions; another value stops recognising its cut events",
+   "rule": "program-code",
+   "sha256": "031b52ffd3cdb68797252799e42588772700c8d8ba43b644d074a2feba14fb9e"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_openshell_compiler_v1.json",
+   "reason": "Data: the shared compiler vectors' expected outputs for a hosted agent's policy and profile (its executable path, agent id and digests), the module's values; the consumers run their byte copies against these exact outputs",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_openshell_compiler_v1.json",
+   "reason": "Data: the compiler vectors' expected binary rule path and credential variable of an installed agent, the module's values (AGENT_BINARIES, RELAY_CREDENTIALS)",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_openshell_compiler_v1.json",
+   "reason": "Data: the compiler vectors' agent id (case agents, the profile digest map key) and binary path of an installed agent, the module's values",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_v5_vectors.py",
+   "reason": "Data: the variant session vectors' run-relay profile and hosted chain use an installed agent CLI's executable path and credential variable, the values the module's readback and decision checks compare",
+   "rule": "ai",
+   "sha256": "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_v5_vectors.py",
+   "reason": "Data: the variant session vectors name an installed agent's executable path, the value the module's readback and decision checks compare",
+   "rule": "ai",
+   "sha256": "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_v5_vectors.py",
+   "reason": "Data: the run spec v7 vectors' installed agent id (VARIANT_AGENT), a value of RUN_AGENTS_V5 that the variant spec and its runner's run_open sign",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "ai",
+   "path": "tests/fixtures/sandbox_run_spec_vectors_v1.json",
+   "reason": "Data: the stored run spec v7 vector's installed agent id (the spec's agent), the module's value (RUN_AGENTS_V5)",
+   "rule": "ai",
+   "sha256": "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93"
+  },
+  {
+   "category": "label",
+   "path": "tests/fixtures/sandbox_pin_set_v1.json",
+   "reason": "Data: the frozen pin set v1 vector's TD identity statement, the exact text every released pin set v1 to v11 carries and that the API and the client compare verbatim for those versions; later versions use the new statement. Changing it here fails both verifiers' v1 parsing",
+   "rule": "program-code",
+   "sha256": "a149e84bc8b8e13e89f78c5ce4287eb27d73764d88b3d41056cc469e5dba4cf0"
+  }
+ ]
+}

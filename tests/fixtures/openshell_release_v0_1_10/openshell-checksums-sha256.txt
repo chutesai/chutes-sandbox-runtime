@@ -1,0 +1,14 @@
+2467a09d839bb9af43bf1d649d72e77e596578cbd8e567b6e55a0c504c222f5f  openshell-x86_64-unknown-linux-musl.tar.gz
+a6ad4833ca22a077d844e8405eae4092b32c9ae1e53b1b2151d77374117ff4c0  openshell-aarch64-unknown-linux-musl.tar.gz
+52ec0b11a183e69086d048c1dfd921a424e2c23617647d9df3e5938df3bf3caa  openshell-aarch64-apple-darwin.tar.gz
+0518338eb001ea8592c2700d657a2bdd73b2849e9f1ef63ca211b2e205585e67  openshell-driver-vm-x86_64-unknown-linux-gnu.tar.gz
+dc48a397fd73fe894af87e0127a543e837793dbad903644634d52797faa45ca5  openshell-driver-vm-aarch64-unknown-linux-gnu.tar.gz
+509c68527483cedf6d4fc2459ad849b161b4630fde2dbde3aaa16bfbf9bfe563  openshell-driver-vm-aarch64-apple-darwin.tar.gz
+a0aac37b56683ba249cb281fcc99edbedc847381e1ae607e0d49b5cb7415a2db  openshell_0.1.10-1_amd64.deb
+6df9429e13ac5a66569bb8a2e87de0e093a4a111cfbcb2217c08e445e81e8ea5  openshell_0.1.10-1_arm64.deb
+6dd1a5328d5f2ddc6043cea6dfbfca1fd04a740d2d5c5c5eba47d8dd79ba15b3  openshell-0.1.10-1.fc44.aarch64.rpm
+fd9c189fa61c688f66c98101608f306d641ab62494f5af5e17197aad6a945260  openshell-0.1.10-1.fc44.x86_64.rpm
+8957a3d5b4fd16511893ec034612e948a6b6f826d52dfc8f289ef0a564c3b767  openshell-gateway-0.1.10-1.fc44.aarch64.rpm
+37504473d36a88e3c406b3d7e7c11977463219cc230471b353d2d14a983b02f8  openshell-gateway-0.1.10-1.fc44.x86_64.rpm
+6516c86580543c01938d5e8690db581ce45b2d392000c32c3b65276890aa808e  openshell-prover-0.1.10-1.fc44.aarch64.rpm
+61ce67e2758f8f0db0bc96c670131e39eadb1b8b11e8806a6b65cfa26dd4e87d  openshell-prover-0.1.10-1.fc44.x86_64.rpm

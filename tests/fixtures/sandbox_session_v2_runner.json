@@ -1,0 +1,3551 @@
+{
+  "constants": {
+    "record_schema_v2": "chutes.sandbox-record.v2",
+    "runner_argv": [
+      "/usr/local/bin/chutes-runner-td"
+    ],
+    "runner_posture_version": "runner-posture-v1",
+    "runner_process_env": {
+      "HF_DATASETS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "/work",
+      "LITELLM_LOCAL_MODEL_COST_MAP": "True"
+    },
+    "runner_socket_path": "/run/chutes-runner/sandboxd.sock",
+    "session_keys_v2": [
+      "schema",
+      "sandbox_id",
+      "run_id",
+      "trial_id",
+      "role",
+      "caller_kind",
+      "start_request_sha256",
+      "service_nonce",
+      "server_id",
+      "measurement_name",
+      "enrollment_generation",
+      "release_id",
+      "provider",
+      "tee_type",
+      "image_sha256",
+      "task_image",
+      "process",
+      "runtime",
+      "posture",
+      "egress",
+      "keys",
+      "agent_version",
+      "sandboxd_version",
+      "egress_service_sha256",
+      "issued_at",
+      "monotonic_anchor_ns",
+      "lifetime_max_seconds",
+      "bootstrap_deadline_seconds",
+      "run_spec_sha256"
+    ],
+    "session_schema_v2": "chutes.sandbox-session.v2",
+    "v1_absent_fields": [
+      "run_spec_sha256",
+      "keys.key_release_x25519",
+      "egress.api_endpoint"
+    ]
+  },
+  "generator": "tests/fixtures/generate_sandbox_fixtures.py",
+  "invalid_v2_sessions": [
+    {
+      "name": "missing_key_release_x25519",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "null_key_release_x25519",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": null,
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "missing_api_endpoint",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "api_endpoint_hostname",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "sandbox-api.example",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "missing_run_spec_sha256",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "role_agent",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "agent",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "trial_id_set",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": "trial-0b5e-1"
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "caller_kind_password",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "posture_v1",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "posture_with_capabilities",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN"
+          ],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "posture_writable_root",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": false,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "process_requested_not_empty",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": "root",
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "process_effective_other_user",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "root",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "repository_under_tasks",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/tasks/x",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "storage_scratch",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "scratch",
+          "tmpfs_bytes": 0
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    },
+    {
+      "name": "unknown_field",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "model_key": "x",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y="
+    }
+  ],
+  "schema": "chutes.sandbox-session-vectors.v2",
+  "sessions": [
+    {
+      "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+      "n_hex": "e5071fa088125bc2e33d130003093df62e41ed8e44c97dbfee5d32a5a0f448f4",
+      "name": "runner_model_run",
+      "scheme": "ecdsa-p256-sha256",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "77f687606f4315847f4ce3602597527195619146c7031b2c2a923e7be9318782",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASKgAwIBAgIRAKdWbBbYR1bTOhihARsp8m8wCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ+9QzQpfu0pGAIdy4YNsmbkv49/jxiMvz+\nlKMPezdROkdr1Y9E3tWAUXk/CLT0i5s/RF/hkLm8ql8xG5gB7p9ko0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNHADBEAiBPfG36yDBC1k6H3//0NeiTPn2m\nnkTBN5P7SE35HGMoEAIgeZYOmcmrK1aZVv1+z0cnWP7HBh7FxrgfQBC9j5yD/uk=\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "b9e37a86e50be63775202e1a72c57228befb2d988b5473ca6822e3ab2ca892b3",
+          "key_release_x25519": "ff12cc712660e3dd68d66c7fd4993b958a41a43c066daecc30acdb7c117cbe43",
+          "serving_leaf_spki_sha256": "d171d155464df14d4e445d1de83475b2ab4503c5b064cb38d57e1a8ee58fe330",
+          "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "1ce43279a1e814da93bfe0b41469d4063ae4ba699fe66195f39be7d174c434d9",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "session_sha256": "fec681833a25d6dc9ace28a64f5302cbd65765e7287ea3d60e2c8b0f0311cf3c",
+      "signature": "MEUCIEvAeXZlSjmuCVWx2jqi5B6a8sVWlc6fplDj+K46LuVlAiEA5SkuRSnG4IM7d+6EdhaRdOiiNo32P8WWg9H6/iffS5Y=",
+      "start_payload": {
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+        "egress_plan": {
+          "agent": {
+            "allow": [
+              {
+                "host": "api.chutes.ai",
+                "ports": [
+                  443
+                ]
+              },
+              {
+                "host": "api.trustedservices.intel.com",
+                "ports": [
+                  443
+                ]
+              },
+              {
+                "host": "certificates.trustedservices.intel.com",
+                "ports": [
+                  443
+                ]
+              },
+              {
+                "host": "llm.chutes.ai",
+                "ports": [
+                  443
+                ]
+              },
+              {
+                "host": "nras.attestation.nvidia.com",
+                "ports": [
+                  443
+                ]
+              }
+            ]
+          },
+          "grading": null,
+          "schema": "chutes.sandbox-egress-plan.v1",
+          "setup": null
+        },
+        "enrollment_generation": 1,
+        "image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "process": {
+          "env": {},
+          "user": null,
+          "workdir": null
+        },
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "app": {
+            "cpu_millis": 3000,
+            "memory_bytes": 10737418240,
+            "pids_max": 4096
+          },
+          "output": {
+            "inline_bytes": 16777216,
+            "stored_bytes": 67108864
+          },
+          "schema": "chutes.sandbox-runtime.v1",
+          "shape": "c3-standard-4",
+          "storage": {
+            "mode": "tmpfs",
+            "tmpfs_bytes": 8589934592
+          }
+        },
+        "sandbox_id": "0735cd37-67e7-4632-bbcb-5c5753b69635",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "trial_id": null
+      },
+      "transcript_ed25519": "1d398ce2314645772e6b7d0fe0ff591ca2a9cf3ab8366d472a45baf3273886a3"
+    },
+    {
+      "key_release_x25519": "988ddd3a700f0e480c6da058ae8880793072cbe54ca2ce1845b48c474e9a431f",
+      "n_hex": "79a6572c8c0366322a7d4226499b39511a2a7027213b59a3e373fd7ab7d431b8",
+      "name": "runner_oracle_run",
+      "scheme": "ecdsa-p256-sha256",
+      "session": {
+        "agent_version": "sandbox-agent-v2",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": []
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "dc3abe2bb0714eaaa47b20e65a7d23443941c474340a9c50ab21481e2fbdc3f4",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfDCCASGgAwIBAgIQUTYqwV/OJZ1b1reW2JmIwDAKBggqhkjOPQQDAjAeMRww\nGgYDVQQDDBNhdHRlc3RhdGlvbi1zZXJ2aWNlMB4XDTI2MTAwMTAwMDAwMFoXDTI3\nMTAwMTAwMDAwMFowHjEcMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTBZMBMG\nByqGSM49AgEGCCqGSM49AwEHA0IABHJk4sUhI93vJeCEJq0rXukGq9+00WGIxlrs\nSpKm1Iv3xQkRPCdVBoFwMWekJ037eFzKZN6byrkF4Vh0wDlLJt2jQTA/MB0GA1Ud\nJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAeBgNVHREEFzAVghNhdHRlc3RhdGlv\nbi1zZXJ2aWNlMAoGCCqGSM49BAMCA0kAMEYCIQCLT5vyr3JEMP/Wuh2j+XfZV23L\n6uMc7BhFSeQWGWG9cwIhAK7NcWXi0U1624pLOzLIsraCQlrfXCO4A5ZV4YVqKF9g\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "0e0fd702588575aa22cc6d4ed48b345d1dd1ab7d18e67aeadc25cb95f67dfc61",
+          "key_release_x25519": "988ddd3a700f0e480c6da058ae8880793072cbe54ca2ce1845b48c474e9a431f",
+          "serving_leaf_spki_sha256": "6617a3b093d57c614e009f4ed53f3be81a16af1ee459ae6cc32a5de00acfb7a1",
+          "transcript_ed25519": "3a30b4c97c3cdbeea92c05f45fbd8c460ccde9ecb393c8a2c265a1924cd4bcc0"
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [],
+          "gid_map": "0:300000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "read_only_root": true,
+          "runner_socket": "/run/chutes-runner/sandboxd.sock",
+          "seccomp_sha256": "a30e7ff9ecc52a6f6df614166136e64a3e9f68e35a4ea790f2c4dad867be21ac",
+          "uid_map": "0:300000:65536",
+          "version": "runner-posture-v1"
+        },
+        "process": {
+          "argv": [
+            "/usr/local/bin/chutes-runner-td"
+          ],
+          "effective": {
+            "env_names": [
+              "HF_DATASETS_OFFLINE",
+              "HF_HUB_OFFLINE",
+              "HOME",
+              "LITELLM_LOCAL_MODEL_COST_MAP"
+            ],
+            "env_sha256": "7141007be5369e871659bc1cb35589153e1385ac4edfa12c76c18ec4b3686fc5",
+            "user": "runner",
+            "workdir": "/work"
+          },
+          "requested": {
+            "env_names": [],
+            "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "1da7bc9d-0714-4896-bc7c-c7aa42b38fcd",
+        "sandboxd_version": "sandboxd-v2",
+        "schema": "chutes.sandbox-session.v2",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "43a752166d383cb71317e2734ac4d3270325c0063c4b6f06aa6ea28095b25ffe",
+        "task_image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      },
+      "session_sha256": "966093078d85306d180be3bf04dfdf64e578000a4d0c175ee714b0f5824a0078",
+      "signature": "MEUCICJ2aeY2qI9tCtMNJLpnRO4IrH3yar7J9dvLN42ryaVKAiEAvT3ET230o8dJ0pz8ENvT54xWE5joYMxE0FLIZb7E+pE=",
+      "start_payload": {
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "runner",
+        "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+        "egress_plan": {
+          "agent": {
+            "allow": []
+          },
+          "grading": null,
+          "schema": "chutes.sandbox-egress-plan.v1",
+          "setup": null
+        },
+        "enrollment_generation": 1,
+        "image": {
+          "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+          "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+          "mirror": "198.51.100.10:5002",
+          "platform": "linux/amd64",
+          "repository": "sandbox/runner/harbor",
+          "upstream_reference": null
+        },
+        "lifetime_max_seconds": 86400,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "process": {
+          "env": {},
+          "user": null,
+          "workdir": null
+        },
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "runner",
+        "run_id": "run-7f3e",
+        "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+        "runtime": {
+          "app": {
+            "cpu_millis": 3000,
+            "memory_bytes": 10737418240,
+            "pids_max": 4096
+          },
+          "output": {
+            "inline_bytes": 16777216,
+            "stored_bytes": 67108864
+          },
+          "schema": "chutes.sandbox-runtime.v1",
+          "shape": "c3-standard-4",
+          "storage": {
+            "mode": "tmpfs",
+            "tmpfs_bytes": 8589934592
+          }
+        },
+        "sandbox_id": "1da7bc9d-0714-4896-bc7c-c7aa42b38fcd",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "trial_id": null
+      },
+      "transcript_ed25519": "3a30b4c97c3cdbeea92c05f45fbd8c460ccde9ecb393c8a2c265a1924cd4bcc0"
+    }
+  ],
+  "v1_sessions_carrying_a_v2_field": [
+    {
+      "name": "v1_with_run_spec_sha256_set",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "run_spec_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    },
+    {
+      "name": "v1_with_run_spec_sha256_null",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "run_spec_sha256": null,
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    },
+    {
+      "name": "v1_with_key_release_x25519_set",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "key_release_x25519": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    },
+    {
+      "name": "v1_with_key_release_x25519_null",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "key_release_x25519": null,
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    },
+    {
+      "name": "v1_with_api_endpoint_set",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "api_endpoint": {
+            "address": "198.51.100.10",
+            "port": 9443
+          },
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    },
+    {
+      "name": "v1_with_api_endpoint_null",
+      "session": {
+        "agent_version": "sandbox-agent-v1",
+        "bootstrap_deadline_seconds": 600,
+        "caller_kind": "password",
+        "egress": {
+          "api_endpoint": null,
+          "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+          "dns_upstreams": [
+            {
+              "address": "1.1.1.1",
+              "port": 853,
+              "server_name": "cloudflare-dns.com"
+            },
+            {
+              "address": "8.8.8.8",
+              "port": 853,
+              "server_name": "dns.google"
+            }
+          ],
+          "mechanism": "netns-broker-v1",
+          "plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+          "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025"
+        },
+        "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+        "enrollment_generation": 1,
+        "image_sha256": null,
+        "issued_at": "2026-10-08T12:00:00.000000Z",
+        "keys": {
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBfTCCASKgAwIBAgIRAO4+OM6zIbMv0EqlXn5NgwAwCgYIKoZIzj0EAwIwHjEc\nMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTAeFw0yNjEwMDEwMDAwMDBaFw0y\nNzEwMDEwMDAwMDBaMB4xHDAaBgNVBAMME2F0dGVzdGF0aW9uLXNlcnZpY2UwWTAT\nBgcqhkjOPQIBBggqhkjOPQMBBwNCAARefdRaThxs49nG/wNvB/SfnW7bheSNajZt\n8F6alI5dkgAFyJRMYFMVsYX4NWinzRLVa0YRjM4yf7+wK5o4UxGVo0EwPzAdBgNV\nHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHgYDVR0RBBcwFYITYXR0ZXN0YXRp\nb24tc2VydmljZTAKBggqhkjOPQQDAgNJADBGAiEAlvUFLYo2Bql2LJEm2Qw825jr\n1xRCJMWGDeWSQapYabYCIQCRwx/njqi5HYApWru4ttRpGuX0tgwj2gQ3epAlEVSp\n3w==\n-----END CERTIFICATE-----\n",
+          "issuer_spki_sha256": "03ae5dbd38502bab67442eba8230286a3859cf462e354ae2afbd6c666101c9ae",
+          "serving_leaf_spki_sha256": "9ca349027f7fa87f17cd65a6d0f91f0d23194286d8b38dc876d651e98074695d",
+          "transcript_ed25519": "5bf0552b6e9032cb327cf2da0088ee2050331b76896db17b56595b75f31143ba"
+        },
+        "lifetime_max_seconds": 7200,
+        "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+        "monotonic_anchor_ns": 1000000000,
+        "posture": {
+          "capabilities": [
+            "CAP_CHOWN",
+            "CAP_DAC_OVERRIDE",
+            "CAP_FOWNER",
+            "CAP_FSETID",
+            "CAP_KILL",
+            "CAP_NET_BIND_SERVICE",
+            "CAP_SETFCAP",
+            "CAP_SETGID",
+            "CAP_SETPCAP",
+            "CAP_SETUID"
+          ],
+          "gid_map": "0:200000:65536",
+          "healthcheck": "disabled",
+          "maintenance_access": false,
+          "no_new_privileges": true,
+          "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+          "uid_map": "0:200000:65536",
+          "version": "sandbox-posture-v1"
+        },
+        "process": {
+          "effective": {
+            "env_names": [
+              "EXTRA",
+              "LANG",
+              "PATH",
+              "PYTHONDONTWRITEBYTECODE"
+            ],
+            "env_sha256": "84777a28689faca0ead97b2b0822f0e54ac99388bc16bbcbbb09b38e3777b9d0",
+            "user": "app",
+            "workdir": "/srv/app"
+          },
+          "requested": {
+            "env_names": [
+              "EXTRA"
+            ],
+            "env_sha256": "e9c47adb84d1e6fb8b8c37a502b51bd07b4214e25f0134adc5595c81d7475f12",
+            "user": null,
+            "workdir": null
+          }
+        },
+        "provider": "gcp",
+        "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+        "role": "console",
+        "run_id": null,
+        "runtime": {
+          "runtime_policy_sha256": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c",
+          "storage_mode": "tmpfs",
+          "tmpfs_bytes": 8589934592
+        },
+        "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+        "sandboxd_version": "sandboxd-v1",
+        "schema": "chutes.sandbox-session.v1",
+        "server_id": "gcp-4815162342108",
+        "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+        "start_request_sha256": "3d7c1d1c24650a6e6511ba591b251a1a3a0e61795fb712b9adb108b91c9d8bcf",
+        "task_image": {
+          "build_record_sha256": null,
+          "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+          "mirror": "198.51.100.10:5002",
+          "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+          "platform": "linux/amd64",
+          "repository": "sandbox/library/python",
+          "upstream_reference": "docker.io/library/python:3.12-slim"
+        },
+        "tee_type": "tdx",
+        "trial_id": null
+      }
+    }
+  ]
+}

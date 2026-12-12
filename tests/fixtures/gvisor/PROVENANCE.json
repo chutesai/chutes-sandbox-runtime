@@ -1,0 +1,7 @@
+{
+  "file": "workload-seccomp-1.21.0.json",
+  "sha256": "28997a74d921f0e23938a3000b2404d4eda6bb9b45708ee20f8e17a0a665ca7a",
+  "what": "the measured runc workload seccomp profile of the 1.21.0 sandbox member images (/etc/chutes-agent/workload-seccomp.json)",
+  "made_by": "ansible/guest/roles/chutes-agent/files/prepare-workload-seccomp.py, from tests/fixtures/containers_common_seccomp/seccomp.json",
+  "used_by": "tests/unit/sandbox/test_gvisor_tooling.py: build_oci_runtimes.py derive reproduces the gVisor debug twins' profile from it (sha256 55437469c56a2d3962ad7bff4f7e7211c3533d3b646edfecbaad3f895399addd)"
+}

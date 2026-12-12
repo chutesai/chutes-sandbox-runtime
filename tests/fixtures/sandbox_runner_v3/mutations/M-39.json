@@ -1,0 +1,147 @@
+{
+  "base": "GR-01",
+  "edit": "the manifest says stopped deadline; the chain has no run_deadline",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "2b3f9622-0cda-4289-a983-9985f3ae141e",
+      "seq": null
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-39",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/manifest/deadline",
+      "value": {
+        "elapsed_seconds": 3700,
+        "source": "runner_clock"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/stopped",
+      "value": "deadline"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/data/manifest_sha256",
+      "value": "87a3f6ec8c5f22ba908ffe030024fea86053842cac1ace34d14c0efe6dffd609"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/signature",
+      "value": "7UwqCjI1ZsNKG58ZIH3mZJw1UYd1LUyWSNB6EUM+du7yfDLeHnjmbYjLVUZGqbpGxHKdmDYZ7KIBptaf99oIAQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/prev_sha256",
+      "value": "d71c75edd584ea8eda1c6a4b71c1e26b88701a9221553835409c310b9e7fd2ea"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/signature",
+      "value": "Zrmt2IlRjXgalelAY6/jePXwHPvtuTj/L+qA2hNpcMzeXVv2E5u9H3FgAO3I/v8Q9JahncWSuGBUFyirtV2lDQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/prev_sha256",
+      "value": "f4aea22d063cccbec9dd62a004041d76a7405057cff3305b60fea189eb686d7c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/signature",
+      "value": "d8mpnyDYDrxDqoTuNNg3gOZSTG9rZC24VBUngTLCqEobZePqIFCuhyRhyjyzcVRzB24A+s3K+AjfCnITJrPRBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/prev_sha256",
+      "value": "a571a7680cd14b82534a6307f282cb05f35d56cca8f61d25f97ad6fab5930f88"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/signature",
+      "value": "wt/CRSf+qILMBmqX0kpF6PD0ofu9LYku4XMQyscTLPYe2e9Uyook+qzrdLIr4zgWB+1T4sxdlNAzMCJxp40wBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/prev_sha256",
+      "value": "5bb3e8844df4a0033d2c5168dad544d9910a9351aac8f48b8430e83ed80c54d5"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/signature",
+      "value": "ZS8raAAyWi8dAOUPx4bqAol86loAt7LirVIPuNwkg1p5fb0PMUHULydaRCP0y37cFK/feOJFUumeiTqUE0RPBA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/prev_sha256",
+      "value": "3a064c3dbeca0eba2e735c6c3c5f6ef3bb5ff8d7ae5e63d2585bbe0c9912fd13"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/signature",
+      "value": "CR7QB/WnYu9oMVgZjPE7t3MhKLuyHkIEj+zmTMWQkiqK4ZrgQ2lRjaZogAii3vMjp77FdkRDDCvdqUkWNH/FDg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/prev_sha256",
+      "value": "4d619e7813aaf6ced91b8390fedaf16696bc675eff43d29b356ac6d64075def2"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/signature",
+      "value": "Z1KaXhodqoDRGDwMr8dvJwHIdiTT7/3PBYaFJ5DL8PAxPYz/05QShcM3zi7RZ+34QEMJVMbcFZ6tie1xk6oYDA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/prev_sha256",
+      "value": "84616885977fba1057f50f49b8a40af6ebc4b327d31490367abcea2b08284a34"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/signature",
+      "value": "I820cy1MnExRnll0rewa/X3hTIzzq/1Fql6o4EqVZvXUZdrqiD++4bwL8hTAm5fkblY/eoPl0Djzhntx/ndaBQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/prev_sha256",
+      "value": "80d6df7c1044398b6274ca19ca5d9e0a86cebbc636a8c468ed1fd5a1fead1315"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/signature",
+      "value": "nQKxD/zDpMPFmhtwkFmzcdTcKiXqj7r+2AovHXfy8JmjEnZkTCRgVKp3jOOmViVYmteK7AviNQLamEgsnYoZAg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/data/head_sha256",
+      "value": "5fcaa0e0d0e961771c5126e9ac4f68e2f51c92f7f8168bc337b290e774610cc3"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/prev_sha256",
+      "value": "5fcaa0e0d0e961771c5126e9ac4f68e2f51c92f7f8168bc337b290e774610cc3"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/signature",
+      "value": "vx32j2rnd+ZSmY35m7lRocTk8Ilcp/WII/RYoI2opecQojO/VYJ/EFLXooYC0nBLxSF6G4vpYNQ5JKmnN5NuDw=="
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "stopped deadline with no record"
+}

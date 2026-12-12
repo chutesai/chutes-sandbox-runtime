@@ -1,0 +1,413 @@
+{
+  "base": "GT-07",
+  "edit": "the abandoned sandbox's TD holds a runner-kind exec",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J2",
+        "result": "fail",
+        "trial_id": "e1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "60dbb5d6-c36b-4b62-ba94-962ec8371745",
+      "seq": 4
+    },
+    "result": "fail",
+    "rule": "J2",
+    "state": "fail",
+    "trial_id": "e1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-13",
+  "patch": [
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/argv",
+      "value": [
+        "bash",
+        "-c",
+        "touch /app/planted"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/cwd",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/env_names",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/env_sha256",
+      "value": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/exec_id",
+      "value": "injected"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/reason"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/timeout_seconds",
+      "value": 600
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/data/user",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/op",
+      "value": "exec"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/record/request_id",
+      "value": "exec:injected"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/4/signature",
+      "value": "aWjGCFH5EzPK70sh80OQyyD109S1BiumruxADKz+kDQt0naPoCwTmccEbokF5bPVtnrRIoVNFZJ0Ohv+QRvLAA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/caller_kind",
+      "value": "runner"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/accepted"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/denied"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/denied_total"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/duration_ms",
+      "value": 40
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/exit_code",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/icmp_drops"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/output_limit_exceeded",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/phase"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/signal",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/stderr",
+      "value": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "total_bytes": 0,
+        "truncated": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/stdout",
+      "value": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "total_bytes": 0,
+        "truncated": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/timed_out",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/udp_drops"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/data/work_events",
+      "value": {
+        "enospc": 0,
+        "oom_kill": 0,
+        "pids_max": 0
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/op",
+      "value": "exec"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/prev_sha256",
+      "value": "64f6587c3fae2750e0641676104facaf545b903da7a58ce46fceb07cef514324"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/record/request_id",
+      "value": "exec:injected"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/5/signature",
+      "value": "DzAjiY5DUUTdY/E38yrqrfcN7aUgCsRHPAt2dw76vha66Fuwv7tQh//dG87LXXPOns5moFX+MkAviyZNKSllAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/caller_kind",
+      "value": "runner"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/data/dot_failures"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/data/fenced"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/data/reason",
+      "value": "deleted"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/data/restarts"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/prev_sha256",
+      "value": "b267888640cd73e5af220931d112e9cba2832479906f82677dc148c5e8dc6d97"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/request_id",
+      "value": "close:60dbb5d6-c36b-4b62-ba94-962ec8371745"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/6/signature",
+      "value": "fI5bKfgctQfUwg+OWj3ycbkN1y2T1O2dHPc2uhGp0oLf25z+rdX9YiCDNaS5b7NkQEdeTG8U59FFty7wCONmCw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/caller_kind",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/accepted",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/denied",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/denied_total",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/egress"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/head_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/icmp_drops",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/reason"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/records"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/status"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/udp_drops",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/unknown_outcomes"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/data/work_events"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/op",
+      "value": "egress_summary"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/prev_sha256",
+      "value": "419e9a60fdc17e6f9d3d14bf6424b4d6f9ef170fe15c8c8fd2f71526cdd8cda4"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/record/request_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/7/signature",
+      "value": "W1s9dEWXjgJtFb1GUms2B9u/xRor+XZfmXD97OE+BFyOzLqPyVWpTcojNC7gfR+1+fN4002tyE7iN/olhYfBAw=="
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/8",
+      "value": {
+        "record": {
+          "caller_kind": null,
+          "candidate_started": true,
+          "data": {
+            "dot_failures": 0,
+            "fenced": false,
+            "restarts": 0
+          },
+          "egress_phase": "agent",
+          "egress_revision": 1,
+          "mono_end_ns": 1008000500,
+          "mono_start_ns": 1008000000,
+          "observer": "egress",
+          "op": "egress_health",
+          "prev_sha256": "2715657285c71876c2611692ada6bdc3b4d40f8af2d06973d2729ac26ac6df1a",
+          "request_id": null,
+          "sandbox_id": "60dbb5d6-c36b-4b62-ba94-962ec8371745",
+          "schema": "chutes.sandbox-record.v3",
+          "seq": 8,
+          "session_sha256": "5ab27a50afc689be78423f66c036de21de4f58c22f23ba9b32306b960fcdfccc",
+          "stage": "outcome",
+          "wall_time": "2026-10-08T12:00:08.000000Z"
+        },
+        "signature": "YCMud8/qIVReL3NXc6t+mffjHQyBC5Vp5W9pTgKTlQNtwRGqBMtjLwkA4kryJIqoUY+TfgUQVIxGAHQjnyz0DQ=="
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/60dbb5d6-c36b-4b62-ba94-962ec8371745/records/9",
+      "value": {
+        "record": {
+          "caller_kind": "runner",
+          "candidate_started": true,
+          "data": {
+            "egress": {
+              "accepted": 0,
+              "denied_total": 0,
+              "icmp_drops": 0,
+              "udp_drops": 0
+            },
+            "head_sha256": "9442771c27bb00a003e565bc2e75a1090c3f9c17b2f69c8f94d7fc274081c343",
+            "reason": "deleted",
+            "records": 9,
+            "status": "completed",
+            "unknown_outcomes": 0,
+            "work_events": {
+              "enospc": 0,
+              "oom_kill": 0,
+              "pids_max": 0
+            }
+          },
+          "egress_phase": "agent",
+          "egress_revision": 1,
+          "mono_end_ns": 1009000500,
+          "mono_start_ns": 1009000000,
+          "observer": "sandboxd",
+          "op": "close",
+          "prev_sha256": "9442771c27bb00a003e565bc2e75a1090c3f9c17b2f69c8f94d7fc274081c343",
+          "request_id": "close:60dbb5d6-c36b-4b62-ba94-962ec8371745",
+          "sandbox_id": "60dbb5d6-c36b-4b62-ba94-962ec8371745",
+          "schema": "chutes.sandbox-record.v3",
+          "seq": 9,
+          "session_sha256": "5ab27a50afc689be78423f66c036de21de4f58c22f23ba9b32306b960fcdfccc",
+          "stage": "outcome",
+          "wall_time": "2026-10-08T12:00:09.000000Z"
+        },
+        "signature": "AlRvkXS28nOZjC+/OsdEvSLvVuyto9QlsR3QIi+ex1Ct6vLukh07JBXnX5YggEWnFj2yTnTkS/w7I1/9HiByBQ=="
+      }
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A runner-kind accept in an unadmitted sandbox"
+}

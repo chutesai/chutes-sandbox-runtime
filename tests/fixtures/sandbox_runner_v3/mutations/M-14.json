@@ -1,0 +1,33 @@
+{
+  "base": "GT-01",
+  "edit": "the 429 wire attempt's model_response reference is gone",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J6",
+        "result": "fail",
+        "trial_id": "t1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0005",
+      "sandbox_id": "db028dc7-0a0c-4594-9a89-c66cc69de449",
+      "seq": 25
+    },
+    "result": "fail",
+    "rule": "J6",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-14",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/body_refs/5"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A removed 429 response body"
+}

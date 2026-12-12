@@ -1,0 +1,84 @@
+{
+  "base": "GT-01",
+  "edit": "The API answers PASS where the TD recorded FAIL",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J2",
+        "result": "fail",
+        "trial_id": "t1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0012",
+      "sandbox_id": "db028dc7-0a0c-4594-9a89-c66cc69de449",
+      "seq": 41
+    },
+    "result": "fail",
+    "rule": "J2",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-04",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/17/record/data/stdout/sha256",
+      "value": "4f8e9e45f8a9e1843b81eaf3bdf52a6b778d415d23bf985774a9d34a43f69bd5"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/17/signature",
+      "value": "lSY3t86B6R2CyUsTqwUl6HqcIChscf/1NS8RQ9JXRM/jK9UwwBE5KoSMwKpSK7uWp5Kq8b3ML2tDQs0i97GqAQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/record/prev_sha256",
+      "value": "74f46df71f11cc2b6274930a19dad9a50a5d8db340e9b9a5b4be27a44cedacc5"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/signature",
+      "value": "IRPcHb9+fvzk8eIXECzNDsRM/3ThLfoJSXHtll9exJwZz7yqZBWO97kCO01ZNhhoClMEdsYR8xCHIbVD7hStCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/prev_sha256",
+      "value": "3b3056fa2440da3fcdd9edf85c44fdc5d7d4c0601ff510b768721b005c3bdc26"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/signature",
+      "value": "JyOyGtrY9qe4XflqKZnDZrtfZ7sR4EgIg6O4ImeJjKiV0KJvDu58JZMM6hXMJ1XjSUnMR2QTeI+i9Z4CuQboDg=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/prev_sha256",
+      "value": "94802c7ef5efbf8afe0f35768228f98e00051120bdeb0ca1f44cbc33895c1a81"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/signature",
+      "value": "jvnYZ9RtBAHE8Rx+1Y53nPNBi6wgpqcBFuqt5dplyiEnj2IyYkl4K6ABcoWA9gSh7sFmXXNbFSfDu4mvfGpnCA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/head_sha256",
+      "value": "8c26a48ba4248943d2c7cb860bd5f56850c7b5ec0628940c7cb94c9141352441"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/prev_sha256",
+      "value": "8c26a48ba4248943d2c7cb860bd5f56850c7b5ec0628940c7cb94c9141352441"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/signature",
+      "value": "f+zRpO1bNXK1wKePWwExyOSjvwKtUMbUhLBOUGwiQZxD40qWUMw44FblK8csEUS6MltnI0xkhqjjK6ZGt46mBg=="
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "An altered answer"
+}

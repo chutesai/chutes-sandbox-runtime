@@ -1,0 +1,2777 @@
+{
+  "addresses": [
+    {
+      "address": "151.101.0.223",
+      "public": true
+    },
+    {
+      "address": "8.8.8.8",
+      "public": true
+    },
+    {
+      "address": "10.16.0.10",
+      "public": false
+    },
+    {
+      "address": "93.184.216.34",
+      "public": false
+    },
+    {
+      "address": "169.254.169.254",
+      "public": false
+    },
+    {
+      "address": "198.18.0.1",
+      "public": false
+    },
+    {
+      "address": "127.0.0.1",
+      "public": false
+    },
+    {
+      "address": "100.64.0.1",
+      "public": false
+    },
+    {
+      "address": "192.168.1.1",
+      "public": false
+    },
+    {
+      "address": "224.0.0.1",
+      "public": false
+    },
+    {
+      "address": "0.0.0.0",
+      "public": false
+    }
+  ],
+  "containment": [
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "pypi.org",
+          "ports": [
+            443
+          ]
+        }
+      ],
+      "name": "same_host_subset_ports",
+      "outer": [
+        {
+          "host": "pypi.org",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": 0,
+      "inner": [
+        {
+          "host": "pypi.org",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "name": "same_host_wider_ports",
+      "outer": [
+        {
+          "host": "pypi.org",
+          "ports": [
+            443
+          ]
+        }
+      ],
+      "within": false
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "pypi.org"
+        }
+      ],
+      "name": "default_ports_both_sides",
+      "outer": [
+        {
+          "host": "pypi.org"
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "api.github.com"
+        }
+      ],
+      "name": "name_under_wildcard",
+      "outer": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": 0,
+      "inner": [
+        {
+          "host": "github.com"
+        }
+      ],
+      "name": "apex_not_under_wildcard",
+      "outer": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "within": false
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "*.a.github.com"
+        }
+      ],
+      "name": "wildcard_under_wildcard",
+      "outer": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "name": "wildcard_under_same_wildcard",
+      "outer": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": 0,
+      "inner": [
+        {
+          "host": "*.github.com"
+        }
+      ],
+      "name": "wildcard_not_under_name",
+      "outer": [
+        {
+          "host": "github.com"
+        }
+      ],
+      "within": false
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "pypi.org"
+        },
+        {
+          "host": "*.x.org"
+        }
+      ],
+      "name": "anything_under_star",
+      "outer": [
+        {
+          "host": "*",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": 0,
+      "inner": [
+        {
+          "host": "*"
+        }
+      ],
+      "name": "star_not_under_named",
+      "outer": [
+        {
+          "host": "pypi.org"
+        }
+      ],
+      "within": false
+    },
+    {
+      "first_uncontained": null,
+      "inner": [
+        {
+          "host": "*",
+          "ports": [
+            443
+          ]
+        }
+      ],
+      "name": "star_under_star",
+      "outer": [
+        {
+          "host": "*",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": null,
+      "inner": [],
+      "name": "empty_inner",
+      "outer": [
+        {
+          "host": "pypi.org"
+        }
+      ],
+      "within": true
+    },
+    {
+      "first_uncontained": 1,
+      "inner": [
+        {
+          "host": "pypi.org"
+        },
+        {
+          "host": "evil.org"
+        }
+      ],
+      "name": "second_rule_uncontained",
+      "outer": [
+        {
+          "host": "pypi.org"
+        }
+      ],
+      "within": false
+    }
+  ],
+  "denial_reasons": [
+    "not_allowed",
+    "platform_endpoint",
+    "authority_mismatch",
+    "authority_required",
+    "non_public_address",
+    "ip_destination",
+    "limit"
+  ],
+  "dns": [
+    {
+      "decision": null,
+      "name": "named_allowed",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "pypi.org"
+    },
+    {
+      "decision": null,
+      "name": "named_case_and_trailing_dot",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "PyPI.org."
+    },
+    {
+      "decision": "not_allowed",
+      "name": "named_not_listed",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "example.org"
+    },
+    {
+      "decision": null,
+      "name": "wildcard_subdomain",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "a.example.com"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "wildcard_apex_not_matched",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "example.com"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "setup_only_name_in_agent",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "files.pythonhosted.org"
+    },
+    {
+      "decision": null,
+      "name": "setup_name_in_setup",
+      "phase": "setup",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "files.pythonhosted.org"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "bootstrap_refuses_all",
+      "phase": "bootstrap",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "pypi.org"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "closed_refuses_all",
+      "phase": "closed",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "pypi.org"
+    },
+    {
+      "decision": null,
+      "name": "star_any_name",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "random-host.example.net"
+    },
+    {
+      "decision": "platform_endpoint",
+      "name": "star_metadata_platform",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "metadata.google.internal"
+    },
+    {
+      "decision": "platform_endpoint",
+      "name": "star_single_label_platform",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "sandbox-api"
+    },
+    {
+      "decision": "platform_endpoint",
+      "name": "star_mirror_fqdn_platform",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "sandbox-api.zone-a.c.example-project.internal"
+    },
+    {
+      "decision": "platform_endpoint",
+      "name": "star_origin_platform",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "93-184-216-34.sslip.example"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "star_ip_literal_not_a_name",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "198.51.100.10"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "star_single_label_name",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "localhost"
+    },
+    {
+      "decision": "platform_endpoint",
+      "name": "named_platform_first",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "query": "metadata.google.internal"
+    },
+    {
+      "decision": "not_allowed",
+      "name": "underscore_label",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "query": "_dmarc.example.com"
+    }
+  ],
+  "dns_reason_order": [
+    "platform_endpoint",
+    "not_allowed",
+    "limit"
+  ],
+  "generator": "tests/fixtures/generate_sandbox_fixtures.py",
+  "invalid": [
+    {
+      "name": "ip_literal",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "198.51.100.10"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "public_ip_literal",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "93.184.216.34"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "cidr",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "10.0.0.0/8"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "url",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "https://pypi.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "uppercase",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "PyPI.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "single_label",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "localhost"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "wildcard_suffix_one_label",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*.com"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "wildcard_not_leading",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "foo.*.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "wildcard_glued",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*pypi.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "trailing_dot",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org."
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "label_too_long",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "not_hostname"
+    },
+    {
+      "name": "mirror_fqdn_platform",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "sandbox-api.zone-a.c.example-project.internal"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "platform_endpoint"
+    },
+    {
+      "name": "metadata_platform",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "metadata.google.internal"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "platform_endpoint"
+    },
+    {
+      "name": "origin_platform",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "93-184-216-34.sslip.example"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "platform_endpoint"
+    },
+    {
+      "name": "wildcard_under_platform",
+      "path": "agent.allow[0].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*.google.internal"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "platform_endpoint"
+    },
+    {
+      "name": "port_zero",
+      "path": "agent.allow[0].ports[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                0
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "port_too_high",
+      "path": "agent.allow[0].ports[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                65536
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "ports_empty",
+      "path": "agent.allow[0].ports",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": []
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "ports_seventeen",
+      "path": "agent.allow[0].ports",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "ports_duplicate",
+      "path": "agent.allow[0].ports",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "ports_string",
+      "path": "agent.allow[0].ports",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": "443"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "port_boolean",
+      "path": "agent.allow[0].ports[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                true
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "port"
+    },
+    {
+      "name": "sixty_five_rules",
+      "path": "agent.allow",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "h0.example.org"
+            },
+            {
+              "host": "h1.example.org"
+            },
+            {
+              "host": "h2.example.org"
+            },
+            {
+              "host": "h3.example.org"
+            },
+            {
+              "host": "h4.example.org"
+            },
+            {
+              "host": "h5.example.org"
+            },
+            {
+              "host": "h6.example.org"
+            },
+            {
+              "host": "h7.example.org"
+            },
+            {
+              "host": "h8.example.org"
+            },
+            {
+              "host": "h9.example.org"
+            },
+            {
+              "host": "h10.example.org"
+            },
+            {
+              "host": "h11.example.org"
+            },
+            {
+              "host": "h12.example.org"
+            },
+            {
+              "host": "h13.example.org"
+            },
+            {
+              "host": "h14.example.org"
+            },
+            {
+              "host": "h15.example.org"
+            },
+            {
+              "host": "h16.example.org"
+            },
+            {
+              "host": "h17.example.org"
+            },
+            {
+              "host": "h18.example.org"
+            },
+            {
+              "host": "h19.example.org"
+            },
+            {
+              "host": "h20.example.org"
+            },
+            {
+              "host": "h21.example.org"
+            },
+            {
+              "host": "h22.example.org"
+            },
+            {
+              "host": "h23.example.org"
+            },
+            {
+              "host": "h24.example.org"
+            },
+            {
+              "host": "h25.example.org"
+            },
+            {
+              "host": "h26.example.org"
+            },
+            {
+              "host": "h27.example.org"
+            },
+            {
+              "host": "h28.example.org"
+            },
+            {
+              "host": "h29.example.org"
+            },
+            {
+              "host": "h30.example.org"
+            },
+            {
+              "host": "h31.example.org"
+            },
+            {
+              "host": "h32.example.org"
+            },
+            {
+              "host": "h33.example.org"
+            },
+            {
+              "host": "h34.example.org"
+            },
+            {
+              "host": "h35.example.org"
+            },
+            {
+              "host": "h36.example.org"
+            },
+            {
+              "host": "h37.example.org"
+            },
+            {
+              "host": "h38.example.org"
+            },
+            {
+              "host": "h39.example.org"
+            },
+            {
+              "host": "h40.example.org"
+            },
+            {
+              "host": "h41.example.org"
+            },
+            {
+              "host": "h42.example.org"
+            },
+            {
+              "host": "h43.example.org"
+            },
+            {
+              "host": "h44.example.org"
+            },
+            {
+              "host": "h45.example.org"
+            },
+            {
+              "host": "h46.example.org"
+            },
+            {
+              "host": "h47.example.org"
+            },
+            {
+              "host": "h48.example.org"
+            },
+            {
+              "host": "h49.example.org"
+            },
+            {
+              "host": "h50.example.org"
+            },
+            {
+              "host": "h51.example.org"
+            },
+            {
+              "host": "h52.example.org"
+            },
+            {
+              "host": "h53.example.org"
+            },
+            {
+              "host": "h54.example.org"
+            },
+            {
+              "host": "h55.example.org"
+            },
+            {
+              "host": "h56.example.org"
+            },
+            {
+              "host": "h57.example.org"
+            },
+            {
+              "host": "h58.example.org"
+            },
+            {
+              "host": "h59.example.org"
+            },
+            {
+              "host": "h60.example.org"
+            },
+            {
+              "host": "h61.example.org"
+            },
+            {
+              "host": "h62.example.org"
+            },
+            {
+              "host": "h63.example.org"
+            },
+            {
+              "host": "h64.example.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "too_many_rules"
+    },
+    {
+      "name": "host_listed_twice",
+      "path": "agent.allow[1].host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org"
+            },
+            {
+              "host": "pypi.org",
+              "ports": [
+                80
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "too_many_rules"
+    },
+    {
+      "name": "unknown_rule_key",
+      "path": "agent.allow[0].comment",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "comment": "x",
+              "host": "pypi.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "unknown_phase_key",
+      "path": "agent.deny",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ],
+          "deny": []
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "unknown_top_level_key",
+      "path": "public",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "public": true,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "set_hosts_refused",
+      "path": "grading.set_hosts",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ],
+          "set_hosts": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "missing_agent",
+      "path": "agent",
+      "plan": {
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "wrong_schema",
+      "path": "schema",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v0",
+        "setup": null
+      },
+      "reason": "unknown_field"
+    },
+    {
+      "name": "grading_wider_than_agent",
+      "path": "grading.allow[1]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "github.com"
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "grading_not_contained"
+    },
+    {
+      "name": "grading_star_under_named_agent",
+      "path": "grading.allow[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "*"
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "grading_not_contained"
+    },
+    {
+      "name": "grading_port_outside_agent",
+      "path": "grading.allow[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                80
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "grading_not_contained"
+    },
+    {
+      "name": "grading_apex_under_agent_wildcard",
+      "path": "grading.allow[0]",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*.github.com"
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "github.com"
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "reason": "grading_not_contained"
+    }
+  ],
+  "match": [
+    {
+      "name": "listed_port",
+      "name_queried": "pypi.org",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "port": 443,
+      "reason": null,
+      "rule_index": 0
+    },
+    {
+      "name": "unlisted_port",
+      "name_queried": "pypi.org",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "port": 80,
+      "reason": "not_allowed",
+      "rule_index": null
+    },
+    {
+      "name": "wildcard_second_port",
+      "name_queried": "x.example.com",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "port": 8443,
+      "reason": null,
+      "rule_index": 1
+    },
+    {
+      "name": "star_port_80",
+      "name_queried": "random.example.net",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "port": 80,
+      "reason": null,
+      "rule_index": 0
+    },
+    {
+      "name": "star_port_22",
+      "name_queried": "random.example.net",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "port": 22,
+      "reason": "not_allowed",
+      "rule_index": null
+    },
+    {
+      "name": "star_platform",
+      "name_queried": "metadata.google.internal",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "port": 80,
+      "reason": "platform_endpoint",
+      "rule_index": null
+    },
+    {
+      "name": "default_ports",
+      "name_queried": "pypi.org",
+      "phase": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "port": 443,
+      "reason": null,
+      "rule_index": 0
+    }
+  ],
+  "name_table_bound": 4096,
+  "plan_schema": "chutes.sandbox-egress-plan.v1",
+  "platform_endpoints": {
+    "cidrs": [
+      "10.16.0.0/20",
+      "93.184.216.34/32"
+    ],
+    "names": [
+      "93-184-216-34.sslip.example",
+      "internal",
+      "sandbox-api"
+    ],
+    "schema": "chutes.sandbox-platform-endpoints.v1"
+  },
+  "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025",
+  "refusal_reasons": [
+    "not_hostname",
+    "port",
+    "too_many_rules",
+    "unknown_field",
+    "platform_endpoint",
+    "grading_not_contained"
+  ],
+  "schema": "chutes.sandbox-egress-plan-vectors.v1",
+  "shorthand_none": {
+    "agent": {
+      "allow": []
+    },
+    "grading": null,
+    "schema": "chutes.sandbox-egress-plan.v1",
+    "setup": null
+  },
+  "synthetic_range": "198.18.0.0/15",
+  "transitions": [
+    {
+      "allowed": true,
+      "from": "setup",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "agent"
+    },
+    {
+      "allowed": true,
+      "from": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "grading"
+    },
+    {
+      "allowed": false,
+      "from": "setup",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "grading"
+    },
+    {
+      "allowed": false,
+      "from": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "setup"
+    },
+    {
+      "allowed": false,
+      "from": "grading",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "agent"
+    },
+    {
+      "allowed": true,
+      "from": "setup",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "closed"
+    },
+    {
+      "allowed": true,
+      "from": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "closed"
+    },
+    {
+      "allowed": true,
+      "from": "grading",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "closed"
+    },
+    {
+      "allowed": false,
+      "from": "bootstrap",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "agent"
+    },
+    {
+      "allowed": false,
+      "from": "closed",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        }
+      },
+      "to": "agent"
+    },
+    {
+      "allowed": false,
+      "from": "agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.example.com",
+              "ports": [
+                443,
+                8443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "to": "grading"
+    }
+  ],
+  "valid": [
+    {
+      "first_phase": "agent",
+      "name": "none_shorthand",
+      "plan": {
+        "agent": {
+          "allow": []
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "dc3abe2bb0714eaaa47b20e65a7d23443941c474340a9c50ab21481e2fbdc3f4",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "agent_one_host",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "ports_omitted_default_443",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "5166cfda3420ca1ce9b7eb1fe0ea8a4c3b6582994bd6ff0eb67e3129b6fa40a0",
+      "public_egress": false
+    },
+    {
+      "first_phase": "setup",
+      "name": "setup_then_agent",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": {
+          "allow": [
+            {
+              "host": "files.pythonhosted.org"
+            }
+          ]
+        }
+      },
+      "plan_sha256": "b1ae9bd1071174e31a147c056b74057a627846368417c987b14da4777d3fe799",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "public_star",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "c79748ecbf58326242de5db648dd94292b09881be58e3ad1476a59b51ae11874",
+      "public_egress": true
+    },
+    {
+      "first_phase": "agent",
+      "name": "grading_equals_agent_harbor_shared",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.github.com"
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            },
+            {
+              "host": "*.github.com"
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "49a117ff5e7fa0a8f69a84fccaf3b1e8b7af91d6c33dcfdfd5dcf093cbea4130",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "grading_empty_patch_transfer",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "pypi.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": []
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "7e628de510d96388e3c8b171392f23f8087a240f55faabf69e7a2e26096049e8",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "star_agent_contains_any_grading",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*",
+              "ports": [
+                80,
+                443
+              ]
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "example.org",
+              "ports": [
+                443
+              ]
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "1aaa33c0737eae26a856ac17fd38aaf4d41181ec7a549842cb94ff07f56b2f53",
+      "public_egress": true
+    },
+    {
+      "first_phase": "agent",
+      "name": "wildcard_grading_under_agent_wildcard",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*.githubusercontent.com"
+            }
+          ]
+        },
+        "grading": {
+          "allow": [
+            {
+              "host": "*.raw.githubusercontent.com"
+            }
+          ]
+        },
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "1ba77f23f09dc8f33deb90e4640281567294b541eafeeaebad30e143fffa27f4",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "wildcard_covering_a_platform_name_is_allowed",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "*.sslip.io"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "42d5f7ed61a9df485fa09d0373be15c4d2c0ddce300cdb764869c96470c2827d",
+      "public_egress": false
+    },
+    {
+      "first_phase": "agent",
+      "name": "sixty_four_rules",
+      "plan": {
+        "agent": {
+          "allow": [
+            {
+              "host": "h0.example.org"
+            },
+            {
+              "host": "h1.example.org"
+            },
+            {
+              "host": "h2.example.org"
+            },
+            {
+              "host": "h3.example.org"
+            },
+            {
+              "host": "h4.example.org"
+            },
+            {
+              "host": "h5.example.org"
+            },
+            {
+              "host": "h6.example.org"
+            },
+            {
+              "host": "h7.example.org"
+            },
+            {
+              "host": "h8.example.org"
+            },
+            {
+              "host": "h9.example.org"
+            },
+            {
+              "host": "h10.example.org"
+            },
+            {
+              "host": "h11.example.org"
+            },
+            {
+              "host": "h12.example.org"
+            },
+            {
+              "host": "h13.example.org"
+            },
+            {
+              "host": "h14.example.org"
+            },
+            {
+              "host": "h15.example.org"
+            },
+            {
+              "host": "h16.example.org"
+            },
+            {
+              "host": "h17.example.org"
+            },
+            {
+              "host": "h18.example.org"
+            },
+            {
+              "host": "h19.example.org"
+            },
+            {
+              "host": "h20.example.org"
+            },
+            {
+              "host": "h21.example.org"
+            },
+            {
+              "host": "h22.example.org"
+            },
+            {
+              "host": "h23.example.org"
+            },
+            {
+              "host": "h24.example.org"
+            },
+            {
+              "host": "h25.example.org"
+            },
+            {
+              "host": "h26.example.org"
+            },
+            {
+              "host": "h27.example.org"
+            },
+            {
+              "host": "h28.example.org"
+            },
+            {
+              "host": "h29.example.org"
+            },
+            {
+              "host": "h30.example.org"
+            },
+            {
+              "host": "h31.example.org"
+            },
+            {
+              "host": "h32.example.org"
+            },
+            {
+              "host": "h33.example.org"
+            },
+            {
+              "host": "h34.example.org"
+            },
+            {
+              "host": "h35.example.org"
+            },
+            {
+              "host": "h36.example.org"
+            },
+            {
+              "host": "h37.example.org"
+            },
+            {
+              "host": "h38.example.org"
+            },
+            {
+              "host": "h39.example.org"
+            },
+            {
+              "host": "h40.example.org"
+            },
+            {
+              "host": "h41.example.org"
+            },
+            {
+              "host": "h42.example.org"
+            },
+            {
+              "host": "h43.example.org"
+            },
+            {
+              "host": "h44.example.org"
+            },
+            {
+              "host": "h45.example.org"
+            },
+            {
+              "host": "h46.example.org"
+            },
+            {
+              "host": "h47.example.org"
+            },
+            {
+              "host": "h48.example.org"
+            },
+            {
+              "host": "h49.example.org"
+            },
+            {
+              "host": "h50.example.org"
+            },
+            {
+              "host": "h51.example.org"
+            },
+            {
+              "host": "h52.example.org"
+            },
+            {
+              "host": "h53.example.org"
+            },
+            {
+              "host": "h54.example.org"
+            },
+            {
+              "host": "h55.example.org"
+            },
+            {
+              "host": "h56.example.org"
+            },
+            {
+              "host": "h57.example.org"
+            },
+            {
+              "host": "h58.example.org"
+            },
+            {
+              "host": "h59.example.org"
+            },
+            {
+              "host": "h60.example.org"
+            },
+            {
+              "host": "h61.example.org"
+            },
+            {
+              "host": "h62.example.org"
+            },
+            {
+              "host": "h63.example.org"
+            }
+          ]
+        },
+        "grading": null,
+        "schema": "chutes.sandbox-egress-plan.v1",
+        "setup": null
+      },
+      "plan_sha256": "029f57e87f19d308d00428ac412ea27376f0d57f964500f492d9379c1f509007",
+      "public_egress": false
+    }
+  ]
+}

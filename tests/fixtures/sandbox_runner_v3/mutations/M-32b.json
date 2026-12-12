@@ -1,0 +1,31 @@
+{
+  "base": "GT-12b",
+  "edit": "the allocated TD's row is withheld",
+  "expected": {
+    "also": [],
+    "changed": [],
+    "first_mismatch": {
+      "call_id": "c0003",
+      "sandbox_id": "3a46f1e1-aa99-4f2f-a066-3c4c955c4ba7",
+      "seq": 17
+    },
+    "result": "unproven",
+    "rule": "J10",
+    "state": "incomplete",
+    "trial_id": "a2"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-32b",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/sandboxes/209c56ec-37b6-4555-9832-b7dfaa31f0e5"
+    },
+    {
+      "op": "remove",
+      "path": "/tds_without_transcript/0"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "GT-12b's allocated TD hidden"
+}

@@ -1,0 +1,37 @@
+{
+  "base": "GT-03",
+  "edit": "a completed chat response's blob is absent while its reference stays",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J6",
+        "result": "fail",
+        "trial_id": "t1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0005",
+      "sandbox_id": "a93cdd0b-69ab-41d4-b8a0-c522a086a247",
+      "seq": 25
+    },
+    "result": "fail",
+    "rule": "J6",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-49",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/blobs/a5f2319a964f8564e4ff397ac72e80d36cc56660688957aba22616089e5a318f"
+    },
+    {
+      "op": "remove",
+      "path": "/bodies/a5f2319a964f8564e4ff397ac72e80d36cc56660688957aba22616089e5a318f"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A missing response body"
+}

@@ -1,0 +1,37 @@
+{
+  "base": "GR-06",
+  "edit": "the models request's bytes are absent while its reference stays",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J6",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0001",
+      "sandbox_id": "c9a75dcc-d672-4bc2-9b84-13aca5aa8739",
+      "seq": 7
+    },
+    "result": "fail",
+    "rule": "J6",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-50",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/blobs/2ef5ce2091ea20639de7a7cc515b594049d1a644be4c6c9a975f5da72081d288"
+    },
+    {
+      "op": "remove",
+      "path": "/bodies/2ef5ce2091ea20639de7a7cc515b594049d1a644be4c6c9a975f5da72081d288"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A missing metadata request body before any trial"
+}

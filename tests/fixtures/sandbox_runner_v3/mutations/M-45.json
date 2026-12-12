@@ -1,0 +1,291 @@
+{
+  "base": "GT-01",
+  "edit": "the agent TD holds a self-close and a service close",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J4",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J5",
+        "result": "fail",
+        "trial_id": "t1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "428692af-da99-4fbf-a813-2b046617959c",
+      "seq": 19
+    },
+    "result": "fail",
+    "rule": "J4",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-45",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/record/caller_kind",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/record/data/reason",
+      "value": "lifetime_expired"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/record/request_id",
+      "value": "self:428692af-da99-4fbf-a813-2b046617959c"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/18/signature",
+      "value": "WrbJ2MLPooJ336oytPHJ087e/zn7rlTNeYKEn2Jq1pXxA0Lp9tK05DHbGkPi/ngb5NA3LC4iwZgtZY0sH/1sCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/caller_kind",
+      "value": "service"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/accepted"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/denied"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/denied_total"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/icmp_drops"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/phase"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/reason",
+      "value": "deleted"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/data/udp_drops"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/prev_sha256",
+      "value": "49773a5aec900cabe32fabdef3108e82e97b70a258a707429cae5fe780cd0e4f"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/request_id",
+      "value": "close:428692af-da99-4fbf-a813-2b046617959c"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/19/signature",
+      "value": "2auw25QzK/0fxJN3MQ94IAisDfmBNpD8K1ORs1YLAsXYe55hJvi25tWFN4dnRzB0JM3qqxOkVcCLPwbnAPfRDA=="
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/accepted",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/denied",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/denied_total",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/dot_failures"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/fenced"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/icmp_drops",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/restarts"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/data/udp_drops",
+      "value": 0
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/op",
+      "value": "egress_summary"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/record/prev_sha256",
+      "value": "a2628f9a734869d900ffbed488f03e10ebbf97c093d987295a064449247898cb"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/20/signature",
+      "value": "bF/3c5oYRsxRGIgCmOCyFrrCriLN0oIcMqgbokFpVbzzOFP+2q7H1a4+ijOtSNsKkpUmleOF4HQaNabmGrelDw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/caller_kind",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/dot_failures",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/egress"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/fenced",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/head_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/reason"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/records"
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/restarts",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/unknown_outcomes"
+    },
+    {
+      "op": "remove",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/data/work_events"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/op",
+      "value": "egress_health"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/prev_sha256",
+      "value": "3877954cd206a380e88d5fc9c64b22b17002ae2e0504ef856e9db07b977d2f9a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/record/request_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/21/signature",
+      "value": "m2RnTfxYai+WiJJyvchKBIlZELnQP+LQSlD/sZR50ay7KfF9VozGXImUpiMLNFyQK8EHEWKbv1ZaahNwa0okCg=="
+    },
+    {
+      "op": "add",
+      "path": "/sandboxes/428692af-da99-4fbf-a813-2b046617959c/records/22",
+      "value": {
+        "record": {
+          "caller_kind": "service",
+          "candidate_started": true,
+          "data": {
+            "egress": {
+              "accepted": 0,
+              "denied_total": 0,
+              "icmp_drops": 0,
+              "udp_drops": 0
+            },
+            "head_sha256": "88bbdc3d4af360a166980303a6ca0c7e15d7f74c2ae260d64137a3a1366b095d",
+            "reason": "deleted",
+            "records": 22,
+            "status": "completed",
+            "unknown_outcomes": 0,
+            "work_events": {
+              "enospc": 0,
+              "oom_kill": 0,
+              "pids_max": 0
+            }
+          },
+          "egress_phase": "agent",
+          "egress_revision": 1,
+          "mono_end_ns": 1022000500,
+          "mono_start_ns": 1022000000,
+          "observer": "sandboxd",
+          "op": "close",
+          "prev_sha256": "88bbdc3d4af360a166980303a6ca0c7e15d7f74c2ae260d64137a3a1366b095d",
+          "request_id": "close:428692af-da99-4fbf-a813-2b046617959c",
+          "sandbox_id": "428692af-da99-4fbf-a813-2b046617959c",
+          "schema": "chutes.sandbox-record.v3",
+          "seq": 22,
+          "session_sha256": "5dc03da5abdf6c5720725851266c2de76837a6d2337d5a7b842cff294dc9f7b2",
+          "stage": "outcome",
+          "wall_time": "2026-10-08T12:00:22.000000Z"
+        },
+        "signature": "PeeO1wUfzY+kzCoF6+h+WNY8ExVZEfiCPbmCdT2KwgmG3eqXY0514S+0o5uRoD7E0jbCrInM+IkpV6uE5gD7AA=="
+      }
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A requested close plus a TD self-close"
+}

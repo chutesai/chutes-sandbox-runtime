@@ -1,0 +1,99 @@
+{
+  "base": "GR-01",
+  "edit": "the runner chain ends before the trial_result (runner_chain_incomplete)",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J1",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J7",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "2b3f9622-0cda-4289-a983-9985f3ae141e",
+      "seq": null
+    },
+    "result": "fail",
+    "rule": "J1",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-19",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/runner/records/48"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/39"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/38"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/37"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/36"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/35"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A suffix holding a trial_result withheld"
+}

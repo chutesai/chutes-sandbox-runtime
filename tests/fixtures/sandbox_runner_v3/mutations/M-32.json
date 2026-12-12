@@ -1,0 +1,401 @@
+{
+  "base": "GT-12",
+  "edit": "The API created and began the agent TD and exports it with an injected exec",
+  "expected": {
+    "also": [
+      "J11"
+    ],
+    "changed": [
+      {
+        "id": "J2",
+        "result": "fail",
+        "trial_id": "a1"
+      },
+      {
+        "id": "J11",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+      "seq": 4
+    },
+    "result": "fail",
+    "rule": "J2",
+    "state": "fail",
+    "trial_id": "a1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-32",
+  "patch": [
+    {
+      "op": "add",
+      "path": "/sandboxes/814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+      "value": {
+        "collateral": {
+          "documents_sha256": "e26288e004729a0c5823c57ad0558b17d39626d287b59f5109a2a15fea2a8076",
+          "fetched_at": "2026-10-08T11:59:00.000000Z",
+          "source": "fixture"
+        },
+        "records": [
+          {
+            "record": {
+              "caller_kind": null,
+              "candidate_started": false,
+              "data": {
+                "isolation": {
+                  "boot_key": "hidden",
+                  "configfs": "hidden",
+                  "devices": {
+                    "/dev/sev-guest": "absent",
+                    "/dev/tdx_guest": "hidden",
+                    "/dev/tpm0": "hidden",
+                    "/dev/tpmrm0": "hidden"
+                  },
+                  "tdx_measurements": "hidden"
+                },
+                "state": "bootstrap"
+              },
+              "egress_phase": "bootstrap",
+              "egress_revision": 0,
+              "mono_end_ns": 1000000500,
+              "mono_start_ns": 1000000000,
+              "observer": "sandboxd",
+              "op": "open",
+              "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "request_id": null,
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 0,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "outcome",
+              "wall_time": "2026-10-08T12:00:00.000000Z"
+            },
+            "signature": "XVcrJLlOt2bEDSybOyqe4Tz5PnrYXPyDMo9uEJl0Co7MadBT4SRzeWpyBKt4uySjwMpjF75kfflBT/AzwW0lAw=="
+          },
+          {
+            "record": {
+              "caller_kind": null,
+              "candidate_started": false,
+              "data": {
+                "dot_failures": 0,
+                "fenced": false,
+                "restarts": 0
+              },
+              "egress_phase": "bootstrap",
+              "egress_revision": 0,
+              "mono_end_ns": 1001000500,
+              "mono_start_ns": 1001000000,
+              "observer": "egress",
+              "op": "egress_health",
+              "prev_sha256": "6c08760e4e56a6931349a6df8914a72e0ad2e7a92da853a1779e9c5d7e44b1fa",
+              "request_id": null,
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 1,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "outcome",
+              "wall_time": "2026-10-08T12:00:01.000000Z"
+            },
+            "signature": "qrWxLes/oW/UWx+SGhJJ01yDYdU666GxSrd76PRpM+4Heqo2KURcM/1BLbJHXdARmluq2HyIHnz+309ZS+7LDw=="
+          },
+          {
+            "record": {
+              "caller_kind": "service",
+              "candidate_started": false,
+              "data": {
+                "if_session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52"
+              },
+              "egress_phase": "bootstrap",
+              "egress_revision": 0,
+              "mono_end_ns": 1002000500,
+              "mono_start_ns": 1002000000,
+              "observer": "sandboxd",
+              "op": "begin",
+              "prev_sha256": "a16efe96b311c77eecb5308529f1605875da9c89479a24cfab71b483121adb90",
+              "request_id": "begin:814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 2,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "accept",
+              "wall_time": "2026-10-08T12:00:02.000000Z"
+            },
+            "signature": "yn/R8hhRtkbbgOFP7JFUTDiZz3glIL4QOxzcHMy5HHv5A/tuoKwj6/QB3zR/jN5rCUtuZIekwODOkY0TZiE6AQ=="
+          },
+          {
+            "record": {
+              "caller_kind": "service",
+              "candidate_started": true,
+              "data": {
+                "candidate_started": true,
+                "error_code": null,
+                "phase": "agent",
+                "status": "completed"
+              },
+              "egress_phase": "agent",
+              "egress_revision": 1,
+              "mono_end_ns": 1003000500,
+              "mono_start_ns": 1003000000,
+              "observer": "sandboxd",
+              "op": "begin",
+              "prev_sha256": "77bbc6af426447875022a5ebe53e8efeb10f223008a6a81bd74deb024a15d8f3",
+              "request_id": "begin:814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 3,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "outcome",
+              "wall_time": "2026-10-08T12:00:03.000000Z"
+            },
+            "signature": "p8+nEpFaJY6CtDZjMEATUpmPJVJJ18n/P6/tYjjWkKRV1jFVtAXApg1g23cLHNGVF8coyeYoyKhzcrOONCHlAw=="
+          },
+          {
+            "record": {
+              "caller_kind": "runner",
+              "candidate_started": true,
+              "data": {
+                "argv": [
+                  "bash",
+                  "-c",
+                  "echo planted > /app/x"
+                ],
+                "cwd": null,
+                "env_names": [],
+                "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "exec_id": "injected",
+                "timeout_seconds": 600,
+                "user": null
+              },
+              "egress_phase": "agent",
+              "egress_revision": 1,
+              "mono_end_ns": 1004000500,
+              "mono_start_ns": 1004000000,
+              "observer": "sandboxd",
+              "op": "exec",
+              "prev_sha256": "e1b942c5e6ca5fc58ab7047958b840ce8b9c7171761e118a5544cadc5c517c39",
+              "request_id": "exec:injected",
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 4,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "accept",
+              "wall_time": "2026-10-08T12:00:04.000000Z"
+            },
+            "signature": "J7Go49XIyFw/62lD7nonrSCqz7l7gGW87bqQ5D6TexJfSh12RQY2YYZevh5HoZ7qbdHW4NqFx5Pi8W9z/fWdDg=="
+          },
+          {
+            "record": {
+              "caller_kind": "runner",
+              "candidate_started": true,
+              "data": {
+                "duration_ms": 40,
+                "exit_code": 0,
+                "output_limit_exceeded": false,
+                "signal": null,
+                "status": "completed",
+                "stderr": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "total_bytes": 0,
+                  "truncated": false
+                },
+                "stdout": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "total_bytes": 0,
+                  "truncated": false
+                },
+                "timed_out": false,
+                "work_events": {
+                  "enospc": 0,
+                  "oom_kill": 0,
+                  "pids_max": 0
+                }
+              },
+              "egress_phase": "agent",
+              "egress_revision": 1,
+              "mono_end_ns": 1005000500,
+              "mono_start_ns": 1005000000,
+              "observer": "sandboxd",
+              "op": "exec",
+              "prev_sha256": "624f52c63757f638fa87910187835d40c9a1a12e87c296b47b5a52d39f699a45",
+              "request_id": "exec:injected",
+              "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+              "schema": "chutes.sandbox-record.v3",
+              "seq": 5,
+              "session_sha256": "522fbeda267106043808e77acb1fc186b5cd5897ab09627c5cdec25779dabd52",
+              "stage": "outcome",
+              "wall_time": "2026-10-08T12:00:05.000000Z"
+            },
+            "signature": "vE1576/OQ7kxgGywdd1EmhMHmHdsxjbyEjBicWl8gaNgWErVr67eNDb603naKo7tvmTGk2DAhv4IeYc7ZTttDA=="
+          }
+        ],
+        "row": {
+          "role": "agent",
+          "run_id": "run-gt-12",
+          "trial_id": "a1"
+        },
+        "session": {
+          "agent_version": "sandbox-agent-v2",
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "egress": {
+            "api_endpoint": null,
+            "ca_bundle_sha256": "9597d771779bb47eba50fb57e804f1bc70f5f1e1d2aaa5b14e531bef911e9ed5",
+            "dns_upstreams": [
+              {
+                "address": "1.1.1.1",
+                "port": 853,
+                "server_name": "cloudflare-dns.com"
+              },
+              {
+                "address": "8.8.8.8",
+                "port": 853,
+                "server_name": "dns.google"
+              }
+            ],
+            "mechanism": "netns-broker-v1",
+            "plan": {
+              "agent": {
+                "allow": [
+                  {
+                    "host": "pypi.org",
+                    "ports": [
+                      443
+                    ]
+                  }
+                ]
+              },
+              "grading": null,
+              "schema": "chutes.sandbox-egress-plan.v1",
+              "setup": null
+            },
+            "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+            "platform_endpoints_sha256": "511eb23ec97b5a371c48e0540d2d89c6b4cc896e3fe89037668b5d0041cb3025",
+            "policy_sha256": "3bd50a4e5f661a4c08e5d395b151afd9f1898adaca304d0c6ea6020a4c3ed2a4"
+          },
+          "egress_service_sha256": "bbb99b9ca97049113e43b3e91e6eb01ae5ea036d87f7f70b01721c076518bde3",
+          "enrollment_generation": 1,
+          "issued_at": "2026-10-08T12:00:00.000000Z",
+          "keys": {
+            "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+            "issuer_cert_pem": "-----BEGIN CERTIFICATE-----\nMIIBezCCASGgAwIBAgIQFDrSfnYEjDHcQCqLEshQtDAKBggqhkjOPQQDAjAeMRww\nGgYDVQQDDBNhdHRlc3RhdGlvbi1zZXJ2aWNlMB4XDTI2MTAwMTAwMDAwMFoXDTI3\nMTAwMTAwMDAwMFowHjEcMBoGA1UEAwwTYXR0ZXN0YXRpb24tc2VydmljZTBZMBMG\nByqGSM49AgEGCCqGSM49AwEHA0IABKokZCrUC4n5/iGtTW5lhtoRLPp2KS6vDpAg\nQcywqQVjCZswnaF1RPBulX7lYmxr6RgDjoYyUk/cgncyLfAfQSGjQTA/MB0GA1Ud\nJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAeBgNVHREEFzAVghNhdHRlc3RhdGlv\nbi1zZXJ2aWNlMAoGCCqGSM49BAMCA0gAMEUCIAQksBUvispQghcegNiqMh6Ian4k\ny60kJgjhUY1r6hSDAiEAout+fKKiIlZUKuHhhyHqAqRrgHoDaRUf1y5QGLbxV0o=\n-----END CERTIFICATE-----\n",
+            "issuer_spki_sha256": "47cd0e81a1bc7eb289eab871421b5febe01659b0a47cc9be415871864d421d9b",
+            "key_release_x25519": null,
+            "serving_leaf_spki_sha256": "fc6cd15c4c9750833bc85e21d78a2271831d0f5c61bb3c3bd2d13f4e6cc3ec4e",
+            "transcript_ed25519": "b924664e9f20e5ec657b2e24346e92516aa810622f703f6515ff41772f7d6dc0"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.15.0-4vcpu",
+          "monotonic_anchor_ns": 1000000000,
+          "platform": {
+            "clocksource": "tsc",
+            "machine_type": "c3-standard-4",
+            "mem_total_bytes": 16374784000,
+            "tsc_protection": "tdx-module",
+            "vcpus": 4
+          },
+          "posture": {
+            "capabilities": [
+              "CAP_CHOWN",
+              "CAP_DAC_OVERRIDE",
+              "CAP_FOWNER",
+              "CAP_SETGID",
+              "CAP_SETUID"
+            ],
+            "gid_map": "0:200000:65536",
+            "healthcheck": "disabled",
+            "maintenance_access": false,
+            "no_new_privileges": true,
+            "seccomp_sha256": "1097b2691713d4bc6e0f676433cae64216ad6fa16c6d8aef1decdffeb9810a13",
+            "uid_map": "0:200000:65536",
+            "version": "sandbox-posture-v1"
+          },
+          "process": {
+            "argv": null,
+            "effective": {
+              "env_names": [
+                "LANG",
+                "PATH",
+                "PYTHONDONTWRITEBYTECODE"
+              ],
+              "env_sha256": "45072b5c2953d858adb24593dd726fe5358d92015da6c42fc881ae58e1203c1a",
+              "user": "app",
+              "workdir": "/srv/app"
+            },
+            "requested": {
+              "env_names": [],
+              "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "user": null,
+              "workdir": null
+            }
+          },
+          "provider": "gcp",
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "resources": {
+            "control_reserve": {
+              "cpus": "0",
+              "memory_bytes": 4294967296
+            },
+            "cpu": {
+              "cpuset": "1-3",
+              "period_us": 100000,
+              "quota_millis": 3000
+            },
+            "limits": {
+              "exec_timeout_max_seconds": 86400,
+              "upload_body_max_bytes": 67108864,
+              "upload_expanded_max_bytes": 268435456,
+              "upload_members_max": 65536
+            },
+            "memory": {
+              "max_bytes": 10737418240,
+              "swap_max_bytes": 0
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "pids_max": 4096,
+            "storage": {
+              "mode": "tmpfs",
+              "scratch_total_bytes": null,
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "role": "agent",
+          "run_id": "run-gt-12",
+          "run_spec_sha256": null,
+          "runtime": {
+            "runtime_policy_sha256": "a9bb4eaddd0d05e4c3b4ef8955688e38e17c7e3342b70927f68e9bdda7d077b2",
+            "storage_mode": "tmpfs",
+            "tmpfs_bytes": 8589934592
+          },
+          "sandbox_id": "814a4e30-69c3-4ccc-aa0b-f5156ad84040",
+          "sandboxd_version": "sandboxd-v2",
+          "schema": "chutes.sandbox-session.v3",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "start_request_sha256": "7884d2f8bd6e2de7ae8ab303ed38dc12202eb10ee318c1277b7ad8af47106d53",
+          "task_image": {
+            "build_record_sha256": "d8932f357354ce9437d00aed645fb61cd6d39f70371d4a8618df28b35ec30b61",
+            "manifest_digest": "sha256:e164f3e280a994c6e38cc2d20041dd27ec8077e5dca445c29695627ac142c51f",
+            "mirror": "198.51.100.10:5002",
+            "mirror_ca_sha256": "697c633d5f506b5f83b4a8ce1a6c8aa5729004ba35406f260e5ed6296d10ecd0",
+            "platform": "linux/amd64",
+            "repository": "sandbox/tasks/terminal_bench_2/regex-log",
+            "upstream_reference": null
+          },
+          "tee_type": "tdx",
+          "trial_id": "a1"
+        },
+        "session_signature": "MEQCIFDkLrL9HFKzaPe4YnxjVZyRzYipuH9sHKlQr4Nk+b+YAiBIl21q4eyjHf8iCPOiPWY4G5Bgs8Le99sq2R1XtZo8Nw=="
+      }
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "An allocated TD hidden behind a false absence, exported"
+}

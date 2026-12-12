@@ -1,0 +1,34 @@
+{
+  "base": "GT-01",
+  "edit": "the stored model_delivered body has another digest",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J6",
+        "result": "fail",
+        "trial_id": "t1"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0006",
+      "sandbox_id": "db028dc7-0a0c-4594-9a89-c66cc69de449",
+      "seq": 29
+    },
+    "result": "fail",
+    "rule": "J6",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-15",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/body_refs/0/sha256",
+      "value": "4c5bb945fcdc17fe7ff6b57b0094229ca30d8c17454b5480f59ed32deeb56349"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "An altered delivered body"
+}

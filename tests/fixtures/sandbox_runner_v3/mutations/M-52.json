@@ -1,0 +1,594 @@
+{
+  "base": "GR-01",
+  "edit": "the trial's agent TD is an SEV-SNP member in a TDX run",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J12",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "9dd4b6c3-4426-4358-9dbe-453509d035d0",
+      "seq": null
+    },
+    "result": "fail",
+    "rule": "J12",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-52",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/manifest/chain_head/chain_sha256",
+      "value": "147f378139957a818f9dc765f7d79452ae945736a642c25a86b5a74f5b35e2a8"
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/tasks/0/attempts/0/sandboxes/0/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/record/data/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/signature",
+      "value": "0mn67jx+mGEwIGR8Aojs9S2xunyszuW/OqSRF5P/7TC1mb0Fwv+mf0fmjG8mp9XZMYrU9fkcaDDXQ4c0zVRaCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/record/prev_sha256",
+      "value": "94929fb1031b49ff16048e80f1429ce3cb278bd1444571907ed020194df19054"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/signature",
+      "value": "jbNlBh+wgOWOtiULQ5Bwy08JosMDg3Mkd8FoM9Wm/rRz6QPGR0dRJyuZYB1JHHcko8FG71QfYp1A/4XAnUHoAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/record/prev_sha256",
+      "value": "ba1d7d86bdb32ca522192375b0a0e3ea05165076651e94fbe94648a7b180af36"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/signature",
+      "value": "kE2/2nvXliszdzSk4LekuaA3OOuH6LnPEQ13P5ldM/RGLpCziu/2+g2NO4SBQv25k6ESAxS1QvnLcKonjt/hAg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/record/prev_sha256",
+      "value": "b1c8331ea06e9ae680107969d11b6080bf09cd1d030da8b3fc21587d3e02a761"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/signature",
+      "value": "OoJyyyLnM+x8JkZAOIlNL+gG5b6sMdW5G9OQob43eQVBtHyFf5wNWVO6XB+u32NMEWvIPd9Yuu5X3X3O42tjBA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/record/prev_sha256",
+      "value": "5b5f61b55869736ce390d35d5627bd96fb138ec94866055b8f0b1e3c202875af"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/signature",
+      "value": "RF5b+cwRG9a8u4SPSTwK/9Suk4JLPwViwUw6pjR/f77c0sjiwT0cGdpIg4VyijhIxjNJEu+o2hJf8vTkxjl2Ag=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/record/prev_sha256",
+      "value": "849e1d3679d855f2941669648446fa790a07d4e8df5644a7190b1c65ffb14552"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/signature",
+      "value": "RLLTBhJBLCtDVqPUlRTt1Ul4e9hXAkMZ1WwnBxb/COILq6VtehKofy4i3tSofN9/jixB3kyuIJDxfJCyRpX8Bg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/record/prev_sha256",
+      "value": "f7f4507394309ea231ccf7dae39026de725f59dcc4ac46edc9a5252c4a9a1c53"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/signature",
+      "value": "rd+1WBh3a5/s4rJVzEuKWuLNbLm/5mXC9M15DXAz+9FaIFLFZkflDmB6NfXUDFQjcXu6e/SFdiPPn+9czAabAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/record/prev_sha256",
+      "value": "b485e455c3310cfc55d3fdc3dd3a647790b683f3d0fb323909f0bf9e21d997fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/signature",
+      "value": "a8Kz3f1T21DFCino5V+AZkofsp3lzvsxKNc4BaLbjKecDqzXEpSek867r1cw74sXRGtTrC+ItJxQvWfVW0GNAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/record/prev_sha256",
+      "value": "1bedf26c71f5f011986b082806f30791298a91d9bfbcd0bcefce7900f68313aa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/signature",
+      "value": "UZyDtVM2CJzGHdSGiS+DvpZ0BaLYvrerxV3wRljNN7oCrpHG1Tue+jDZs1+V7qOOBObnoR40QGHiZIYhlrK7BQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/record/prev_sha256",
+      "value": "6e3595e13cad5554ad8939d92062aeb514938db3a5d46db961c72c9396ae5f09"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/signature",
+      "value": "BmbXB9pT0QiE1zmolG1+1jSARQp+0w0RXcytx+fx07Zd9IYB00kVA5mp5ZAQK/8lX39fL5mNFZMIdk6ldNbmCA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/record/prev_sha256",
+      "value": "81e81973fb969e310fac4eac13c7f95ab53a91e99d0134bc6e52eb686c3fee84"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/signature",
+      "value": "dIb0M5clzh1T9HiBcM12p/Gcw0VZ2BEb+DnZdS8jklvqw4XrX9eF78azaRLAhsYD2W8zBG5PishKhsE5Q/faCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/record/prev_sha256",
+      "value": "7bd39b291f2e9f7c9994f622b62c0ead6e9da60788be2d69936980f095d245dd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/signature",
+      "value": "43rE6IdLqti1ua+EE6ioWJIs4UVGS4vSXY5KaIYLhTi6R9NCfaTwhi/iTx3jFK02DivdhTcWVsLV/3lKxFnBBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/record/prev_sha256",
+      "value": "89022a7532fd699bb187758b25a1d50ded6e3c588820e5dc50c06dcdd5807cb9"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/signature",
+      "value": "+qXCX+WluFelecurUFEXE5NvdAHwGPigmhalqHIz5jqpr3hE7WVsLH5cjSPR6EnflJOVIkfMQ4svI3eIc8w4BA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/record/prev_sha256",
+      "value": "b132e2083d3d1a2e71b7cad7355f59cc508d75a5b07135e9495ecdd3b66acec0"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/signature",
+      "value": "EvzxnKu4DnS4J/yHD9npWYnywDG+tTUs5OhQIQCVrfLKtPIE4WyuQ5o+daudr6VxqQnzlO0jBdfoiXHlfqzNCw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/record/prev_sha256",
+      "value": "fb8f8e6d4528d644f0f15eff88f5388f7c3383a2aa7b9049e5568065e2cf5f54"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/signature",
+      "value": "U7DvwuV3334dc5bNWLt8TmWfMWe5l5zGsvIJm9TnqWWmkR8R0qcYrMmxB1uCf/rwDNFhdbxgN8NqQe9kTv2PAA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/record/prev_sha256",
+      "value": "d4f1f24d8036f2e19cffa9158e783436db92ab072ef51a962463a33ce5b37f2c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/signature",
+      "value": "a1qmWvRh1hdpyZwxddRAE8cqmXMCEFD4kQWymp74eJue2PbxWYJ/14w7JlOyd4pURyAErbtNqskx9gl8y2OXBA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/record/prev_sha256",
+      "value": "dad638948f7c8f9909705311a3ee76ba4b0e69784b7104849642d62d73584827"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/signature",
+      "value": "DyZ2yj3c9slEylcSXG0m3n7NlSNYHN7XO9Nq1IOWq4/N34sv4DT4O72AB5j7eU4UmOHtfoWb/+OKVUEraaS0Dg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/record/prev_sha256",
+      "value": "d8a80801f12e50593b36bcb113986d76589217486287c9dc3a842c6ff1a62984"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/signature",
+      "value": "pzvQz0EOxaTzq0Ubv1bsJdZX4VbmZaMrgKasyUpvGdgVE9f10x3FyJJNz/xSPldgVSsAr1JV575ccP76aHf/AA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/37/record/prev_sha256",
+      "value": "3c9f26a2fab022c7649479e453321ed97ed3bb974e29abf7a9e75202bbf293fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/37/signature",
+      "value": "OLIHbByyh+wfNZbyr/nhzIA+1Z6dR9UB5BxxdkDdjtuk37IURPAAGyQujltVmwiYSvVRECUGAiGf/HwRlaZ+AA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/record/prev_sha256",
+      "value": "fc677871038b1421ac69239c50eaadf76e2c633a7753e42f0ceff50ce54e9ac2"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/signature",
+      "value": "i14cb5YoCPthX4VEWcJtb9rPhwFGh9wsh8XFDnaVY66DgAMy3VE4KBf6P+hmcxbop2xSftN3yMD66sua/UldDQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/data/manifest_sha256",
+      "value": "88b6bfff18b6cfce5f8250174b9ae41ac5606a9369aa6f6a85fc747b815bf006"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/prev_sha256",
+      "value": "147f378139957a818f9dc765f7d79452ae945736a642c25a86b5a74f5b35e2a8"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/signature",
+      "value": "1ERloZpcXU7Y5AGeTbNkevdyy3smOq2gmcSins4vvisw/AoD24ivgSe1XgSZ7PzbQBxN5ANE4U3IaiSvQDDFCw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/prev_sha256",
+      "value": "52f6bfa131f8291411e397d8d174bda243c966fabb60ecad21a25e505a0bcdcb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/signature",
+      "value": "voWrpMovyXFoBJqtt3zQd/dmzKP9FOSyUx/QScfYZeVxQ0SzwLTDDjT0w0ZR0FgeINmWdWuY5JBWz9fTPdnuCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/prev_sha256",
+      "value": "5b90be6a9e658dcbf280ba7df804ecc8de0a8b535252ddd66d813eb5c93846c4"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/signature",
+      "value": "cpDowjawhc8lGwtM/FIVOT2HqhoSlucG0aogL58/TN9bdUXxDBFBmauz8uSSjdtoAZjgUjiAHeEfkbG1oWJhAQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/prev_sha256",
+      "value": "87ac72d06a2246f12ba58e320ee9825c7dc72e7d18ebfc5de0c96ddaa71c2962"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/signature",
+      "value": "1cYCGwN28eAnEUstnn8+RFfx1HLGO2YoN6e0yinOWJfbpYvhnwFiXQgNzX7KE0tTZT+9lYN9PNUEnAw9H7hbBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/prev_sha256",
+      "value": "d568fd59205c5ca931a3c0c5f2127c83e0aeb0cc2dc0975491df421a3577c7b8"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/signature",
+      "value": "dRCU/l8n2vdp4BR6VB4JCTPyEKT40YlZBMfSRdQEyLbUq6vXjocyFyUhYxTlsGOk9u8DENT0ns3nl8y79OMZBw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/prev_sha256",
+      "value": "7eecfb9335d38b55ce3400cbd728412f48b63eb0c2fc10b5f8c28ba169c98b9e"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/signature",
+      "value": "eDtJz0NG4l4WNaPJWAjOpg8DWFFqErNW7bCsOcuJoupQ/RRsB31T1rMMgQXRNi1V7oxqJsNMZsti+PBCYNsPCA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/prev_sha256",
+      "value": "17ce7b675056357942bf82b2f7f555e71347f4e092a968ecc98f741bc0e5a163"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/signature",
+      "value": "Z5Fo2VeddJ5Sqemr0qtXfYtAR4J1Gd5LOI2AG2vb1htdPfxgAXPouCex0wG+POegWoxTnvpjXHXg8B+SSUrYCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/prev_sha256",
+      "value": "a0206d18834be679e6e7c3503eb76ac558823c272466150b437c41c9c6218a05"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/signature",
+      "value": "KH19nQ3e3xzJBS+45dsgqzOXL0R3JADR4MTMZKkVIJDrbINw/DlzeyMvfxTDrMv15GE8HtJWXaOZM4suEfKHCg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/prev_sha256",
+      "value": "cade8842347cd18baddff2bb68933c90084ce593184fe9c29636f2504bc6320a"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/signature",
+      "value": "25JepnqniPhYJK2GIoCKFvf7tiojCw0Al818omIiujIeq26wcTlGYsRTFgpCgoVMu6cdMliA5Omg5ZalczsgDg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/data/head_sha256",
+      "value": "59e5523f5dae151b1b186d7c3b9757a806611f5e8e18bd324b20fcf30b7d0615"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/record/prev_sha256",
+      "value": "59e5523f5dae151b1b186d7c3b9757a806611f5e8e18bd324b20fcf30b7d0615"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/48/signature",
+      "value": "91YgmTs6J26rvJRtPwdkTgetq/J5siwjRQu2OE2WAGaW9KnIz7HrqGB+L7eM5U9hv0kCK+2RtEZtGJlWOqE7CA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/0/record/data/isolation/devices/~1dev~1sev-guest",
+      "value": "hidden"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/0/record/data/isolation/devices/~1dev~1tdx_guest",
+      "value": "absent"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/0/record/data/isolation/tdx_measurements",
+      "value": "absent"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/0/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/0/signature",
+      "value": "2v5YYE8iM3ljT8pB1Uvo7SsD+D37oPhaMKlwjAxNX9L4ES6wF3GoAQbA+INAtDL/gr0YyDBV09HPu2J0TxoUBA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/1/record/prev_sha256",
+      "value": "dd305683fe145712732ad8b9094f83bca1eb33e959ac2ee8b5151b617e382060"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/1/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/1/signature",
+      "value": "+23ic9oaWViXFA2tYH/8le4jJL/YE3dblZhvZX0CKRNRaMf8r2lbwTt5/yBjh/OdMjQQHtzcRyWrTFKqx+QwAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/2/record/data/if_session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/2/record/prev_sha256",
+      "value": "0b4ed1b9bed3edd3682b83c38a41610434766f4ca6f8fa14357fe2ee083e2d3b"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/2/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/2/signature",
+      "value": "ClVbW6xLlusRdX5R8Uds4AquPUQY5LzKr/VlNNsg9/tpTz2yI7bAv8ytahkIk2apqAtJR+wWGRxkjNu67IkxDw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/3/record/prev_sha256",
+      "value": "e6ddaa8524852c5e9392857011080423431b07e09a96663ae17bf607dcfe8318"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/3/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/3/signature",
+      "value": "X2mu2jUHdiXRtzn9a5f4dnVbVMdeAoXrjJxyNDUlFf3oh+C+2qvs1FOonGEeMqqrvxmYSvJlft/vw8mO5348Bw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/4/record/prev_sha256",
+      "value": "77147ed4969449b5f98d9fec8aa43ee4bbc0ea9e044d6c3d9d0cf32c7cb62a36"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/4/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/4/signature",
+      "value": "yRaSKIpYzR8E5/Zw6txQQbLp6rqrxCrEVNtdETW4ew6iLdTCOubtQs38oi5XOS1zlfTuE13kubHRAEylxJmUAA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/5/record/prev_sha256",
+      "value": "b7bf17dc88760d9561aa987cb1287626a0144cc1247e7d60ac9c1deea44725df"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/5/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/5/signature",
+      "value": "mUF69eQ7bJCzK9yQSUr8dclVS2zza1SWE7RXUFPMd2009UHxpQ0Ng/Y3Xq+es/UmUxe09TkPwEu7DxWP8etZCQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/6/record/prev_sha256",
+      "value": "2449415beec9bc6d81ca3b4e2b8f7cbd4d10394e9bcb6647e7b3b1b2ef088f42"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/6/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/6/signature",
+      "value": "2Cnkn8edD77hlQk0E2pGIrKpT+lCrKaK5i3Hy2OdDOjcQfuSFfR3jBDqAp9BJPSwVVPlwlBtTm1EkHY4M9e5BQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/7/record/prev_sha256",
+      "value": "4ff249d205e03f7ad8681a3743089d22b6006b3dd3884fd2716bd13379c0c229"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/7/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/7/signature",
+      "value": "JVPNGk9QY93KT9wDUIgt9D23o31y2k3MUMVzYZyh/EeyNlIKHhLh3meRvY3CrQqfQVifv2Zo7dEQYHkc0fmkDA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/8/record/prev_sha256",
+      "value": "842ad88e7cf5be34a94a2b6a73cd2f38a642c7995fbcf8df05e1d619fd772cbe"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/8/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/8/signature",
+      "value": "hU2ydSgA0CMZGyag+w+G4hVl0kjBGRYSHp4HOu/XK1+WsPCLD4iJ0mNNubb1m9NbbybNVLSy3lNleVoS7PmjCA=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/9/record/prev_sha256",
+      "value": "43c0c3b184651dc9e8c1a331654ee64323620fb62e50519ffa992a93b3843bda"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/9/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/9/signature",
+      "value": "+1wPn7rP3PmgdXxpU/0c/YKWKRA1EZyr+cc2wSMcuisX2dgNIPBVR9mogsyz2WHimELBtYmTYU0ce7mp/8eSBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/10/record/prev_sha256",
+      "value": "1dac83f62bfb52a4c9795e4d2b07bd58d097c14f1833a4f1a1f2d4d9ce648cd7"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/10/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/10/signature",
+      "value": "sEbAWI+VNmh658Hbb8q3DWrBrq6QmLZDZUGhOmgfaLSr2qVXuGq5t+iFU2jBcA1Qegs9TfrGG+MqU/oiNjhIBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/11/record/data/head_sha256",
+      "value": "12ddcf57b6650451984a656f2f6ff7f2d16beba5a62db282121dc99cff07d539"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/11/record/prev_sha256",
+      "value": "12ddcf57b6650451984a656f2f6ff7f2d16beba5a62db282121dc99cff07d539"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/11/record/session_sha256",
+      "value": "59cd2e522fa9ef72aff3dcf8e6e238838f85b951333a0c0e8b567ec9ef18152a"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/records/11/signature",
+      "value": "CSmhQd9pqS8yp4UONu5IUvvlIt7eUyyye7Zr6Q+ZslLjbnuI+JywKKo7Num30vUO9hS6ksLKRomHd9s+3+13Dw=="
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/measurement_name",
+      "value": "cpu-gcp-snp-milan-sbx-1.15.0-4vcpu"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/platform/clocksource",
+      "value": "kvm-clock"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/platform/machine_type",
+      "value": "n2d-standard-4"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/platform/mem_total_bytes",
+      "value": 16765308928
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/platform/tsc_protection",
+      "value": "none"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/release_id",
+      "value": "8c2f4a6e-1b3d-4f5a-8e7c-9d0b1a2c3e4f"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/start_request_sha256",
+      "value": "e03ad4de622512a9d7c498700c6f9bc541e29cef04dc7e47b51f8144e005bbb6"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session/tee_type",
+      "value": "sev-snp"
+    },
+    {
+      "op": "replace",
+      "path": "/sandboxes/9dd4b6c3-4426-4358-9dbe-453509d035d0/session_signature",
+      "value": "MEQCIF5AyME1+0afONVNAOaZfgMeGGC6k0PWi9zJFTrSTTL7AiBUe31uUyVaqXv4m/a1RY/Qk3Fl3OPQkuXTkNVSfnpEYA=="
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A TD of another TEE in the run (J12)"
+}

@@ -1,0 +1,139 @@
+{
+  "base": "GR-02",
+  "edit": "the signed manifest's deadline.elapsed_seconds is one more",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "d7b23242-0835-43a9-a6c1-64aa6b8129d1",
+      "seq": 40
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-35",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/manifest/deadline/elapsed_seconds",
+      "value": 3607
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/record/data/manifest_sha256",
+      "value": "e160506163e2f99d044dfcc984a5ae334b0c6c5e2a27f33c34f02253d6aaab97"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/55/signature",
+      "value": "r850aoeNwocnyqrImq96D6WUb1LXYifeWd5qdFsqguCfs4pCXxVtn1cULxmCx4/83em1w6nDLITpi9D1PBciBw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/record/prev_sha256",
+      "value": "8296a301a803bafa3d7c5fb8d3f7f776d41ea80a23b31a0063725452f8ac2109"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/56/signature",
+      "value": "1qZgBG7iGG77i54cffLdwOAuwIaAiBxzflLsksIyiul3C70ojPewB6B12vi+PL3hJUyBn2Z9SFxbTzuX4CQnAA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/record/prev_sha256",
+      "value": "975edf4188e31808709ec7ebc131b9ecf271482596b100a6ff34d7633e5b1995"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/57/signature",
+      "value": "QP2SImsQZPUvZ1klABZyCugzwJ9hCF8d84zVs6tTw9fZZNk44TzZViuvhwqk1oL18ZLDzohibTiSfMKFKObfDg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/record/prev_sha256",
+      "value": "0b50570df83da9519c9951b23f3b7e55fed2fbacec23338f0c2f2499a7cbfe42"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/58/signature",
+      "value": "p/5d0+hU9zVK18HrAdSr37AwmP2YRxiqx/o1nBCgV20TS8uyOsjFKs5OBvpFCSUCeeKwEjd+MyVqR4piPbpFBg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/record/prev_sha256",
+      "value": "dc0fa6e361eacf55d47c63bd0506f5742b2525cfb4bec2935bd03d5b92888731"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/59/signature",
+      "value": "J9TMIHYx+oqmDgFdJ++KrXwwwfPiP+KgWXLiWd48CwP3EHXFsXEmEfRu37mHk0fo3GUdlO+d4aGRy/4j6uMoDA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/record/prev_sha256",
+      "value": "2f87e1b718395ead37f2b6b2f82e7baf02a48a7afc5c06571d5a3ad5393d7306"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/60/signature",
+      "value": "qxh+z1P4tx260DRrlbOT3UnrnDKFbDoYYENJQawnWGvmVRgCNxAX9DWc5BBuMoNF4ije8l3UB725TPmXLtdpDg=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/record/prev_sha256",
+      "value": "ea8b5dd97726af0f797158df4cfbaa5fbf598f495e8af662e7b53cc68f04cdd0"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/61/signature",
+      "value": "TvbrKowXcL5Cd4iBqxRnTOqy2Hdb9erBO5R42F23ZTJDwi3nndE8AcC0sl/QSalUnNpqFhQSjZJKO3STMUDuDA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/record/prev_sha256",
+      "value": "03aff9a50ce1976216902bce6a9f86a522b0347a4c22f845bc68a028953db563"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/62/signature",
+      "value": "qjXI4RFaJny73j1nGoHZYMbpUjms72M1AAVnK6QzakXiDmcnQHiO5I90njF8rIryVIdZSCSSFB5kgCMqPV+yAw=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/record/prev_sha256",
+      "value": "3e81d5064de7edfbf328466c81d31cdb41f45742bb5949c822fa8ae9014f518d"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/63/signature",
+      "value": "81/WrAXndDTNVespG+TNXOxJa8++s+gSEvJlYVhNl3RKAwAYmQ2/JZOmTh5zYPooss/s0zAw1upxhyyH2L+CBA=="
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/64/record/data/head_sha256",
+      "value": "ca04e78bc8addd94e06009edde37745ce8c900e9a1c7f49247925053c838a578"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/64/record/prev_sha256",
+      "value": "ca04e78bc8addd94e06009edde37745ce8c900e9a1c7f49247925053c838a578"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/64/signature",
+      "value": "Iru6+rsoLwBpBE7Iz7xF30Ynjt17Oo+ErextXQJogX/5orkWPEtdhcBnhNTFQ04FXQJI12IWb9ZmoyGZg4G7DQ=="
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "manifest.deadline differs from the record"
+}

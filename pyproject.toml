@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "chutes-sandbox-runtime"
+version = "0.0.0"
+description = "Development workspace for the sandbox runtime packages of the Chutes sandbox images"
+authors = ["Chutes <support@chutes.ai>"]
+package-mode = false
+
+# The runtime packages under src/ are not installed: the tests put their source roots on sys.path
+# (tests/unit/sandbox/conftest.py). The versions are those the guest images install.
+[tool.poetry.dependencies]
+python = ">=3.12,<3.15"
+aiohttp = "3.12.15"
+cryptography = "45.0.7"
+pyyaml = "6.0.2"
+
+# The session-start and container code (chutes_sandbox.start, chutes_sandbox.container) imports
+# chutes_agent from chutes-vm-images; in a guest image both are installed in one environment. The
+# tests take chutes-agent and the two guest packages it depends on from the chutes-vm-images commit
+# the Makefile pins (VM_IMAGES_COMMIT), checked out by `make deps` under .deps/.
+[tool.poetry.group.dev.dependencies]
+pytest = "8.4.2"
+pytest-asyncio = "1.2.0"
+jinja2 = "3.1.6"
+chutes-agent = {path = ".deps/chutes-vm-images/src/chutes-agent", develop = true}
+chutes-guest-common = {path = ".deps/chutes-vm-images/src/chutes-guest-common", develop = true}
+chutes-guest-services = {path = ".deps/chutes-vm-images/src/chutes-guest-services", develop = true}
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"

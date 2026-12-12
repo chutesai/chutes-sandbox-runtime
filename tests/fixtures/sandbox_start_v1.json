@@ -1,0 +1,2310 @@
+{
+  "acks": {
+    "failed": {
+      "detail": "{\"code\":\"image_pull_failed\",\"message\":\"podman pull failed\"}",
+      "status": "failed"
+    },
+    "failed_detail_keys": [
+      "code",
+      "message"
+    ],
+    "ok": {
+      "detail": "{\"session_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"start_request_sha256\":\"89315b92e522ddca619e67d421a2c44c5cbdb346a0932608f27371e843d244fa\"}",
+      "status": "ok"
+    },
+    "ok_detail_keys": [
+      "session_sha256",
+      "start_request_sha256"
+    ],
+    "ordinary_command": {
+      "detail": "sandbox_class",
+      "status": "rejected"
+    },
+    "ordinary_commands": [
+      "deploy_chute",
+      "stop_instance",
+      "seal_egress",
+      "collect_runtime_evidence"
+    ],
+    "unknown_command": {
+      "detail": "<command>",
+      "status": "unknown_command"
+    }
+  },
+  "client_certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBVDCB+6ADAgECAgJaTTAKBggqhkjOPQQDAjAgMR4wHAYDVQQDDBVzYW5kYm94\nLWFwaSAoZml4dHVyZSkwHhcNMjYxMDAxMDAwMDAwWhcNMjcxMDAxMDAwMDAwWjAg\nMR4wHAYDVQQDDBVzYW5kYm94LWFwaSAoZml4dHVyZSkwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATLDHi7P184F+/Y5slRgNVhvMldH9ImZWNUJnbLdgZv7N4hSzsS\nyljWc8bjWiW/etbV65pn3++/cO8v8liGquPNoyUwIzAMBgNVHRMBAf8EAjAAMBMG\nA1UdJQQMMAoGCCsGAQUFBwMCMAoGCCqGSM49BAMCA0gAMEUCIFw1TP/w68FwLp3c\nxTlxlve2bLvzdXzbLds8CGkZ6i/PAiEAivN7mimluhxX1sSMwu36YjCPQa1ezO0T\nDEUG10MuCqQ=\n-----END CERTIFICATE-----\n",
+  "command": "start_sandbox",
+  "failure_codes": [
+    "already_started",
+    "provisioned_boot",
+    "body_invalid",
+    "image_pull_failed",
+    "digest_mismatch",
+    "resources_failed",
+    "storage_failed",
+    "namespace_failed",
+    "readback_mismatch",
+    "dns_unavailable_at_start",
+    "session_failed",
+    "start_deadline"
+  ],
+  "generator": "tests/fixtures/generate_sandbox_fixtures.py",
+  "limits": {
+    "bootstrap_deadline_seconds_max": 600,
+    "failure_poweroff_delay_seconds": 10,
+    "lifetime_max_seconds_max": 86400,
+    "start_deadline_seconds": 900
+  },
+  "mirror": {
+    "endpoint": "198.51.100.10:5002",
+    "repository_prefix": "sandbox/"
+  },
+  "payload_keys": [
+    "bootstrap_deadline_seconds",
+    "caller_kind",
+    "client_spki_sha256",
+    "egress_plan",
+    "enrollment_generation",
+    "image",
+    "lifetime_max_seconds",
+    "measurement_name",
+    "process",
+    "release_id",
+    "role",
+    "run_id",
+    "runtime",
+    "sandbox_id",
+    "server_id",
+    "service_nonce",
+    "trial_id"
+  ],
+  "payloads": {
+    "invalid": [
+      {
+        "code": "body_invalid",
+        "name": "missing_field",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "unknown_field",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "secret_env": {
+            "K": "v"
+          },
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "sandbox_id_uppercase",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3F1D2C4B-5A6E-4F70-8A9B-0C1D2E3F4A5B",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "sandbox_id_not_v4",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-1f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "wrong_server_id",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-1",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "wrong_measurement_name",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-8vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "wrong_enrollment_generation",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 2,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "foreign_mirror",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "sandbox-api:5000",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "mirror_fqdn_not_the_measured_value",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "sandbox-api.example:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "repository_outside_sandbox",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "digest_not_sha256",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha512:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "platform_arm64",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/arm64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "non_static_runtime_memory",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 12884901888,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "non_static_runtime_tmpfs_size",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 4294967296
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_refused_ip_literal",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "198.51.100.10"
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_refused_platform_endpoint",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "metadata.google.internal"
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_shorthand_not_expanded",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": "none",
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "caller_kind_service",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "service",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "console_with_runner_caller",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "client_spki_mismatch",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "lifetime_above_86400",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 86401,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "bootstrap_deadline_above_600",
+        "payload": {
+          "bootstrap_deadline_seconds": 601,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "lifetime_float",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200.0,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "env_name_invalid",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {
+              "1BAD": "x"
+            },
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "workdir_relative",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": "work"
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "service_nonce_short",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "abc",
+          "trial_id": null
+        }
+      }
+    ],
+    "valid": [
+      {
+        "name": "console_tmpfs",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        },
+        "start_request_sha256": "89315b92e522ddca619e67d421a2c44c5cbdb346a0932608f27371e843d244fa"
+      },
+      {
+        "name": "run_owned_scratch_with_setup",
+        "payload": {
+          "bootstrap_deadline_seconds": 300,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "*",
+                  "ports": [
+                    80,
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": {
+              "allow": []
+            },
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": {
+              "allow": [
+                {
+                  "host": "pypi.org"
+                }
+              ]
+            }
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "0397c984c14b55d00d58ced4ecfa405a474310d893ee39d16b336cc27c805505",
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/tasks/swebench-verified/django__django-11099/agent_ready",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {
+              "LANG": "C.UTF-8"
+            },
+            "user": "1000:1000",
+            "workdir": "/work"
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "agent",
+          "run_id": "run-0b5e",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "scratch",
+              "tmpfs_bytes": 0
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": "trial-0b5e-1"
+        },
+        "start_request_sha256": "cbb1a559122249d5a42faba4484de8a1e30d7fb41b6c0c03e3dc5c7432ae1669"
+      }
+    ]
+  },
+  "platform_endpoints": {
+    "cidrs": [
+      "10.16.0.0/20",
+      "93.184.216.34/32"
+    ],
+    "names": [
+      "93-184-216-34.sslip.example",
+      "internal",
+      "sandbox-api"
+    ],
+    "schema": "chutes.sandbox-platform-endpoints.v1"
+  },
+  "process_vectors": [
+    {
+      "effective": {
+        "env": {
+          "LANG": "C.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "user": "app",
+        "workdir": "/srv/app"
+      },
+      "effective_summary": {
+        "env_names": [
+          "LANG",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "env_sha256": "45072b5c2953d858adb24593dd726fe5358d92015da6c42fc881ae58e1203c1a",
+        "user": "app",
+        "workdir": "/srv/app"
+      },
+      "image_config": {
+        "architecture": "amd64",
+        "config": {
+          "Env": [
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "LANG=C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE=1"
+          ],
+          "User": "app",
+          "WorkingDir": "/srv/app"
+        },
+        "os": "linux"
+      },
+      "name": "image_defaults_no_override",
+      "process": {
+        "env": {},
+        "user": null,
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": null,
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "LANG": "C.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "user": "root",
+        "workdir": "/srv/app"
+      },
+      "effective_summary": {
+        "env_names": [
+          "LANG",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "env_sha256": "45072b5c2953d858adb24593dd726fe5358d92015da6c42fc881ae58e1203c1a",
+        "user": "root",
+        "workdir": "/srv/app"
+      },
+      "image_config": {
+        "architecture": "amd64",
+        "config": {
+          "Env": [
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "LANG=C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE=1"
+          ],
+          "User": "app",
+          "WorkingDir": "/srv/app"
+        },
+        "os": "linux"
+      },
+      "name": "user_override",
+      "process": {
+        "env": {},
+        "user": "root",
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": "root",
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "LANG": "C.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "user": "app",
+        "workdir": "/work"
+      },
+      "effective_summary": {
+        "env_names": [
+          "LANG",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "env_sha256": "45072b5c2953d858adb24593dd726fe5358d92015da6c42fc881ae58e1203c1a",
+        "user": "app",
+        "workdir": "/work"
+      },
+      "image_config": {
+        "architecture": "amd64",
+        "config": {
+          "Env": [
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "LANG=C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE=1"
+          ],
+          "User": "app",
+          "WorkingDir": "/srv/app"
+        },
+        "os": "linux"
+      },
+      "name": "workdir_override",
+      "process": {
+        "env": {},
+        "user": null,
+        "workdir": "/work"
+      },
+      "requested_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": null,
+        "workdir": "/work"
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "EXTRA": "1",
+          "LANG": "en_US.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "user": "app",
+        "workdir": "/srv/app"
+      },
+      "effective_summary": {
+        "env_names": [
+          "EXTRA",
+          "LANG",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "env_sha256": "4a276009a8c68303b8467cadbddfd6bfcd45d9e2bfb57e9b9b7e4cb2b3c6271f",
+        "user": "app",
+        "workdir": "/srv/app"
+      },
+      "image_config": {
+        "architecture": "amd64",
+        "config": {
+          "Env": [
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "LANG=C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE=1"
+          ],
+          "User": "app",
+          "WorkingDir": "/srv/app"
+        },
+        "os": "linux"
+      },
+      "name": "env_override_of_an_image_name",
+      "process": {
+        "env": {
+          "EXTRA": "1",
+          "LANG": "en_US.UTF-8"
+        },
+        "user": null,
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [
+          "EXTRA",
+          "LANG"
+        ],
+        "env_sha256": "0a0b0d8ccbc5718a342f94df860cfcaf7a31cbee89f65401cbbd146000b7c4a8",
+        "user": null,
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "LANG": "C.UTF-8",
+          "PATH": "/opt/bin",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "user": "1000:1000",
+        "workdir": "/tmp"
+      },
+      "effective_summary": {
+        "env_names": [
+          "LANG",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "env_sha256": "5d0ff3833c5f3cf40692a4ad54c5309e0e9ba607ea9af6c4ccb58c735bb3414c",
+        "user": "1000:1000",
+        "workdir": "/tmp"
+      },
+      "image_config": {
+        "architecture": "amd64",
+        "config": {
+          "Env": [
+            "PATH=/usr/local/bin:/usr/bin:/bin",
+            "LANG=C.UTF-8",
+            "PYTHONDONTWRITEBYTECODE=1"
+          ],
+          "User": "app",
+          "WorkingDir": "/srv/app"
+        },
+        "os": "linux"
+      },
+      "name": "every_override",
+      "process": {
+        "env": {
+          "PATH": "/opt/bin"
+        },
+        "user": "1000:1000",
+        "workdir": "/tmp"
+      },
+      "requested_summary": {
+        "env_names": [
+          "PATH"
+        ],
+        "env_sha256": "428b070c1963127671ca4d3e8a033fe6f47a1806326a05b70d80d3abb477d17f",
+        "user": "1000:1000",
+        "workdir": "/tmp"
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {},
+        "user": "",
+        "workdir": "/"
+      },
+      "effective_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": "",
+        "workdir": "/"
+      },
+      "image_config": {},
+      "name": "empty_image_config",
+      "process": {
+        "env": {},
+        "user": null,
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": null,
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "A": "1"
+        },
+        "user": "",
+        "workdir": "/"
+      },
+      "effective_summary": {
+        "env_names": [
+          "A"
+        ],
+        "env_sha256": "c73dd9fca58e98a9585e9df9e8bcde99fed2bb2f058b328bf119704a2b819b5d",
+        "user": "",
+        "workdir": "/"
+      },
+      "image_config": {
+        "config": {}
+      },
+      "name": "empty_config_object_with_env_override",
+      "process": {
+        "env": {
+          "A": "1"
+        },
+        "user": null,
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [
+          "A"
+        ],
+        "env_sha256": "c73dd9fca58e98a9585e9df9e8bcde99fed2bb2f058b328bf119704a2b819b5d",
+        "user": null,
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    },
+    {
+      "effective": {
+        "env": {
+          "A": "2",
+          "B": "x=y"
+        },
+        "user": "",
+        "workdir": "/"
+      },
+      "effective_summary": {
+        "env_names": [
+          "A",
+          "B"
+        ],
+        "env_sha256": "683b208037627a29240ad15bd5157bc68918a653c1ba5a4fc815a1126eeb6cd3",
+        "user": "",
+        "workdir": "/"
+      },
+      "image_config": {
+        "config": {
+          "Env": [
+            "A=1",
+            "A=2",
+            "BARE",
+            "B=x=y"
+          ]
+        }
+      },
+      "name": "later_image_entry_wins_and_bare_names_skipped",
+      "process": {
+        "env": {},
+        "user": null,
+        "workdir": null
+      },
+      "requested_summary": {
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "user": null,
+        "workdir": null
+      },
+      "storage_modes": [
+        "tmpfs",
+        "scratch"
+      ]
+    }
+  ],
+  "registration": {
+    "enrollment_generation": 1,
+    "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+    "server_id": "gcp-4815162342108"
+  },
+  "runtime_policies": {
+    "scratch": {
+      "app": {
+        "cpu_millis": 3000,
+        "memory_bytes": 10737418240,
+        "pids_max": 4096
+      },
+      "output": {
+        "inline_bytes": 16777216,
+        "stored_bytes": 67108864
+      },
+      "schema": "chutes.sandbox-runtime.v1",
+      "shape": "c3-standard-4",
+      "storage": {
+        "mode": "scratch",
+        "tmpfs_bytes": 0
+      }
+    },
+    "tmpfs": {
+      "app": {
+        "cpu_millis": 3000,
+        "memory_bytes": 10737418240,
+        "pids_max": 4096
+      },
+      "output": {
+        "inline_bytes": 16777216,
+        "stored_bytes": 67108864
+      },
+      "schema": "chutes.sandbox-runtime.v1",
+      "shape": "c3-standard-4",
+      "storage": {
+        "mode": "tmpfs",
+        "tmpfs_bytes": 8589934592
+      }
+    }
+  },
+  "runtime_policy_sha256": {
+    "scratch": "e15d802fe6b635b16a53380183d920ca2e63ebdf81246beba68bf63597ba3341",
+    "tmpfs": "62266c52ec016e776401f34a1dde534d848a5470557c8d76415028e04350183c"
+  },
+  "schema": "chutes.sandbox-start-vectors.v1"
+}

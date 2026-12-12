@@ -1,0 +1,34 @@
+{
+  "base": "GR-01",
+  "edit": "the stored manifest's reward differs from the signed digest",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "2b3f9622-0cda-4289-a983-9985f3ae141e",
+      "seq": 39
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-17",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/manifest/tasks/0/attempts/0/reward_micros",
+      "value": 0
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A changed manifest"
+}

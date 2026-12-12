@@ -1,0 +1,2 @@
+4ee38fbf38a9d3f383f958f868f1eefabb31f1e095d4e08f44a1394ab0a0b95c  openshell-sandbox-x86_64-unknown-linux-musl.tar.gz
+dcdded7d582ac004e552196958c39dbb8360b802ae3b062e6325c1b90ac83ebe  openshell-sandbox-aarch64-unknown-linux-musl.tar.gz

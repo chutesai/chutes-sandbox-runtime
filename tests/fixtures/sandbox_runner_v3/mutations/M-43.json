@@ -1,0 +1,39 @@
+{
+  "base": "GR-05",
+  "edit": "The API finalizes A (failed, outside in_flight) as platform_fault/run_deadline",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "c39e01b1-5ada-4989-950a-110f969dd158",
+      "seq": null
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-43",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/results/ta/class",
+      "value": "platform_fault"
+    },
+    {
+      "op": "replace",
+      "path": "/results/ta/detail_codes/0",
+      "value": "run_deadline"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A signed failed trial finalized as run_deadline"
+}

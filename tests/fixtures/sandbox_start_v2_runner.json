@@ -1,0 +1,1989 @@
+{
+  "api_endpoint_file": {
+    "document": {
+      "address": "198.51.100.10",
+      "port": 9443
+    },
+    "path": "/etc/chutes-sandbox/api-endpoint.json"
+  },
+  "command": "start_sandbox",
+  "generator": "tests/fixtures/generate_sandbox_fixtures.py",
+  "payload_keys": [
+    "bootstrap_deadline_seconds",
+    "caller_kind",
+    "client_spki_sha256",
+    "egress_plan",
+    "enrollment_generation",
+    "image",
+    "lifetime_max_seconds",
+    "measurement_name",
+    "process",
+    "release_id",
+    "role",
+    "run_id",
+    "run_spec_sha256",
+    "runtime",
+    "sandbox_id",
+    "server_id",
+    "service_nonce",
+    "trial_id"
+  ],
+  "payloads": {
+    "invalid": [
+      {
+        "code": "body_invalid",
+        "name": "missing_run_spec_sha256",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "run_spec_sha256_not_hex",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "000000000000000000000000000000000000000000000000000000000000000",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "process_not_empty",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": "root",
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "process_env_not_empty",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {
+              "A": "1"
+            },
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "runtime_scratch",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "scratch",
+              "tmpfs_bytes": 0
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "image_under_tasks",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/tasks/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "image_without_runner_record",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "image_with_upstream_reference",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "trial_id_set",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": "trial-0b5e-1"
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "run_id_null",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": null,
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "caller_kind_password",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_with_two_hosts",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_with_a_setup_phase",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": {
+              "allow": [
+                {
+                  "host": "pypi.org"
+                }
+              ]
+            }
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_other_port",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    80
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_chutes_one_host",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_chutes_hosts_unsorted",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_chutes_hosts_without_api",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "plan_chutes_hosts_and_pypi",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "v1_agent_payload_with_run_spec_sha256",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "agent",
+          "run_id": "run-0b5e",
+          "run_spec_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": "trial-0b5e-1"
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "v1_console_payload_with_run_spec_sha256",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "password",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "console",
+          "run_id": null,
+          "run_spec_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        }
+      },
+      {
+        "code": "body_invalid",
+        "name": "v1_agent_payload_with_null_run_spec_sha256",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "pypi.org",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": null,
+            "manifest_digest": "sha256:80778bee74102b23a71e5282477ad89c413a8909706c080e286197cf51c0aa4d",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/library/python",
+            "upstream_reference": "docker.io/library/python:3.12-slim"
+          },
+          "lifetime_max_seconds": 7200,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "agent",
+          "run_id": "run-0b5e",
+          "run_spec_sha256": null,
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "3f1d2c4b-5a6e-4f70-8a9b-0c1d2e3f4a5b",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": "trial-0b5e-1"
+        }
+      }
+    ],
+    "valid": [
+      {
+        "name": "runner_model_run",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": [
+                {
+                  "host": "api.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "api.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "certificates.trustedservices.intel.com",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "llm.chutes.ai",
+                  "ports": [
+                    443
+                  ]
+                },
+                {
+                  "host": "nras.attestation.nvidia.com",
+                  "ports": [
+                    443
+                  ]
+                }
+              ]
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        },
+        "start_request_sha256": "1f4e5f08dd7e332286aeadcfa4b0603adc9e93c8607444275420177e4180a7b4"
+      },
+      {
+        "name": "runner_oracle_run",
+        "payload": {
+          "bootstrap_deadline_seconds": 600,
+          "caller_kind": "runner",
+          "client_spki_sha256": "89f557fa000d6229025d976d8378a77952929be39dadbbfb3fd3f01fa5941718",
+          "egress_plan": {
+            "agent": {
+              "allow": []
+            },
+            "grading": null,
+            "schema": "chutes.sandbox-egress-plan.v1",
+            "setup": null
+          },
+          "enrollment_generation": 1,
+          "image": {
+            "build_record_sha256": "39c68b2f1b6ae1c59711f11f598bfc24c545306f75ed40ba5a436fc4323051e2",
+            "manifest_digest": "sha256:ab760496b3dc445c469f342f94914a8c92c7bbc4cf4e9c4c4f96e9f33fa33069",
+            "mirror": "198.51.100.10:5002",
+            "platform": "linux/amd64",
+            "repository": "sandbox/runner/harbor",
+            "upstream_reference": null
+          },
+          "lifetime_max_seconds": 86400,
+          "measurement_name": "cpu-gcp-tdx-1.14.0-4vcpu",
+          "process": {
+            "env": {},
+            "user": null,
+            "workdir": null
+          },
+          "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
+          "role": "runner",
+          "run_id": "run-7f3e",
+          "run_spec_sha256": "7cb2b78ff9a91929e1b89d4b6f6e4d68e49be68442b0248d2aca5f7f855f70f7",
+          "runtime": {
+            "app": {
+              "cpu_millis": 3000,
+              "memory_bytes": 10737418240,
+              "pids_max": 4096
+            },
+            "output": {
+              "inline_bytes": 16777216,
+              "stored_bytes": 67108864
+            },
+            "schema": "chutes.sandbox-runtime.v1",
+            "shape": "c3-standard-4",
+            "storage": {
+              "mode": "tmpfs",
+              "tmpfs_bytes": 8589934592
+            }
+          },
+          "sandbox_id": "6a1b2c3d-4e5f-4a6b-8c7d-8e9f0a1b2c3d",
+          "server_id": "gcp-4815162342108",
+          "service_nonce": "881831f6b5dfc79411caff3e58e7f08995cc2dd55222d623e0c6a2801349fe37",
+          "trial_id": null
+        },
+        "start_request_sha256": "53061930e3999bf5fadfb21da48c2997d95dcc4bf80c6564811b09e0c620fcc6"
+      }
+    ]
+  },
+  "role": "runner",
+  "runner_plans": {
+    "chutes": {
+      "agent": {
+        "allow": [
+          {
+            "host": "api.chutes.ai",
+            "ports": [
+              443
+            ]
+          },
+          {
+            "host": "api.trustedservices.intel.com",
+            "ports": [
+              443
+            ]
+          },
+          {
+            "host": "certificates.trustedservices.intel.com",
+            "ports": [
+              443
+            ]
+          },
+          {
+            "host": "llm.chutes.ai",
+            "ports": [
+              443
+            ]
+          },
+          {
+            "host": "nras.attestation.nvidia.com",
+            "ports": [
+              443
+            ]
+          }
+        ]
+      },
+      "grading": null,
+      "schema": "chutes.sandbox-egress-plan.v1",
+      "setup": null
+    },
+    "openrouter": {
+      "agent": {
+        "allow": [
+          {
+            "host": "openrouter.ai",
+            "ports": [
+              443
+            ]
+          }
+        ]
+      },
+      "grading": null,
+      "schema": "chutes.sandbox-egress-plan.v1",
+      "setup": null
+    },
+    "oracle": {
+      "agent": {
+        "allow": []
+      },
+      "grading": null,
+      "schema": "chutes.sandbox-egress-plan.v1",
+      "setup": null
+    }
+  },
+  "runner_repository_prefix": "sandbox/runner/",
+  "schema": "chutes.sandbox-start-vectors.v2"
+}

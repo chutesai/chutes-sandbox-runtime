@@ -1,0 +1,4615 @@
+{
+ "cases": [
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     }
+    ],
+    "compiled": {
+     "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+       "/usr",
+       "/lib",
+       "/lib64",
+       "/bin",
+       "/sbin",
+       "/etc",
+       "/proc",
+       "/opt",
+       "/workspace"
+      ],
+      "read_write": [
+       "/tmp"
+      ]
+     },
+     "landlock": {
+      "compatibility": "hard_requirement"
+     },
+     "network_policies": {
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "github-ro"
+      },
+      "npm_audit": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        },
+        {
+         "path": "/usr/local/bin/python3.12"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "audit",
+         "host": "registry.npmjs.org",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "npm-ro-audit"
+      },
+      "pypi": {
+       "binaries": [
+        {
+         "path": "/usr/local/bin/pip"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "files.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "host": "pypi.org",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "tcp"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "799f44b67d625909130738b63c5a08fe7d40d05d973486aeef6c3166be6e7b52",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "files.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "pypi.org",
+        "ports": [
+         443,
+         8443
+        ]
+       },
+       {
+        "host": "registry.npmjs.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "2a96d320f20b51263cdd834104f8835b37bbf0472c38cd27e1036ae537986dfc",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "b84a3d83937bf49e8893aa89b33af49a110dc88dc0c390a131fed4974c306118"
+   },
+   "grading": null,
+   "name": "api/base",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     }
+    ],
+    "compiled": {
+     "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+       "/usr",
+       "/lib",
+       "/lib64",
+       "/bin",
+       "/sbin",
+       "/etc",
+       "/proc",
+       "/opt",
+       "/workspace"
+      ],
+      "read_write": [
+       "/tmp"
+      ]
+     },
+     "landlock": {
+      "compatibility": "hard_requirement"
+     },
+     "network_policies": {
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "github-ro"
+      },
+      "npm_audit": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        },
+        {
+         "path": "/usr/local/bin/python3.12"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "audit",
+         "host": "registry.npmjs.org",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "npm-ro-audit"
+      },
+      "pypi": {
+       "binaries": [
+        {
+         "path": "/usr/local/bin/pip"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "files.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "host": "pypi.org",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "tcp"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "799f44b67d625909130738b63c5a08fe7d40d05d973486aeef6c3166be6e7b52",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "echo.example.org",
+      "ports": [
+       443
+      ],
+      "rule": "_provider_echo"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "echo.example.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "files.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "pypi.org",
+        "ports": [
+         443,
+         8443
+        ]
+       },
+       {
+        "host": "registry.npmjs.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "08fc5e86ca57a144cfafb06bf9dd03695a93fb0f63068890b309d575c3d8ef80",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "providers": [
+     {
+      "name": "echo",
+      "profile_sha256": "1616bac4b927d1546db62f47e452f49865c0da2840fa6a1b888a0885cb1d77d6"
+     }
+    ],
+    "received_sha256": "b84a3d83937bf49e8893aa89b33af49a110dc88dc0c390a131fed4974c306118"
+   },
+   "grading": null,
+   "name": "api/base_with_echo_provider",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "dummy",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "key",
+        "required": true
+       }
+      ],
+      "description": "test profile (dummy values only)",
+      "display_name": "echo",
+      "endpoints": [
+       {
+        "access": "read-write",
+        "enforcement": "enforce",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "**.example.net",
+      "ports": [
+       443
+      ],
+      "rule": "cdn"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     }
+    ],
+    "compiled": {
+     "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+       "/usr",
+       "/lib",
+       "/lib64",
+       "/bin",
+       "/sbin",
+       "/etc",
+       "/proc",
+       "/opt",
+       "/workspace"
+      ],
+      "read_write": [
+       "/tmp"
+      ]
+     },
+     "landlock": {
+      "compatibility": "hard_requirement"
+     },
+     "network_policies": {
+      "cdn": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "audit",
+         "host": "**.example.net",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      },
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "github-ro"
+      },
+      "npm_audit": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        },
+        {
+         "path": "/usr/local/bin/python3.12"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "audit",
+         "host": "registry.npmjs.org",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ],
+       "name": "npm-ro-audit"
+      },
+      "pypi": {
+       "binaries": [
+        {
+         "path": "/usr/local/bin/pip"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "files.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "host": "pypi.org",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "tcp"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "ec75d7f6a20c17b3a767af36559482be9690eba4553bcfa9acc199356a3e1b86",
+    "endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "**.example.net",
+      "ports": [
+       443
+      ],
+      "rule": "cdn"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.example.net",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "*.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "files.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "pypi.org",
+        "ports": [
+         443,
+         8443
+        ]
+       },
+       {
+        "host": "registry.npmjs.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "e4e2bf36a6d96300da1e6dd98da8c51fbda33449d61b2c54e2011802c7e16df2",
+    "policy_entries": [
+     {
+      "enforcement": "audit",
+      "host": "**.example.net",
+      "ports": [
+       443
+      ],
+      "rule": "cdn"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm_audit"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "pypi"
+     },
+     {
+      "enforcement": "l4",
+      "host": "pypi.org",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "pypi"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "6ca2a15d797ec433e0bab43c80111e39c009e960e4ef2411e7be8e8107763085"
+   },
+   "grading": null,
+   "name": "api/wildcard_double_star",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n  cdn:\n    endpoints:\n      - {host: \"**.example.net\", port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/version",
+     "reason": "version"
+    }
+   },
+   "grading": null,
+   "name": "api/version_2",
+   "policy": "version: 2\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process/run_as_group",
+     "reason": "identity_required"
+    }
+   },
+   "grading": null,
+   "name": "api/identity_missing",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process/run_as_user",
+     "reason": "identity_root"
+    }
+   },
+   "grading": null,
+   "name": "api/identity_root",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"0\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "api/duplicate_key",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  github_ro:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "api/anchor",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock: &a\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/advisor",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "api/unknown_field",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\nadvisor: true\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/github_ro/endpoints/0/port",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "api/float",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443.0, protocol: rest}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/github_ro/endpoints/0/host",
+     "reason": "host_pattern_unsupported"
+    }
+   },
+   "grading": null,
+   "name": "api/inner_wildcard",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: \"*-api.github.com\", port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/pypi/endpoints/0/host",
+     "reason": "host_pattern_unsupported"
+    }
+   },
+   "grading": null,
+   "name": "api/short_wildcard",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/github_ro/endpoints/0/host",
+     "reason": "ip_literal"
+    }
+   },
+   "grading": null,
+   "name": "api/ip_literal",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: 140.82.112.6, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/ips/endpoints/0",
+     "reason": "hostless"
+    }
+   },
+   "grading": null,
+   "name": "api/hostless",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n  ips:\n    endpoints:\n      - {allowed_ips: [\"198.18.0.0/16\"], port: 443}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/pypi/endpoints/2/allowed_ips",
+     "reason": "allowed_ips_fixed"
+    }
+   },
+   "grading": null,
+   "name": "api/allowed_ips_other",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, allowed_ips: [\"10.0.0.0/8\"], ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/github_audit/endpoints/0",
+     "reason": "enforcement_conflict"
+    }
+   },
+   "grading": null,
+   "name": "api/enforcement_conflict",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n  github_audit:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: audit, access: read-only}\n    binaries: [{path: /usr/bin/git}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/echo_skip/endpoints/0/tls",
+     "reason": "tls_skip_with_credentials"
+    }
+   },
+   "grading": null,
+   "name": "api/tls_skip_with_credentials",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n  echo_skip:\n    endpoints:\n      - {host: echo.example.org, port: 443, tls: skip}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "dummy",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "key",
+        "required": true
+       }
+      ],
+      "description": "test profile (dummy values only)",
+      "display_name": "echo",
+      "endpoints": [
+       {
+        "access": "read-write",
+        "enforcement": "enforce",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/_provider_pypi",
+     "reason": "provider_reserved_rule"
+    }
+   },
+   "grading": null,
+   "name": "api/reserved_rule",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  _provider_pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_middlewares/scan/middleware",
+     "reason": "middleware_not_offered"
+    }
+   },
+   "grading": null,
+   "name": "api/middleware_not_offered",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\nnetwork_middlewares:\n  scan:\n    middleware: example.com/scanner\n    endpoints: {include: [\"*.example.com\"]}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/refresh",
+     "reason": "provider_refresh_not_offered"
+    }
+   },
+   "grading": null,
+   "name": "api/refresh_not_offered",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "refresh": {
+         "strategy": "oauth2_refresh_token"
+        },
+        "required": true
+       }
+      ],
+      "description": "test profile (dummy values only)",
+      "display_name": "echo",
+      "endpoints": [
+       {
+        "access": "read-write",
+        "enforcement": "enforce",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "events.telemetry.data.nvidia.com",
+     "path": "/network_policies/github_ro/endpoints/0",
+     "ports": [
+      443
+     ],
+     "reason": "telemetry_endpoint"
+    }
+   },
+   "grading": null,
+   "name": "api/telemetry",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: events.telemetry.data.nvidia.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "api.sandbox.chutes.internal",
+     "path": "/network_policies/github_ro/endpoints/0",
+     "ports": [
+      443
+     ],
+     "reason": "platform_endpoint"
+    }
+   },
+   "grading": null,
+   "name": "api/platform",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.sandbox.chutes.internal, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [443, 8443], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/pypi/endpoints/2",
+     "reason": "port"
+    }
+   },
+   "grading": null,
+   "name": "api/too_many_ports",
+   "policy": "version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc, /proc, /opt, /workspace]\n  read_write: [/tmp]\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    name: github-ro\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm_audit:\n    name: npm-ro-audit\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}, {path: /usr/local/bin/python3.12}]\n  pypi:\n    endpoints:\n      - {host: \"*.pythonhosted.org\", port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: files.pythonhosted.org, port: 443, protocol: rest, enforcement: enforce, access: full}\n      - {host: pypi.org, ports: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], protocol: tcp}\n    binaries: [{path: /usr/local/bin/pip}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     }
+    ],
+    "compiled": {
+     "network_policies": {
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      },
+      "npm": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "audit",
+         "host": "registry.npmjs.org",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "b30deddbf6508a8b9228360b4519572e4679a9e1e5456e52cd22939a1bc4c44d",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "registry.npmjs.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "922b790d6b43d4dca64311fd1c4a3393c0d94fb65f63ec4e427b667dcca3a5c5",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "49981086cd4d60b553cfb57515c0c410c473fac5103cdd91167b6ec4c3efd15a"
+   },
+   "grading": null,
+   "name": "client/exact-enforce-and-audit",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n  npm:\n    endpoints:\n      - {host: registry.npmjs.org, port: 443, protocol: rest, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "gh": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.github.com",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "read-only",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "17c7d92810a71d2e38f923e84771758fa5baa70d07e0f5c7c89e643d900c5763",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "*.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "gh"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "gh"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443,
+         8443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "7ff9db8f5b9652a6b5cde46755f3c7dd16a298eaa5890dc6566ee8d8bd7482f2",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "*.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "gh"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "gh"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "90af7626f7278a3dae711ebfd6c5f10cc4a9eab970a2f87db539dc61598b0b17"
+   },
+   "grading": null,
+   "name": "client/wildcard-gets-the-synthetic-range",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  gh:\n    endpoints:\n      - {host: \"*.github.com\", port: 443, protocol: rest, enforcement: enforce, access: read-only}\n      - {host: api.github.com, ports: [443, 8443], protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "gh": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "**.github.com",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "read-only",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "e1226d1d1d723a1011107b104ed5e562c96f3ebf729d50401be9e6baa1484a01",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "**.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "gh"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "gh"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443,
+         8443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "7ff9db8f5b9652a6b5cde46755f3c7dd16a298eaa5890dc6566ee8d8bd7482f2",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "**.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "gh"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "gh"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "acec7193b69c910add8898d7e493dba5c2ebee973c0896f6fe096cf181e627f2"
+   },
+   "grading": null,
+   "name": "client/double-star-wildcard",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  gh:\n    endpoints:\n      - {host: \"**.github.com\", port: 443, protocol: rest, enforcement: enforce, access: read-only}\n      - {host: api.github.com, ports: [443, 8443], protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "db": {
+       "binaries": [
+        {
+         "path": "/usr/bin/psql"
+        }
+       ],
+       "endpoints": [
+        {
+         "host": "db.example.org",
+         "port": 5432,
+         "protocol": "tcp"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "89cfa2b84fb2d915876e87d1d5c459c18c66e2e919417e4d90b6c12ecbadc1b8",
+    "endpoints": [
+     {
+      "enforcement": "l4",
+      "host": "db.example.org",
+      "ports": [
+       5432
+      ],
+      "rule": "db"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "db.example.org",
+        "ports": [
+         5432
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "2a6178d38fef6d4d56dd440ea79024f48316e018597a0dd94426ee9acc44bbe5",
+    "policy_entries": [
+     {
+      "enforcement": "l4",
+      "host": "db.example.org",
+      "ports": [
+       5432
+      ],
+      "rule": "db"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "3d439d396fe318ae4f6c40bfdaf059321a56e9c99bd2e134a0d43e99511e2f2b"
+   },
+   "grading": null,
+   "name": "client/tcp-endpoint-is-l4",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  db:\n    endpoints:\n      - {host: db.example.org, port: 5432, protocol: tcp}\n    binaries: [{path: /usr/bin/psql}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "ec95af327a64ca3fe19de944792c3c85db4cf5b1e842b1d33fe47e017108f0e8",
+    "endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "echo.example.org",
+      "ports": [
+       443
+      ],
+      "rule": "_provider_echo"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "echo.example.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "65125dc006e82f61dabbb238af27a695baf8c11a745acda56ce3507a6579b53d",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     }
+    ],
+    "providers": [
+     {
+      "name": "echo",
+      "profile_sha256": "570538e40232af9aee4de201106051c18673b65fc25413296ee8c4f433bcbacd"
+     }
+    ],
+    "received_sha256": "22aad77c4460515ed33e9031c704cadbf12cbac384a46916f96f63b1e370ff51"
+   },
+   "grading": null,
+   "name": "client/profile-endpoints-join-the-fence",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "client/yaml-anchor",
+   "policy": "version: 1\na: &x 1\nb: *x\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "client/yaml-duplicate-key",
+   "policy": "version: 1\nversion: 1\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "client/yaml-tag",
+   "policy": "version: !!int 1\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "client/yaml-two-documents",
+   "policy": "version: 1\n---\nversion: 1\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/foo",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "client/schema-unknown-field",
+   "policy": "version: 1\nfoo: bar\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/version",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "client/schema-float",
+   "policy": "version: 1.0\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/version",
+     "reason": "version"
+    }
+   },
+   "grading": null,
+   "name": "client/version-2",
+   "policy": "version: 2\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process",
+     "reason": "identity_required"
+    }
+   },
+   "grading": null,
+   "name": "client/identity-required",
+   "policy": "version: 1\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process/run_as_user",
+     "reason": "identity_root"
+    }
+   },
+   "grading": null,
+   "name": "client/identity-root",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"0\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process/run_as_group",
+     "reason": "identity_root"
+    }
+   },
+   "grading": null,
+   "name": "client/identity-root-name",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: root\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0",
+     "reason": "hostless"
+    }
+   },
+   "grading": null,
+   "name": "client/hostless",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {port: 443, allowed_ips: [198.18.0.0/16]}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0/host",
+     "reason": "ip_literal"
+    }
+   },
+   "grading": null,
+   "name": "client/ip-literal",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {host: 10.0.0.1, port: 443}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0/host",
+     "reason": "host_pattern_unsupported"
+    }
+   },
+   "grading": null,
+   "name": "client/wildcard-in-label",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {host: \"*-api.example.com\", port: 443}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0/host",
+     "reason": "host_pattern_unsupported"
+    }
+   },
+   "grading": null,
+   "name": "client/wildcard-two-labels",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {host: \"*.com\", port: 443}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0/allowed_ips",
+     "reason": "allowed_ips_fixed"
+    }
+   },
+   "grading": null,
+   "name": "client/allowed-ips-other",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {host: a.example.com, port: 443, allowed_ips: [10.0.0.0/8]}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/r/endpoints/0",
+     "reason": "port"
+    }
+   },
+   "grading": null,
+   "name": "client/port-zero",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  r:\n    endpoints:\n      - {host: a.example.com, port: 0}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/_provider_x",
+     "reason": "provider_reserved_rule"
+    }
+   },
+   "grading": null,
+   "name": "client/reserved-rule",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  _provider_x:\n    endpoints:\n      - {host: a.example.com, port: 443}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_middlewares/m/middleware",
+     "reason": "middleware_not_offered"
+    }
+   },
+   "grading": null,
+   "name": "client/middleware-not-builtin",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_middlewares:\n  m:\n    middleware: acme/redact\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/b/endpoints/0",
+     "reason": "enforcement_conflict"
+    }
+   },
+   "grading": null,
+   "name": "client/enforcement-conflict",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  a:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: full}\n  b:\n    endpoints:\n      - {host: \"*.github.com\", port: 443, protocol: rest, access: full}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/e/endpoints/0/tls",
+     "reason": "tls_skip_with_credentials"
+    }
+   },
+   "grading": null,
+   "name": "client/tls-skip-with-credentials",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  e:\n    endpoints:\n      - {host: echo.example.org, port: 443, tls: skip}\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/refresh",
+     "reason": "provider_refresh_not_offered"
+    }
+   },
+   "grading": null,
+   "name": "client/provider-refresh",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "refresh": {
+         "strategy": "oauth2_refresh_token"
+        },
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "events.telemetry.data.nvidia.com",
+     "path": "/network_policies/t/endpoints/0",
+     "ports": [
+      443
+     ],
+     "reason": "telemetry_endpoint"
+    }
+   },
+   "grading": null,
+   "name": "client/telemetry-endpoint",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  t:\n    endpoints:\n      - {host: events.telemetry.data.nvidia.com, port: 443}\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/a/endpoints/0/port",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "float-in-a-port",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"a.example.com\", \"port\": 443.5}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/x",
+     "reason": "schema"
+    }
+   },
+   "grading": null,
+   "name": "float-scalar-yaml",
+   "policy": "version: 1\nprocess: {run_as_user: \"1000\", run_as_group: \"1000\"}\nx: 1e3\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "yaml"
+    }
+   },
+   "grading": null,
+   "name": "sign-is-yaml",
+   "policy": "version: +1\n",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/m/endpoints/1",
+     "reason": "enforcement_conflict"
+    }
+   },
+   "grading": null,
+   "name": "two-labels-one-rule-host",
+   "policy": "{\"network_policies\": {\"m\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"a.example.com\", \"port\": 443, \"protocol\": \"rest\"}, {\"host\": \"a.example.com\", \"port\": 22, \"protocol\": \"tcp\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "m": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "host": "a.example.com",
+         "port": 443,
+         "protocol": "tcp"
+        },
+        {
+         "host": "a.example.com",
+         "port": 22
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "15b1c96049ba66da56a7e9c8d1c756315db7821314974282ad8c03b26a806b7c",
+    "endpoints": [
+     {
+      "enforcement": "l4",
+      "host": "a.example.com",
+      "ports": [
+       22,
+       443
+      ],
+      "rule": "m"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "a.example.com",
+        "ports": [
+         22,
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "e59add34ecf9cea081b13d63b5bce03295a4962564f141d915c3e6ef928c10d8",
+    "policy_entries": [
+     {
+      "enforcement": "l4",
+      "host": "a.example.com",
+      "ports": [
+       22,
+       443
+      ],
+      "rule": "m"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "0bf0d8b8e86f85092a7aa305bb5c636e38691ede24f1b89a9f5beca605609a68"
+   },
+   "grading": null,
+   "name": "one-label-ports-merge",
+   "policy": "{\"network_policies\": {\"m\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"a.example.com\", \"port\": 443, \"protocol\": \"tcp\"}, {\"host\": \"a.example.com\", \"port\": 22}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/a/endpoints/0",
+     "reason": "port"
+    }
+   },
+   "grading": null,
+   "name": "port-and-ports",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"a.example.com\", \"port\": 1, \"ports\": [2]}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/network_policies/a/endpoints/0",
+     "reason": "port"
+    }
+   },
+   "grading": null,
+   "name": "no-port",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"a.example.com\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": {
+    "agent": {
+     "allow": [
+      {
+       "host": "*.github.com"
+      }
+     ]
+    },
+    "grading": null,
+    "schema": "chutes.sandbox-egress-plan.v1",
+    "setup": null
+   },
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "a": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "db5e16a6eea64ad398291226f13364ed6b62f4b1b15852ae02fda22b2bac097c",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "a"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "58c04134dbbc66be1d393eb21b4489c07ae36d7094a1c9940f1bb17577284500",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "a"
+     }
+    ],
+    "providers": [],
+    "received_sha256": "b8bc238d2c12c7aabbaf1bb6cb749b60c7bb1e8933c2ca65a940697b794f9cdf"
+   },
+   "grading": null,
+   "name": "explicit-egress-contains",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": {
+    "agent": {
+     "allow": [
+      {
+       "host": "*.github.com"
+      }
+     ]
+    },
+    "grading": null,
+    "schema": "chutes.sandbox-egress-plan.v1",
+    "setup": null
+   },
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "api.github.com",
+     "path": "/network_policies/a/endpoints/0",
+     "ports": [
+      8443
+     ],
+     "reason": "outside"
+    }
+   },
+   "grading": null,
+   "name": "explicit-egress-outside",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"api.github.com\", \"port\": 8443}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "api.sandbox.chutes.internal",
+     "path": "/network_policies/a/endpoints/0",
+     "ports": [
+      443
+     ],
+     "reason": "platform_endpoint"
+    }
+   },
+   "grading": null,
+   "name": "platform-name-internal",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"api.sandbox.chutes.internal\", \"port\": 443}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "model-relay.sandbox.chutes.internal",
+     "path": "/network_policies/a/endpoints/0",
+     "ports": [
+      18443
+     ],
+     "reason": "platform_endpoint"
+    }
+   },
+   "grading": null,
+   "name": "relay-name-is-reserved-for-direct",
+   "policy": "{\"network_policies\": {\"a\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"model-relay.sandbox.chutes.internal\", \"port\": 18443}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "providers": [],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+       "/bin",
+       "/etc",
+       "/lib",
+       "/lib64",
+       "/opt",
+       "/proc",
+       "/sbin",
+       "/usr"
+      ],
+      "read_write": [
+       "/tmp"
+      ]
+     },
+     "landlock": {
+      "compatibility": "hard_requirement"
+     },
+     "network_policies": {
+      "task": {
+       "binaries": [
+        {
+         "path": "/**"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "full",
+         "enforcement": "enforce",
+         "host": "pypi.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "rest"
+        }
+       ],
+       "name": "task"
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "43292f36359f7934efb1bb6307a49fb0f3ffbea6c619a17610e4212921f572a4",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "model-relay.sandbox.chutes.internal",
+      "ports": [
+       18443
+      ],
+      "rule": "_provider_run-relay"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "pypi.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443,
+         8443
+        ]
+       },
+       {
+        "host": "pypi.org",
+        "ports": [
+         443
+        ]
+       }
+      ],
+      "relay": {
+       "address": "10.32.0.7",
+       "name": "model-relay.sandbox.chutes.internal",
+       "port": 18443
+      }
+     },
+     "grading": {
+      "allow": [
+       {
+        "host": "pypi.org"
+       }
+      ]
+     },
+     "schema": "chutes.sandbox-egress-plan.v2",
+     "setup": null
+    },
+    "plan_sha256": "1df14bcd3862a223b330e17f4d11ff37292f5fdfdb098581a432d732e98a86a2",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "pypi.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     }
+    ],
+    "providers": [
+     {
+      "name": "run-relay",
+      "profile_sha256": "f2e93be15b230b7fdb1b3e2c595056f8582a83492027bb47007289eff84e6e8f"
+     }
+    ],
+    "received_sha256": "58045e7287d0b95672e41e1be2e6fe92a2c9ba92036c4b0418ffb19f25f103da"
+   },
+   "grading": [
+    {
+     "host": "pypi.org"
+    }
+   ],
+   "name": "hosted-messages-cli",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "header",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "ANTHROPIC_API_KEY"
+        ],
+        "header_name": "x-api-key",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "model-relay.sandbox.chutes.internal",
+        "port": 18443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+       "/bin",
+       "/etc",
+       "/lib",
+       "/lib64",
+       "/opt",
+       "/proc",
+       "/sbin",
+       "/usr"
+      ],
+      "read_write": [
+       "/tmp"
+      ]
+     },
+     "landlock": {
+      "compatibility": "hard_requirement"
+     },
+     "network_policies": {
+      "task": {
+       "binaries": [
+        {
+         "path": "/**"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "full",
+         "enforcement": "enforce",
+         "host": "pypi.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "allowed_ips": [
+          "198.18.0.0/16"
+         ],
+         "enforcement": "enforce",
+         "host": "*.pythonhosted.org",
+         "port": 443,
+         "protocol": "rest"
+        },
+        {
+         "access": "full",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ],
+         "protocol": "rest"
+        }
+       ],
+       "name": "task"
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "43292f36359f7934efb1bb6307a49fb0f3ffbea6c619a17610e4212921f572a4",
+    "endpoints": [
+     {
+      "enforcement": "enforce",
+      "host": "model-relay.sandbox.chutes.internal",
+      "ports": [
+       18443
+      ],
+      "rule": "_provider_run-relay"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "pypi.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "*.pythonhosted.org",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "api.github.com",
+        "ports": [
+         443,
+         8443
+        ]
+       },
+       {
+        "host": "pypi.org",
+        "ports": [
+         443
+        ]
+       }
+      ],
+      "relay": {
+       "address": "10.32.0.7",
+       "name": "model-relay.sandbox.chutes.internal",
+       "port": 18443
+      }
+     },
+     "grading": {
+      "allow": []
+     },
+     "schema": "chutes.sandbox-egress-plan.v2",
+     "setup": null
+    },
+    "plan_sha256": "8b7873eef248317f691a624ec619b2f29115001b86a76218c665cfe3960762a5",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ],
+      "rule": "task"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "pypi.org",
+      "ports": [
+       443
+      ],
+      "rule": "task"
+     }
+    ],
+    "providers": [
+     {
+      "name": "run-relay",
+      "profile_sha256": "8f3599c621cb65290acc377901a3b59c69f84091f5c26cc744a65586eb10ae39"
+     }
+    ],
+    "received_sha256": "58045e7287d0b95672e41e1be2e6fe92a2c9ba92036c4b0418ffb19f25f103da"
+   },
+   "grading": [],
+   "name": "hosted-responses-cli-no-grading-rules",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "RUN_RELAY_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "model-relay.sandbox.chutes.internal",
+        "port": 18443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/endpoints/0",
+     "reason": "schema"
+    }
+   },
+   "grading": [],
+   "name": "hosted-relay-port-differs",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "RUN_RELAY_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "model-relay.sandbox.chutes.internal",
+        "port": 8443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/endpoints/0",
+     "reason": "schema"
+    }
+   },
+   "grading": [],
+   "name": "hosted-relay-name-differs",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "RUN_RELAY_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "other.sandbox.chutes.internal",
+        "port": 18443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "",
+     "reason": "schema"
+    }
+   },
+   "grading": [
+    {
+     "host": "example.org"
+    }
+   ],
+   "name": "hosted-grading-not-contained",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "RUN_RELAY_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "model-relay.sandbox.chutes.internal",
+        "port": 18443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "model-relay.sandbox.chutes.internal",
+     "path": "/network_policies/task/endpoints/0",
+     "ports": [
+      18443
+     ],
+     "reason": "platform_endpoint"
+    }
+   },
+   "grading": [],
+   "name": "hosted-a-task-rule-names-the-relay",
+   "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"model-relay.sandbox.chutes.internal\",\"port\":18443,\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+   "providers": [
+    {
+     "name": "run-relay",
+     "profile": {
+      "binaries": [
+       "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "category": "other",
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "description": "The trial's relay token, sealed by the runner TD",
+        "env_vars": [
+         "RUN_RELAY_TOKEN"
+        ],
+        "header_name": "authorization",
+        "name": "token",
+        "required": true
+       }
+      ],
+      "description": "The per-trial model relay token (not a model key)",
+      "display_name": "run-relay",
+      "endpoints": [
+       {
+        "enforcement": "enforce",
+        "host": "model-relay.sandbox.chutes.internal",
+        "port": 18443,
+        "protocol": "rest",
+        "rules": [
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/messages"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/responses"
+          }
+         },
+         {
+          "allow": {
+           "method": "POST",
+           "path": "/v1/chat/completions"
+          }
+         },
+         {
+          "allow": {
+           "method": "GET",
+           "path": "/v1/models"
+          }
+         },
+         {
+          "allow": {
+           "method": "HEAD",
+           "path": "/api/hello"
+          }
+         }
+        ]
+       }
+      ],
+      "id": "run-relay"
+     }
+    }
+   ],
+   "relay": {
+    "address": "10.32.0.7",
+    "name": "model-relay.sandbox.chutes.internal",
+    "port": 18443
+   }
+  },
+  {
+   "egress": null,
+   "expected": {
+    "audit_endpoints": [],
+    "compiled": {
+     "network_policies": {
+      "github_ro": {
+       "binaries": [
+        {
+         "path": "/usr/bin/curl"
+        }
+       ],
+       "endpoints": [
+        {
+         "access": "read-only",
+         "enforcement": "enforce",
+         "host": "api.github.com",
+         "port": 443,
+         "protocol": "rest"
+        }
+       ]
+      }
+     },
+     "process": {
+      "run_as_group": "1000",
+      "run_as_user": "1000"
+     },
+     "version": 1
+    },
+    "compiled_sha256": "ec95af327a64ca3fe19de944792c3c85db4cf5b1e842b1d33fe47e017108f0e8",
+    "endpoints": [
+     {
+      "enforcement": "audit",
+      "host": "echo.example.org",
+      "ports": [
+       443
+      ],
+      "rule": "_provider_echo"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     }
+    ],
+    "plan": {
+     "agent": {
+      "allow": [
+       {
+        "host": "api.github.com",
+        "ports": [
+         443
+        ]
+       },
+       {
+        "host": "echo.example.org",
+        "ports": [
+         443
+        ]
+       }
+      ]
+     },
+     "grading": null,
+     "schema": "chutes.sandbox-egress-plan.v1",
+     "setup": null
+    },
+    "plan_sha256": "65125dc006e82f61dabbb238af27a695baf8c11a745acda56ce3507a6579b53d",
+    "policy_entries": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "github_ro"
+     }
+    ],
+    "providers": [
+     {
+      "name": "echo",
+      "profile_sha256": "46c228298beb982c9c73ea0f79212f747a647db77f53d044027b6a1ed45822e6"
+     }
+    ],
+    "received_sha256": "22aad77c4460515ed33e9031c704cadbf12cbac384a46916f96f63b1e370ff51"
+   },
+   "grading": null,
+   "name": "credential-env-allowed-names",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "required": true
+       },
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "AWS_ACCESS_KEY_ID",
+         "AWS_SECRET_ACCESS_KEY",
+         "OPENAI_API_KEY",
+         "GITHUB_PAT"
+        ],
+        "name": "key2",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-loader-name",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "LD_PRELOAD"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-denied-prefix-with-a-credential-suffix",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "SSL_CERT_KEY"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-proxy-name",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "HTTPS_PROXY"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-cli-fixed-name",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "XDG_CONFIG_HOME"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-openshell-setting",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "OPENSHELL_GATEWAY_ENDPOINT"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/0/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-no-credential-suffix",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_EXTRA"
+        ],
+        "name": "key",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  },
+  {
+   "egress": null,
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/providers/0/profile/credentials/1/env_vars",
+     "reason": "credential_env_name_not_allowed"
+    }
+   },
+   "grading": null,
+   "name": "credential-env-second-credential-refused",
+   "policy": "version: 1\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  github_ro:\n    endpoints:\n      - {host: api.github.com, port: 443, protocol: rest, enforcement: enforce, access: read-only}\n    binaries: [{path: /usr/bin/curl}]\n",
+   "providers": [
+    {
+     "name": "echo",
+     "profile": {
+      "binaries": [
+       "/usr/bin/curl"
+      ],
+      "credentials": [
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "ECHO_TOKEN"
+        ],
+        "name": "key",
+        "required": true
+       },
+       {
+        "auth_style": "bearer",
+        "env_vars": [
+         "GCONV_PATH"
+        ],
+        "name": "key2",
+        "required": true
+       }
+      ],
+      "endpoints": [
+       {
+        "access": "full",
+        "host": "echo.example.org",
+        "port": 443,
+        "protocol": "rest"
+       }
+      ],
+      "id": "echo"
+     }
+    }
+   ],
+   "relay": null
+  }
+ ],
+ "decisions": [
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "enforce",
+   "host": "echo.example.org",
+   "name": "the-named-rule",
+   "port": 443,
+   "rule": "echo"
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "audit",
+   "host": "echo.example.org",
+   "name": "the-provider-rule",
+   "port": 443,
+   "rule": "_provider_echo"
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "audit",
+   "host": "ECHO.example.org",
+   "name": "an-unknown-rule-takes-the-weakest",
+   "port": 443,
+   "rule": "other"
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "l4",
+   "host": "files.pythonhosted.org",
+   "name": "wildcard-and-exact",
+   "port": 443,
+   "rule": null
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "l4",
+   "host": "files.pythonhosted.org",
+   "name": "port-narrows",
+   "port": 22,
+   "rule": null
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": "enforce",
+   "host": "x.pythonhosted.org",
+   "name": "no-port",
+   "port": null,
+   "rule": "py"
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": null,
+   "host": "example.org",
+   "name": "a-refusal",
+   "port": 443,
+   "rule": null
+  },
+  {
+   "entries": [
+    {
+     "enforcement": "audit",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "_provider_echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "echo.example.org",
+     "ports": [
+      443
+     ],
+     "rule": "echo"
+    },
+    {
+     "enforcement": "enforce",
+     "host": "*.pythonhosted.org",
+     "ports": [
+      443
+     ],
+     "rule": "py"
+    },
+    {
+     "enforcement": "l4",
+     "host": "files.pythonhosted.org",
+     "ports": [
+      443,
+      22
+     ],
+     "rule": "raw"
+    }
+   ],
+   "expected": null,
+   "host": null,
+   "name": "no-host",
+   "port": null,
+   "rule": null
+  }
+ ],
+ "derivation": "openshell-endpoints-v1",
+ "hosted": {
+  "ports": [
+   8443,
+   18443
+  ],
+  "profiles": {
+   "claude-code": {
+    "18443": "f2e93be15b230b7fdb1b3e2c595056f8582a83492027bb47007289eff84e6e8f",
+    "8443": "3a7a5cf5fb912a7c900197f47c6ccc8400b4620725c332ccd3c428b2e2fdbb5d"
+   },
+   "codex": {
+    "18443": "8f3599c621cb65290acc377901a3b59c69f84091f5c26cc744a65586eb10ae39",
+    "8443": "412b55240d8af35d138bee51260d5df5a3e518fff1c732fdfdded6df08cfd8eb"
+   }
+  },
+  "relay_name": "model-relay.sandbox.chutes.internal",
+  "runs": [
+   {
+    "agent": "claude-code",
+    "allow": [
+     {
+      "host": "pypi.org"
+     },
+     {
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ]
+     },
+     {
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ]
+     }
+    ],
+    "expected": {
+     "base_policy_sha256": "d9c7b10b7f907e5d4ef0a442c277ae2ec58f0bb0edd4e241924e153b03cfd1ef",
+     "compiled_sha256": "32c21abdf80d4897baae31e1b0c6a2727c246ef82fb858db412dd1663ead9077",
+     "plan": {
+      "agent": {
+       "allow": [
+        {
+         "host": "*.pythonhosted.org",
+         "ports": [
+          443
+         ]
+        },
+        {
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ]
+        },
+        {
+         "host": "pypi.org",
+         "ports": [
+          443
+         ]
+        }
+       ],
+       "relay": {
+        "address": "10.32.0.7",
+        "name": "model-relay.sandbox.chutes.internal",
+        "port": 18443
+       }
+      },
+      "grading": {
+       "allow": [
+        {
+         "host": "pypi.org"
+        }
+       ]
+      },
+      "schema": "chutes.sandbox-egress-plan.v2",
+      "setup": null
+     },
+     "plan_sha256": "1df14bcd3862a223b330e17f4d11ff37292f5fdfdb098581a432d732e98a86a2",
+     "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/dev/urandom\",\"/dev/zero\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/dev/null\",\"/dev/tty\",\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+     "providers": [
+      {
+       "name": "run-relay",
+       "profile_sha256": "f2e93be15b230b7fdb1b3e2c595056f8582a83492027bb47007289eff84e6e8f"
+      }
+     ]
+    },
+    "grading": [
+     {
+      "host": "pypi.org"
+     }
+    ],
+    "name": "messages-cli-three-hosts",
+    "relay": {
+     "address": "10.32.0.7",
+     "name": "model-relay.sandbox.chutes.internal",
+     "port": 18443
+    }
+   },
+   {
+    "agent": "codex",
+    "allow": [
+     {
+      "host": "pypi.org"
+     },
+     {
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ]
+     },
+     {
+      "host": "api.github.com",
+      "ports": [
+       443,
+       8443
+      ]
+     }
+    ],
+    "expected": {
+     "base_policy_sha256": "d9c7b10b7f907e5d4ef0a442c277ae2ec58f0bb0edd4e241924e153b03cfd1ef",
+     "compiled_sha256": "32c21abdf80d4897baae31e1b0c6a2727c246ef82fb858db412dd1663ead9077",
+     "plan": {
+      "agent": {
+       "allow": [
+        {
+         "host": "*.pythonhosted.org",
+         "ports": [
+          443
+         ]
+        },
+        {
+         "host": "api.github.com",
+         "ports": [
+          443,
+          8443
+         ]
+        },
+        {
+         "host": "pypi.org",
+         "ports": [
+          443
+         ]
+        }
+       ],
+       "relay": {
+        "address": "10.32.0.7",
+        "name": "model-relay.sandbox.chutes.internal",
+        "port": 18443
+       }
+      },
+      "grading": {
+       "allow": []
+      },
+      "schema": "chutes.sandbox-egress-plan.v2",
+      "setup": null
+     },
+     "plan_sha256": "8b7873eef248317f691a624ec619b2f29115001b86a76218c665cfe3960762a5",
+     "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/dev/urandom\",\"/dev/zero\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/dev/null\",\"/dev/tty\",\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"pypi.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*.pythonhosted.org\",\"port\":443,\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"api.github.com\",\"ports\":[443,8443],\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+     "providers": [
+      {
+       "name": "run-relay",
+       "profile_sha256": "8f3599c621cb65290acc377901a3b59c69f84091f5c26cc744a65586eb10ae39"
+      }
+     ]
+    },
+    "grading": [],
+    "name": "responses-cli-three-hosts",
+    "relay": {
+     "address": "10.32.0.7",
+     "name": "model-relay.sandbox.chutes.internal",
+     "port": 18443
+    }
+   },
+   {
+    "agent": "codex",
+    "allow": [],
+    "expected": {
+     "base_policy_sha256": "deec9e5cd1a488237ca92d1c5606116f97a3b8ad5266297bf44d8b3e27283752",
+     "compiled_sha256": "deec9e5cd1a488237ca92d1c5606116f97a3b8ad5266297bf44d8b3e27283752",
+     "plan": {
+      "agent": {
+       "allow": [],
+       "relay": {
+        "address": "10.32.0.7",
+        "name": "model-relay.sandbox.chutes.internal",
+        "port": 18443
+       }
+      },
+      "grading": {
+       "allow": []
+      },
+      "schema": "chutes.sandbox-egress-plan.v2",
+      "setup": null
+     },
+     "plan_sha256": "6cfe9d9a1ad22f426f2db1f663cf625189a78db07044fa18097d8698b400cf3a",
+     "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/dev/urandom\",\"/dev/zero\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/dev/null\",\"/dev/tty\",\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+     "providers": [
+      {
+       "name": "run-relay",
+       "profile_sha256": "8f3599c621cb65290acc377901a3b59c69f84091f5c26cc744a65586eb10ae39"
+      }
+     ]
+    },
+    "grading": [],
+    "name": "responses-cli-no-hosts",
+    "relay": {
+     "address": "10.32.0.7",
+     "name": "model-relay.sandbox.chutes.internal",
+     "port": 18443
+    }
+   },
+   {
+    "agent": "claude-code",
+    "allow": [
+     {
+      "host": "z.example.com",
+      "ports": [
+       8443,
+       443
+      ]
+     },
+     {
+      "host": "a.example.com"
+     }
+    ],
+    "expected": {
+     "base_policy_sha256": "34076107aa0d1ed0b411c12d6bd7708fde0aadad0fe12bd6c1a7beabcb71ceee",
+     "compiled_sha256": "34076107aa0d1ed0b411c12d6bd7708fde0aadad0fe12bd6c1a7beabcb71ceee",
+     "plan": {
+      "agent": {
+       "allow": [
+        {
+         "host": "a.example.com",
+         "ports": [
+          443
+         ]
+        },
+        {
+         "host": "z.example.com",
+         "ports": [
+          443,
+          8443
+         ]
+        }
+       ],
+       "relay": {
+        "address": "10.32.0.7",
+        "name": "model-relay.sandbox.chutes.internal",
+        "port": 8443
+       }
+      },
+      "grading": {
+       "allow": [
+        {
+         "host": "a.example.com"
+        }
+       ]
+      },
+      "schema": "chutes.sandbox-egress-plan.v2",
+      "setup": null
+     },
+     "plan_sha256": "e7dcf7bed6ceb9f6b7179bd72d2644ad84cd0565c26398bc93a96b4ca30e45d2",
+     "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/dev/urandom\",\"/dev/zero\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/dev/null\",\"/dev/tty\",\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"z.example.com\",\"ports\":[8443,443],\"protocol\":\"rest\"},{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"a.example.com\",\"port\":443,\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+     "providers": [
+      {
+       "name": "run-relay",
+       "profile_sha256": "3a7a5cf5fb912a7c900197f47c6ccc8400b4620725c332ccd3c428b2e2fdbb5d"
+      }
+     ]
+    },
+    "grading": [
+     {
+      "host": "a.example.com"
+     }
+    ],
+    "name": "messages-cli-unsorted-ports",
+    "relay": {
+     "address": "10.32.0.7",
+     "name": "model-relay.sandbox.chutes.internal",
+     "port": 8443
+    }
+   },
+   {
+    "agent": "codex",
+    "allow": [
+     {
+      "host": "*"
+     }
+    ],
+    "expected": {
+     "policy": "{\"filesystem_policy\":{\"include_workdir\":true,\"read_only\":[\"/bin\",\"/dev/urandom\",\"/dev/zero\",\"/etc\",\"/lib\",\"/lib64\",\"/opt\",\"/proc\",\"/sbin\",\"/usr\"],\"read_write\":[\"/dev/null\",\"/dev/tty\",\"/tmp\"]},\"landlock\":{\"compatibility\":\"hard_requirement\"},\"network_policies\":{\"task\":{\"binaries\":[{\"path\":\"/**\"}],\"endpoints\":[{\"access\":\"full\",\"enforcement\":\"enforce\",\"host\":\"*\",\"port\":443,\"protocol\":\"rest\"}],\"name\":\"task\"}},\"process\":{\"run_as_group\":\"1000\",\"run_as_user\":\"1000\"},\"version\":1}",
+     "refused": {
+      "code": "openshell_policy_invalid",
+      "path": "/network_policies/task/endpoints/0/host",
+      "reason": "host_pattern_unsupported"
+     }
+    },
+    "grading": [],
+    "name": "responses-cli-public-egress-refused",
+    "relay": {
+     "address": "10.32.0.7",
+     "name": "model-relay.sandbox.chutes.internal",
+     "port": 18443
+    }
+   }
+  ],
+  "templates": {
+   "claude-code": "deec9e5cd1a488237ca92d1c5606116f97a3b8ad5266297bf44d8b3e27283752",
+   "codex": "deec9e5cd1a488237ca92d1c5606116f97a3b8ad5266297bf44d8b3e27283752"
+  }
+ },
+ "openshell": "0.1.9",
+ "platform_endpoints": {
+  "cidrs": [
+   "10.16.0.0/20",
+   "10.32.0.0/20",
+   "93.184.216.35/32"
+  ],
+  "names": [
+   "chutes.ai",
+   "internal",
+   "sandbox-api",
+   "telemetry.data.nvidia.com"
+  ],
+  "schema": "chutes.sandbox-platform-endpoints.v1"
+ },
+ "revisions": [
+  {
+   "base": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}, \"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"py\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"*.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "expected": {
+    "added": [],
+    "audit_endpoints": [],
+    "compiled_sha256": "12806595f3eb25211eb40bc1bae27356b6e175f94c41d032e59cc8a6a81ba369",
+    "removed": [
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "py"
+     }
+    ]
+   },
+   "name": "narrow",
+   "providers": [],
+   "revision": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}"
+  },
+  {
+   "base": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}, \"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"py\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"*.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "expected": {
+    "added": [
+     {
+      "enforcement": "enforce",
+      "host": "files.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "files"
+     }
+    ],
+    "audit_endpoints": [],
+    "compiled_sha256": "e310ecc70676e119e9dc55d95ea8f334c6f80d16b6b1b0dbf34e28b4db9aa209",
+    "removed": [
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "py"
+     }
+    ]
+   },
+   "name": "reach-within-the-wildcard",
+   "providers": [],
+   "revision": "{\"network_policies\": {\"files\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"files.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}"
+  },
+  {
+   "base": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}, \"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"py\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"*.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "expected": {
+    "added": [
+     {
+      "enforcement": "enforce",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     }
+    ],
+    "audit_endpoints": [],
+    "compiled_sha256": "756f8ad2110eeef25fdc32f365e734f12ca30083baafc3293ffc30f33adb4926",
+    "removed": [
+     {
+      "enforcement": "enforce",
+      "host": "api.github.com",
+      "ports": [
+       443
+      ],
+      "rule": "gh"
+     },
+     {
+      "enforcement": "audit",
+      "host": "registry.npmjs.org",
+      "ports": [
+       443
+      ],
+      "rule": "npm"
+     },
+     {
+      "enforcement": "enforce",
+      "host": "*.pythonhosted.org",
+      "ports": [
+       443
+      ],
+      "rule": "py"
+     }
+    ]
+   },
+   "name": "audit-to-enforce",
+   "providers": [],
+   "revision": "{\"network_policies\": {\"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}"
+  },
+  {
+   "base": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}, \"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"py\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"*.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "expected": {
+    "refused": {
+     "code": "openshell_outside_fence",
+     "host": "example.org",
+     "path": "/network_policies/x/endpoints/0",
+     "ports": [
+      443
+     ],
+     "reason": "outside"
+    }
+   },
+   "name": "outside-the-fence",
+   "providers": [],
+   "revision": "{\"network_policies\": {\"x\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"example.org\", \"port\": 443}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}"
+  },
+  {
+   "base": "{\"network_policies\": {\"gh\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"api.github.com\", \"port\": 443, \"protocol\": \"rest\"}]}, \"npm\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"host\": \"registry.npmjs.org\", \"port\": 443, \"protocol\": \"rest\"}]}, \"py\": {\"binaries\": [{\"path\": \"/usr/bin/curl\"}], \"endpoints\": [{\"enforcement\": \"enforce\", \"host\": \"*.pythonhosted.org\", \"port\": 443, \"protocol\": \"rest\"}]}}, \"process\": {\"run_as_group\": \"1000\", \"run_as_user\": \"1000\"}, \"version\": 1}",
+   "expected": {
+    "refused": {
+     "code": "openshell_policy_invalid",
+     "path": "/process",
+     "reason": "static_section_changed"
+    }
+   },
+   "name": "static-section-changed",
+   "providers": [],
+   "revision": "{\"version\": 1, \"process\": {\"run_as_user\": \"1001\", \"run_as_group\": \"1000\"}}"
+  }
+ ],
+ "schema": "chutes.sandbox-openshell-compiler-vectors.v1"
+}

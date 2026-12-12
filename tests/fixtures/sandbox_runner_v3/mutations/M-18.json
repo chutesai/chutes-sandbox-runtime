@@ -1,0 +1,48 @@
+{
+  "base": "GT-01",
+  "edit": "one runner record in the middle is withheld",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J1",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J2",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J7",
+        "result": "fail",
+        "trial_id": "t1"
+      },
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "db028dc7-0a0c-4594-9a89-c66cc69de449",
+      "seq": 30
+    },
+    "result": "fail",
+    "rule": "J1",
+    "state": "fail",
+    "trial_id": "t1"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-18",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/runner/records/30"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A middle runner record removed"
+}

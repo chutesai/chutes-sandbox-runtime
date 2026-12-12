@@ -1,0 +1,2 @@
+d7aa20027d37ec828969fc9179082aa99578ba270d617116ac348c008c7a6ef6  openshell-supervisor-x86_64-unknown-linux-gnu.tar.gz
+ff524d9f2c2ee770523a5c8d021c5de4a14fdc39d265ec550fc72d7ff78ab584  openshell-supervisor-aarch64-unknown-linux-gnu.tar.gz

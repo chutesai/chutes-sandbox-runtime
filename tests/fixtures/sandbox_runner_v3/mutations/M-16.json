@@ -1,0 +1,2664 @@
+{
+  "base": "GR-01",
+  "edit": "the runner chain has no run_limits before the first trial_open",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J8",
+        "result": "fail",
+        "trial_id": null
+      }
+    ],
+    "first_mismatch": {
+      "call_id": null,
+      "sandbox_id": "2b3f9622-0cda-4289-a983-9985f3ae141e",
+      "seq": 11
+    },
+    "result": "fail",
+    "rule": "J8",
+    "state": "fail",
+    "trial_id": null
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-16",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/blobs/085e812298b71a79309974ccce8107d3da713657512e25ff938f45bf3f454df0"
+    },
+    {
+      "op": "add",
+      "path": "/blobs/18e3bd30e8ae8cda58d375a538cf230dd766449bbe7f7730670d0cc13a165e4f",
+      "value": 103
+    },
+    {
+      "op": "remove",
+      "path": "/blobs/7c388c3ac29e68ed1f741d3e6253181cddae0e151e56b99aabb5ff8649174539"
+    },
+    {
+      "op": "add",
+      "path": "/blobs/86b4170d6b1ad060cc3ea758cece11b92045a61d7e979ba4a66ab67aa23b5358",
+      "value": 103
+    },
+    {
+      "op": "remove",
+      "path": "/bodies/085e812298b71a79309974ccce8107d3da713657512e25ff938f45bf3f454df0"
+    },
+    {
+      "op": "add",
+      "path": "/bodies/18e3bd30e8ae8cda58d375a538cf230dd766449bbe7f7730670d0cc13a165e4f",
+      "value": "eyJtb2RlbCI6ICJtb29uc2hvdGFpL0tpbWktSzIuNi1URUUiLCAibWVzc2FnZXMiOiBbeyJyb2xlIjogInVzZXIiLCAiY29udGVudCI6ICJ0MSBsLTZmODI4NDFlNTg1NCAxIn1dfQ=="
+    },
+    {
+      "op": "remove",
+      "path": "/bodies/7c388c3ac29e68ed1f741d3e6253181cddae0e151e56b99aabb5ff8649174539"
+    },
+    {
+      "op": "add",
+      "path": "/bodies/86b4170d6b1ad060cc3ea758cece11b92045a61d7e979ba4a66ab67aa23b5358",
+      "value": "eyJtb2RlbCI6ICJtb29uc2hvdGFpL0tpbWktSzIuNi1URUUiLCAibWVzc2FnZXMiOiBbeyJyb2xlIjogInVzZXIiLCAiY29udGVudCI6ICJ0MSBsLWQ2NTFlNWQxM2ZkZiAxIn1dfQ=="
+    },
+    {
+      "op": "replace",
+      "path": "/body_refs/0/sha256",
+      "value": "18e3bd30e8ae8cda58d375a538cf230dd766449bbe7f7730670d0cc13a165e4f"
+    },
+    {
+      "op": "replace",
+      "path": "/body_refs/2/sha256",
+      "value": "86b4170d6b1ad060cc3ea758cece11b92045a61d7e979ba4a66ab67aa23b5358"
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/chain_head/chain_sha256",
+      "value": "7dcec3c6d05157d1821d24486489eec487b7f78801b78ef26ecfd26b81ddba71"
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/chain_head/seq",
+      "value": 37
+    },
+    {
+      "op": "replace",
+      "path": "/manifest/finished_at",
+      "value": "2026-10-08T12:00:00.119000Z"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/11/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/11/record/data/grading_mode",
+      "value": "shared"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/11/record/data/max_input_tokens"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/11/record/data/max_output_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/11/record/data/set_id",
+      "value": "terminal_bench_2"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/11/record/data/source_call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/11/record/data/task_id",
+      "value": "regex-log"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/11/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/11/record/op",
+      "value": "trial_open"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/11/signature",
+      "value": "nG+2CPev/Rv5g1LVp+61N+DT6xb45vuZJXIUhQgr04Y8B+phmfYz8BmitKxHtHJexGFzh8W1otbN2w1rRRqJAA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/12/record/data/attempt"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/12/record/data/conn_id",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/12/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/12/record/data/grading_mode"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/12/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/12/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/12/record/data/set_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/12/record/data/task_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/12/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/12/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/12/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/12/record/prev_sha256",
+      "value": "f6ef52033b66ad6fa8ae01c7dc197549cb8aaee237e07806059e507ef341d19c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/12/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/12/signature",
+      "value": "HJ3Cw6KfIAROwKPixFd+6a0vktZHqzBsV+3U+0OJkRL08W6UYFCHB5Ta+WHw4AM7UmoF9BTrLud+HH++OxthAg=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/13/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/13/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/13/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/13/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/13/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/13/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/13/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/13/record/prev_sha256",
+      "value": "b61f7310048502b56e53584ced92d65706f230a9d251e6558b04055481c32ea2"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/13/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/13/signature",
+      "value": "nV3fIFUtUBNVRZb92HvS7nJDSVWHtSSxwgFAhRNMlJlVzMQoPnrMpVAK23+oe6ik3IlimeMZ60kT1QsoAjZ/Ag=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/14/record/data/body_sha256",
+      "value": "52ec5ca27a5d71abfa08ba1087e393dadcc6b34df1b9f64dffaf1c3294af1aed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/14/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/14/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/14/record/data/call_id",
+      "value": "c0002"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/14/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/14/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/14/record/data/route",
+      "value": "trial_upsert"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/14/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/14/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/14/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/14/record/prev_sha256",
+      "value": "278240ebe432066077c943a561d8ec7a2778cc326eafecc68db1ff24a22888dc"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/14/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/14/signature",
+      "value": "WoTmQzrAyzMO3yaYcncUUxdGIHJrIM6F3g2jx9GluUcDfvAc/XR/08stT6DlKM4IXkHQ3UhQ/OCkmlHUUduZAw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/15/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/15/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/15/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/15/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/15/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/15/record/prev_sha256",
+      "value": "64cdd899d45965fe45990889ab4bc25474ba3985ab6326cc0f116028aa0c11bc"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/15/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/15/signature",
+      "value": "mV3TLwI1rxv9+dVneHgFGYCYsgPutyJG2+C5Cv5UdBnxUxzS2MWc0Wv+jAJpK4+TUnAZOWrnL/XUlXZtDpomAA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/body",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/16/record/data/call_id",
+      "value": "c0003"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/16/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/op",
+      "value": "create"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/params",
+      "value": {
+        "image": {
+          "build_ref": "d8932f357354ce9437d00aed645fb61cd6d39f70371d4a8618df28b35ec30b61"
+        },
+        "lifetime_seconds": 7200,
+        "plan_sha256": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2",
+        "process": {
+          "env_names": [],
+          "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "user": null,
+          "workdir": null
+        },
+        "run": {
+          "role": "agent",
+          "run_id": "run-gr-01",
+          "trial_id": "t1"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/request_id",
+      "value": "create:828d5efe7693ec088ea6e9da165903d7"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/16/record/data/status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/16/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/16/record/op",
+      "value": "sandbox_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/16/record/prev_sha256",
+      "value": "89ef773f4022fcb848479efe4be499257830ac8e881535d75f7a3f8f91add8ef"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/16/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/16/signature",
+      "value": "+ObcIg1wvoWvlJhTAB1fiRiIYCI1z4eRL3O15fkFxjzJT0bl88NcGFLbOaSmL0ArwnkZSd7CDfa3Y4x/SKSOAg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/17/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/http_status",
+      "value": 201
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/17/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/17/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/records",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/17/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/result_sha256",
+      "value": "359cb97f3d03a512a8a3be79d9dd4719cef0848005c5081ee871da25ee7d122c"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/17/record/data/sandbox_id",
+      "value": "9dd4b6c3-4426-4358-9dbe-453509d035d0"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/17/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/17/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/17/record/prev_sha256",
+      "value": "e50199330a033cdd0d0fbebcb9abff5cf0e4872de8b28aa0162cf40a379031ca"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/17/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/17/signature",
+      "value": "cDkzLW/bM/kIfk9Y7uR3gE3f1ldNiwJWB9pz4RX98CBNbDyKWB1V7z1cKtQ6jS3NCKq7FCJk41hUAO0HYEEiAg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/caller_kind",
+      "value": "runner"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/image",
+      "value": {
+        "build_record_sha256": "d8932f357354ce9437d00aed645fb61cd6d39f70371d4a8618df28b35ec30b61",
+        "kind": "build",
+        "manifest_digest": "sha256:e164f3e280a994c6e38cc2d20041dd27ec8077e5dca445c29695627ac142c51f",
+        "repository": "sandbox/tasks/terminal_bench_2/regex-log"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/plan_sha256",
+      "value": "3826f751f80a1d758f5e4a8c4707d685cfe0777fbbfccc98c7eb5549aeca32f2"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/records"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/result_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/role",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/session_sha256",
+      "value": "bc9f70587eb281786ea593fc9607cba4de6bc48c3b2226b9f33a57bffc081eea"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/18/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/18/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/18/record/op",
+      "value": "sandbox_bound"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/18/record/prev_sha256",
+      "value": "cb5bcf747f088a43c4014661c3b80ee8a8828cd437c3d71cd8eb28d957d72c54"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/18/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/18/signature",
+      "value": "m+ahKcY6oySyzp7QANoEmWZO9Uq481a6q6T67EJge5SJvZNoUucbLx+m9euaqlUtJ53+f9p14TxYvmO3jKvPBg=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/19/record/data/body",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/19/record/data/call_id",
+      "value": "c0004"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/19/record/data/caller_kind"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/19/record/data/image"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/19/record/data/op",
+      "value": "exec"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/19/record/data/params",
+      "value": {
+        "argv": {
+          "argv_bytes": 29,
+          "argv_count": 3,
+          "argv_sha256": "f37c90d0dd754b90a02ebdeb1fd801dc7fe0a5853083ae7f0e3c5e5c3fbeb989"
+        },
+        "cwd": null,
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "exec_id": "e509dcba8cd41493",
+        "timeout_seconds": 600,
+        "user": null
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/19/record/data/plan_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/19/record/data/request_id",
+      "value": "exec:e509dcba8cd41493"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/19/record/data/role"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/19/record/data/session_sha256"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/record/op",
+      "value": "sandbox_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/record/prev_sha256",
+      "value": "e74c0c9400b1c9ebe206b080b7338f82364aae7df8b6ff2ef3f7fd02daa8d025"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/19/signature",
+      "value": "U4QMFUO8smnGt6NYlK8HyQne/YjPkf2nBCf3wJVNe2HqrskZgKc3ogxfHOt4/TyTvQ3He1rUsEBiw4e6hZicCg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/20/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/20/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/20/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/records",
+      "value": {
+        "accept_seq": 4,
+        "outcome_seq": 5
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/20/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/result_sha256",
+      "value": "c5eac2434bbdefe33e988fd04afca0cb77bc334af272cc3e92e3219ed2990802"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/20/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/20/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/record/prev_sha256",
+      "value": "bb8492f222289fd74eda33e6eb5f475adf5218a1d4f19a75aeb7605e51ef354a"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/20/signature",
+      "value": "YI6HAyuUKGMqF6Y4Uil0VC7ezbYR8d4UrFWwfO13atGWr4gsmA+qbdVcyLAzjZkX8Jwe7sun6P1R9B29xhElAA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/record/data/call_id",
+      "value": "c0005"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/logical_call_id",
+      "value": "l-6f82841e5854"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/method",
+      "value": "POST"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/provider",
+      "value": "chutes"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/purpose",
+      "value": "chat"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/records"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/request_bytes",
+      "value": 103
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/request_sha256",
+      "value": "18e3bd30e8ae8cda58d375a538cf230dd766449bbe7f7730670d0cc13a165e4f"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/reserved",
+      "value": {
+        "requests": 1,
+        "tokens": 20000
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/result_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/sandbox_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/21/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/url",
+      "value": "https://llm.chutes.ai/v1/chat/completions"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/21/record/data/wire_attempt",
+      "value": 1
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/record/op",
+      "value": "model_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/record/prev_sha256",
+      "value": "eedd39ee2f3c656005906b15a5050e88f9ac95e4cdb7750a4dbe4cc957778260"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/21/signature",
+      "value": "2e2SFEbqTIyPDRvFWpIbhVR2wq2ZXnZFYUB7THed7B8f9/6mAtzoFm96DvGEZ/ed6HRfe5UfowK2rl1WYYAmCA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/attempt"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/authority",
+      "value": "llm.chutes.ai"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/conn_id",
+      "value": 4
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/dialled_address",
+      "value": "203.0.113.7"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/logical_call_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/method"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/name",
+      "value": "llm.chutes.ai"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/port",
+      "value": 443
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/provider"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/purpose"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/request_bytes"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/request_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/reserved"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/22/record/data/rule_index",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/trial_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/url"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/22/record/data/wire_attempt"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/record/prev_sha256",
+      "value": "f3ee2b4f71e7fb41e7be351614a9313ac20bbb12fb244e3c335a0ced6fedcb98"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/22/signature",
+      "value": "2NBiYa0+vSfKrnE1+OpoW6doFFZo4y4kky5fo7fr3lWP6CRyTEjRzmm9Ht7kCfMqeTI9qmLJGgbEI7UDtndDCw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/authority"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/23/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/23/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/dialled_address"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/name"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/23/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/port"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/23/record/data/rule_index"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/record/prev_sha256",
+      "value": "98d2d8b3300fc0e6df2611f2472ab308a66cd9411739e63198100fea922f6f61"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/23/signature",
+      "value": "GkEkDJKYGUCV3sDPj5hTO8OEudQUTTHfvRAPp6bDRpsEaCjRQdBzevMzDEKMqSYWjJGaNS5OvVz2HIuB7uZbDQ=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/24/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/24/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/call_id",
+      "value": "c0005"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/24/record/data/conn_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/delivered",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/error_code",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/24/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/response_bytes",
+      "value": 80
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/response_received",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/response_sha256",
+      "value": "a5f2319a964f8564e4ff397ac72e80d36cc56660688957aba22616089e5a318f"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/tls_peer_spki_sha256",
+      "value": "f298232fd6dba627414a3305f7a50d4c86449f0d345140528ca8980d7ba4cdd4"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/usage",
+      "value": {
+        "completion_tokens": 300,
+        "prompt_tokens": 1200,
+        "total_tokens": 1500
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/24/record/data/withheld",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/record/op",
+      "value": "model_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/record/prev_sha256",
+      "value": "8558a5b2615042c77eb250ade62a131dc29781ec8a8544b74b18b81ec1bda694"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/24/signature",
+      "value": "lSXDoJr/qvDRs0pao9liP7ygd7GHECz/EuQn0jWJQqnckrE74spXlULKasCo7M3N6n8hTl543grl/dI3g9jhCw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/record/data/call_id",
+      "value": "c0006"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/delivered"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/error_code"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/logical_call_id",
+      "value": "l-d651e5d13fdf"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/method",
+      "value": "POST"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/provider",
+      "value": "chutes"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/purpose",
+      "value": "chat"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/request_bytes",
+      "value": 103
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/request_sha256",
+      "value": "86b4170d6b1ad060cc3ea758cece11b92045a61d7e979ba4a66ab67aa23b5358"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/reserved",
+      "value": {
+        "requests": 1,
+        "tokens": 20000
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/response_bytes"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/response_received"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/response_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/tls_peer_spki_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/url",
+      "value": "https://llm.chutes.ai/v1/chat/completions"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/usage"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/25/record/data/wire_attempt",
+      "value": 1
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/25/record/data/withheld"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/record/prev_sha256",
+      "value": "2b1f7e6a40e542ebbf590dffac71bf65ffdeae92bd50167f48d642be348a8727"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/25/signature",
+      "value": "L69kSOrkNxG7JUlgS70HTR32kLv48DA16L/mgy55nI1iPCRzwsxN7kfdYHMDU/u/a0MoSFKk2dA8ziSHdR+2CA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/attempt"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/authority",
+      "value": "llm.chutes.ai"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/conn_id",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/dialled_address",
+      "value": "203.0.113.7"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/logical_call_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/method"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/name",
+      "value": "llm.chutes.ai"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/port",
+      "value": 443
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/provider"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/purpose"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/request_bytes"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/request_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/reserved"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/26/record/data/rule_index",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/trial_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/url"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/26/record/data/wire_attempt"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/record/prev_sha256",
+      "value": "37df7da26dc68818db8ff33c494a29ff5cc74e8b5c6663dc61354b4ba9b12eb8"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/26/signature",
+      "value": "mkovj1VdU2AJCQvCPhzlMjB2lJwkSd5b2xB0S72zOXyxKoksF00vf818hf+QX9zk2AKmRjRzgmuBAJ4DtIHoDQ=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/authority"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/27/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/27/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/dialled_address"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/name"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/27/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/port"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/27/record/data/rule_index"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/record/prev_sha256",
+      "value": "7ff55cac60d95680f81b7ca7a56baaad1f5214e757a280869f6247717dfc2e41"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/27/signature",
+      "value": "1IwwYof+CLUvC1IF99YPzqPU1VftxbkZsUQjZzdrayjRz+HA/gG/iI4leADH6QNcZgRNaqz7K/COY5HYV51wCg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/28/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/28/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/call_id",
+      "value": "c0006"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/28/record/data/conn_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/delivered",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/error_code",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/28/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/response_bytes",
+      "value": 80
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/response_received",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/response_sha256",
+      "value": "a0ca11a94104a11752d36537c30f9d082b1226c5b0e1ff8a9ea98b249bb0af2b"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/tls_peer_spki_sha256",
+      "value": "f298232fd6dba627414a3305f7a50d4c86449f0d345140528ca8980d7ba4cdd4"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/usage",
+      "value": {
+        "completion_tokens": 300,
+        "prompt_tokens": 1200,
+        "total_tokens": 1500
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/28/record/data/withheld",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/record/op",
+      "value": "model_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/record/prev_sha256",
+      "value": "c51ab72c449e3b9ea7ee1eeb967ce88130e3580cf0b15b5bec877d4e20a87695"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/28/signature",
+      "value": "9kIP5WoG4qzCMPiw4JdUvTlGrNOOnNxU3T4XBkTQyzyZ50ovhaYZs64VG/yuWwKWWH5NhQzclw/cJeu44TaFAA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/body",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/record/data/call_id",
+      "value": "c0007"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/delivered"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/error_code"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/op",
+      "value": "exec"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/params",
+      "value": {
+        "argv": {
+          "argv_bytes": 25,
+          "argv_count": 2,
+          "argv_sha256": "6f1be7098c030656ddf272aa5762c32ba24f4800a4a4ef60e03535d181bd593b"
+        },
+        "cwd": null,
+        "env_names": [],
+        "env_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "exec_id": "ee4e025a1718c79a",
+        "timeout_seconds": 600,
+        "user": null
+      }
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/request_id",
+      "value": "exec:ee4e025a1718c79a"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/response_bytes"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/response_received"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/response_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/sandbox_id",
+      "value": "9dd4b6c3-4426-4358-9dbe-453509d035d0"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/tls_peer_spki_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/29/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/usage"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/29/record/data/withheld"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/record/op",
+      "value": "sandbox_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/record/prev_sha256",
+      "value": "3ee0b7bb23b950de08cc4cce05db3f6e3c57efba5f8031b1a88093f4e3043b36"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/29/signature",
+      "value": "H7jBJcOjjWdAWMg4w94C5k3YQ4nGRMFbbViL6l6HixNiofyovHvSbDUNG7ZxYyOgYdlT96e58JrfSWel8vDLCA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/30/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/30/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/30/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/records",
+      "value": {
+        "accept_seq": 6,
+        "outcome_seq": 7
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/30/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/result_sha256",
+      "value": "46a88e9a9808726d90ae0a1283067747c628581c20b6cf72fa19743eb6b9629a"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/30/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/30/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/record/prev_sha256",
+      "value": "b81fa1952485017cf835021aac114c1f93e05abab0ded28a48eadd84fc17bbfd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/30/signature",
+      "value": "qy508Fs6rmwlTCyS2VFcAwYPnJS6nedyjzkiGJZhep50fzyQ9NK8fl7aIyDXNSgZ2jdEow3HH02LG4ahkRq2BA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/31/record/data/body",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/record/data/call_id",
+      "value": "c0008"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/31/record/data/op",
+      "value": "delete"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/31/record/data/params",
+      "value": {
+        "reason": "deleted"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/records"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/31/record/data/request_id",
+      "value": "close:9dd4b6c3-4426-4358-9dbe-453509d035d0"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/result_sha256"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/record/data/sandbox_id",
+      "value": "9dd4b6c3-4426-4358-9dbe-453509d035d0"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/31/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/31/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/record/prev_sha256",
+      "value": "a9cb2264950447c129e40f46ca036feb26df7919b74ff59a4bcb204c22078304"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/31/signature",
+      "value": "PwNUM2FR0zdwBfyoDzHu9NoBE0hEb4SbtBDbCk4XQ9k1QlkxJ0GcJC9mJ4mIKxyTaj3bYfH8i92zAxzxlcHjBw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/32/record/data/body"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/error",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/32/record/data/op"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/32/record/data/params"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/raw",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/records",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/32/record/data/request_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/result_sha256",
+      "value": "f4fdef5db4fc95e7d2643ed430344546dfb284ad0ce165bbd7c83682ba1374fa"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/record/data/sandbox_id",
+      "value": null
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/32/record/data/td",
+      "value": null
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/32/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/record/prev_sha256",
+      "value": "c9bf40cfae9e86cd4a4bb591251342b0a2d064d9064ca4bad2d75d05817897b4"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/32/signature",
+      "value": "vyoDZoD0N4cqWo/8YYKfJ+Hj6JvTYczYDsTsSsWIjLhGQ79o/0ISkLN7+nfd2xa67E/rh4DSbydnyzpBAPz+BA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/33/record/data/attempt",
+      "value": 1
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/33/record/data/class",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/33/record/data/detail_codes",
+      "value": []
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/error"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/http_status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/raw"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/records"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/record/data/result_sha256",
+      "value": "2c0c4083b094ccd67e7e2c7cc8c33f197b5fe89625ec20caa6fa380fdcb5a40a"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/33/record/data/reward_micros",
+      "value": 1000000
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/sandbox_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/status"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/33/record/data/td"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/33/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/record/op",
+      "value": "trial_result"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/record/prev_sha256",
+      "value": "1f5fcd6857c524fe6b711619b2967ef8046d2a355959453743ef0748c8a30174"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/33/signature",
+      "value": "69waghVmyYGDN2R71immtSbNo1/CGKpp0q4BnbxYMMXnQtd5f+aN44duEQ9yQPNnwiTa+lMFXKDYfMP9+frKDg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/attempt"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/class"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/34/record/data/conn_id",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/34/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/detail_codes"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/34/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/result_sha256"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/reward_micros"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/34/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/34/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/record/prev_sha256",
+      "value": "b9b630f0a7f4c6a85f88aa2673417023bbb5b57173fda73b2238b5b1e6ae775b"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/34/signature",
+      "value": "iRYkmKEb0d1y2wZo+Q6w1nSOgbqRtXuHgZpIquktiKkYbgQJA/jBePqYl7i3wSW/zJ30V0LI1rw+XstipAkfCA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/35/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/35/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/35/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/35/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/35/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/35/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/record/prev_sha256",
+      "value": "189ca5444a1d35150a295220cb15a06dd4664df5e8004101a82cae4a7082c703"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/35/signature",
+      "value": "1xXggPm6uCTGIkUi1AoNqOj03pZh8iLMUA4KJzy4Ah9uXIlp4yALfLjWTKJFdbb8sHFm0xYqErNBBOkRKVR4DA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/36/record/data/body_sha256",
+      "value": "2c0c4083b094ccd67e7e2c7cc8c33f197b5fe89625ec20caa6fa380fdcb5a40a"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/36/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/36/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/36/record/data/call_id",
+      "value": "c0009"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/36/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/36/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/36/record/data/route",
+      "value": "result"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/36/record/data/trial_id",
+      "value": "t1"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/record/prev_sha256",
+      "value": "88da06d587fdd29c08f05ced2c63753f9498d5e21d57e048c6899445523c14f7"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/36/signature",
+      "value": "gmbwnEI1hvTefHEQ+uTh/zgViKJkvIQG7fYJauCLHxFqZRkrWZQVkCXRJCAv7g5otY4qjZQrey3ScZ8tMbxJCw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/37/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/37/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/37/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/37/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/37/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/37/record/prev_sha256",
+      "value": "c6a8b94d951028c3dfc2f44021dc62f5212ee03f5c37edff9bae4f59b3943456"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/37/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/37/signature",
+      "value": "Le841Wn4MTjYGYqOHktWjg/U1yib+ZVbH8QaiZu/8+V6sxWnoF/Pidj1bprA798jPsRkwFAOQssHnAtsMsyCBg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/38/record/data/call_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/38/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/38/record/data/manifest_sha256",
+      "value": "8f3639d19c92364193291b11da7f124755eb0107d2d9c5fc61830f4e1792233e"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/38/record/data/run_id",
+      "value": "run-gr-01"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/record/op",
+      "value": "run_finish"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/record/prev_sha256",
+      "value": "7dcec3c6d05157d1821d24486489eec487b7f78801b78ef26ecfd26b81ddba71"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/38/signature",
+      "value": "frQYn4/NyR8o/pUA5I2NVwb+y0NwEndvZ601AoTl2wNu0u8IjOtTlxxuXDGIMqF8OoWa10MwrZXYdfyzu8AeDA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/39/record/data/conn_id",
+      "value": 7
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/39/record/data/dest",
+      "value": "198.51.100.10:9443"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/39/record/data/manifest_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/39/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/39/record/data/route",
+      "value": "api"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/39/record/data/run_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/39/record/data/status"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/op",
+      "value": "egress_accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/prev_sha256",
+      "value": "f8e099c71f4a116b159e4eb218b1bb5c27e75bcd7ff76ea7c488fc78fe14d8b3"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/39/signature",
+      "value": "UHKk9+OEs3ZekCoDhgptUvven/tOogdvJ/NtIdBO6CzB548avjzuaKOZyGsUnYVjjzHU37/p5eNItbu7pBhqCg=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/bytes_down",
+      "value": 4096
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/bytes_up",
+      "value": 517
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/dest"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/40/record/data/outcome",
+      "value": "closed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/phase"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/40/record/data/route"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/op",
+      "value": "egress_end"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/prev_sha256",
+      "value": "89d24373773f7a1cd27ed75db10b5e8e9b45dc37cb4653146b0940fa00102c6e"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/40/signature",
+      "value": "GPfGUl05M8myqeihCNF1S3PAKKp0jUY3qhT5PIGh9cPMkqh4LGTQun97vwtsWN2i0mqV1qJ3cba5+xIX2SDUBA=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/body_sha256",
+      "value": "7fee3e8eb1b4822900ce8a0d6e4cd3bebdee41c3458fc83fcb142e95def7e91c"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/bytes_down"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/bytes_up"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/call_id",
+      "value": "c0010"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/conn_id"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/41/record/data/outcome"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/route",
+      "value": "finish"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/41/record/data/trial_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/observer",
+      "value": "runner"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/op",
+      "value": "run_call"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/prev_sha256",
+      "value": "56b31c6ed276a002fe58bcd25e05d0ccd7664b823ea5b4d4a099eecaa1235854"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/41/signature",
+      "value": "IBokoFvSzoTuhE5wsn3MjfgWhnY94cIcO/4UaJnqxgv5Rwtuc7dG8pFkjgSPcyznzmMXcQFOWzhKnU2eJCcMBA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/body_sha256"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/http_status",
+      "value": 200
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/route"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/42/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/42/record/data/trial_id"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/prev_sha256",
+      "value": "155aba41398139506f4c2bc01d499fcdec32d33eadd589f3611cbe628a0063d8"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/42/signature",
+      "value": "0Fr5V1TDACd3s3tyA1c8LI6XxjArWcW359ZXLWdN+GrWJtMScx7OfCo4Hm8geLVnnFq7NpMNidIFWpr0ID6/Bw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/call_id"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/cause",
+      "value": "exited"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/exit_code",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/http_status"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/43/record/data/oom_kill",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/43/record/data/status"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/op",
+      "value": "runner_exit"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/prev_sha256",
+      "value": "ca3e506ae57b541f52805c0d3ad79401c481ff339dd0479573502d66ef8fd32b"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/record/stage",
+      "value": "event"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/43/signature",
+      "value": "L4OYcWqgpYRa2N36VsCJRuv6FouoAUmEpjYtEvFIKwda2aHPdwM8uWGdogDqeAHSlkgiJ3OCCRMRfhD7GsP1Dg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/cause"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/exit_code"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/44/record/data/oom_kill"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/44/record/data/reason",
+      "value": "runner_exited"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/prev_sha256",
+      "value": "7b080d74b8f01d807c534941a1a42d8ad22c857671b243d20d7c434a5320e182"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/request_id",
+      "value": "self:2b3f9622-0cda-4289-a983-9985f3ae141e"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/record/stage",
+      "value": "accept"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/44/signature",
+      "value": "bnpv1tu320Eknf7Ex2nrPSCAMvrcgErm05SMvOBVroJssD6RSdPN78D4EETLuN4/MFv7seh4vBTnH8m+sYTSBw=="
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/accepted",
+      "value": 7
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/denied",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/denied_total",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/icmp_drops",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/phase",
+      "value": "agent"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/45/record/data/reason"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/45/record/data/udp_drops",
+      "value": 0
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/observer",
+      "value": "egress"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/op",
+      "value": "egress_summary"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/prev_sha256",
+      "value": "e38c65243918cf69d436012e03fef87dab7328caef246723f41dede4668882bb"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/request_id",
+      "value": null
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/record/stage",
+      "value": "outcome"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/45/signature",
+      "value": "1YJD1ipoOp93vEGdOjCSQGHYD+NX4RSJmfVe3laBs4zIfAK+Sgrs6i39y3OM+CLjSMmmXBrKB6Rc2YRMXDkrAA=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/accepted"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/denied"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/denied_total"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/46/record/data/dot_failures",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/46/record/data/fenced",
+      "value": false
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/icmp_drops"
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/phase"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/46/record/data/restarts",
+      "value": 0
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/46/record/data/udp_drops"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/op",
+      "value": "egress_health"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/record/prev_sha256",
+      "value": "9e6825c9a8a15e1e6a46fa2e6732a6ecf79658e2c4b87ca4748a14fa347a8f19"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/46/signature",
+      "value": "FU9P9BOrbxuYeobNb5m7IGYxVPlm4I4YloOCP0M82E6AU48Tu74VhSxmWvE1Ato/oiiiiyqFZ+chf13vSjwpCw=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47/record/data/dot_failures"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/egress",
+      "value": {
+        "accepted": 7,
+        "denied_total": 0,
+        "icmp_drops": 0,
+        "udp_drops": 0
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47/record/data/fenced"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/head_sha256",
+      "value": "041818d107758f7b744a9fd47db865389f19a30cfe41f01f3d071a6d67693050"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/reason",
+      "value": "runner_exited"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/records",
+      "value": 47
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/47/record/data/restarts"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/status",
+      "value": "completed"
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/unknown_outcomes",
+      "value": 0
+    },
+    {
+      "op": "add",
+      "path": "/runner/records/47/record/data/work_events",
+      "value": {
+        "enospc": 0,
+        "oom_kill": 0,
+        "pids_max": 0
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/observer",
+      "value": "sandboxd"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/op",
+      "value": "close"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/prev_sha256",
+      "value": "041818d107758f7b744a9fd47db865389f19a30cfe41f01f3d071a6d67693050"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/record/request_id",
+      "value": "self:2b3f9622-0cda-4289-a983-9985f3ae141e"
+    },
+    {
+      "op": "replace",
+      "path": "/runner/records/47/signature",
+      "value": "cTYNkkZSNYmkibezpw/lNsj/hqviucDL76CFQ//vceMaVbGHlrwdLbVn7aDgY9j360mTvaKVvkVi5dK6tXkoCg=="
+    },
+    {
+      "op": "remove",
+      "path": "/runner/records/48"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A missing run_limits"
+}

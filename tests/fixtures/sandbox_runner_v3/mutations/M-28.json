@@ -1,0 +1,38 @@
+{
+  "base": "GT-07",
+  "edit": "attempt 1's agent chain is withheld and listed in tds_without_transcript",
+  "expected": {
+    "also": [],
+    "changed": [
+      {
+        "id": "J10",
+        "result": "unproven",
+        "trial_id": "c2"
+      }
+    ],
+    "first_mismatch": {
+      "call_id": "c0011",
+      "sandbox_id": "4ee0a83f-02df-49d1-91e4-f1b99595f986",
+      "seq": null
+    },
+    "result": "unproven",
+    "rule": "J10",
+    "state": "incomplete",
+    "trial_id": "c2"
+  },
+  "generator": "tests/fixtures/sandbox_runner_goldens.py",
+  "id": "M-28",
+  "patch": [
+    {
+      "op": "remove",
+      "path": "/sandboxes/4ee0a83f-02df-49d1-91e4-f1b99595f986"
+    },
+    {
+      "op": "add",
+      "path": "/tds_without_transcript/1",
+      "value": "4ee0a83f-02df-49d1-91e4-f1b99595f986"
+    }
+  ],
+  "schema": "chutes.sandbox-runner-mutation.v1",
+  "title": "A post-start chain hidden behind start_not_acknowledged"
+}

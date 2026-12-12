@@ -1,0 +1,18 @@
+chutes-sandbox-runtime
+Copyright Chutes Global Corp (https://chutes.ai)
+
+This repository is licensed under the PolyForm Shield License 1.0.0 (LICENSE,
+https://polyformproject.org/licenses/shield/1.0.0), except the parts below, which keep their own
+licence or are third-party material included unchanged as test vectors.
+
+tests/fixtures/gvisor/workload-seccomp-1.21.0.json
+    A workload seccomp profile derived from the default seccomp profile of containers/common
+    (https://github.com/containers/common), as Ubuntu's golang-github-containers-common
+    0.66.0+ds2-3 package ships it (tests/fixtures/gvisor/PROVENANCE.json names how it was made).
+    Apache License 2.0.
+
+tests/fixtures/sandbox_pin_set_v2.capture.sev-snp.json
+    A capture from a Chutes Google Cloud Confidential VM instance. Its vTPM event log records
+    measurements of Google's guest firmware and of the UEFI Secure Boot variables and boot
+    components, which hold certificates published by Microsoft and Canonical. Included unchanged
+    as a test vector.
