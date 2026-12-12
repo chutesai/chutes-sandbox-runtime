@@ -91,7 +91,7 @@
           "vcpus": 4
         }
       ],
-      "provenance_sha256": "dcd638edeee8ae4ced7d7fc34183352edfa143ac67126d3ef66cb7a68564bc9e",
+      "provenance_sha256": "0af7b0a2db3c74f90a10aac6f98334fa6a07fce0f64dea64fdbcfabb0c308499",
       "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
       "tee_type": "tdx"
     },
