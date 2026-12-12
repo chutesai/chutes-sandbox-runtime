@@ -91,7 +91,7 @@
           "vcpus": 4
         }
       ],
-      "provenance_sha256": "0af7b0a2db3c74f90a10aac6f98334fa6a07fce0f64dea64fdbcfabb0c308499",
+      "provenance_sha256": "dcbca86936f16770cfed8d19dda3193f03d304ca25a3a69c6144aba7419d6480",
       "release_id": "5a4d0b1e-2f6c-4e8a-9b3d-7c1e0f2a4b6d",
       "tee_type": "tdx"
     },
@@ -143,7 +143,7 @@
           }
         }
       ],
-      "provenance_sha256": "bad3259fe60872d197a29c3282605534a9ca550e746685b3206efd2970bd6489",
+      "provenance_sha256": "53bbd73de4d70bffd43ad7a62e094be6af5435d46c19a14ba60be7cd2f1ec250",
       "release_id": "8c2f6a1d-4b3e-4f7a-a6d9-0e1b2c3d4e5f",
       "tee_type": "sev-snp"
     }
