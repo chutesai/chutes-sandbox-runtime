@@ -8,7 +8,7 @@ SHELL := /bin/bash -e -o pipefail
 POETRY ?= poetry
 PYTEST ?= $(POETRY) run pytest
 VM_IMAGES_URL ?= https://github.com/chutesai/chutes-vm-images.git
-VM_IMAGES_COMMIT := 9d5c029be0b7499449cbc3acba6f70278ad7f38f
+VM_IMAGES_COMMIT := d269ee7088eaf95d435ff91a08017294dd74e633
 DEPS := .deps/chutes-vm-images
 # The shared test helpers (the runtime packages' source roots are added by
 # tests/unit/sandbox/conftest.py).
