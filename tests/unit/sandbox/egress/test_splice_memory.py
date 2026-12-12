@@ -1393,12 +1393,18 @@ async def test_a_stalled_small_lane_queues_at_most_one_chunk_past_its_send_buffe
     over a 24 KiB buffer on 6.18."""
     monkeypatch.setattr(broker_module, "FULL_LANES", 0)  # a small lane
     monkeypatch.setattr(broker_module, "ACTIVE_GRANTS", 0)  # that stays small
-    listener = _fast_upstream(256 * MiB)
+    # An upstream that outlasts the test: a fast host's small lane moved 250 MB in the free read.
+    listener = _fast_upstream(1 << 40)
     link = StubLink()
     broker, server, port = await _relay_stack(link, listener.getsockname()[1])
-    sandbox = (
-        socket.socket()
-    )  # the kernel's own receive buffer: autotuned, a wide window
+    # The sandbox's receive buffer is set before the connect (the window scale is fixed then). The
+    # kernel doubles it, to at least 416 KiB at the default net.core.rmem_max: a window wide enough
+    # for the broker's sends to reach the kernel's 64 KiB segment-size goal (at most half the
+    # peer's widest window), and bounded, so the stall fills it on any kernel. Autotuned, it grows
+    # as far as tcp_rmem allows: a 1 s stall left a CI runner's send queue empty throughout, and
+    # without RecordSocket a 6.8 kernel's send queue stayed within the bound.
+    sandbox = socket.socket()
+    sandbox.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 256 << 10)
     sandbox.connect(("127.0.0.1", port))
     sandbox.sendall(b"\x16\x03\x01hello")
     sandbox.setblocking(False)
@@ -1435,7 +1441,8 @@ async def test_a_stalled_small_lane_queues_at_most_one_chunk_past_its_send_buffe
             await asyncio.sleep(0.001)
 
         # The sandbox reads freely for at least 0.5 s and until the lane has moved more than a MiB
-        # (a slow host takes longer), then stalls for 1 s; sampled throughout.
+        # (a slow host takes longer), then stalls until the send queue is past its buffer and for
+        # 1 s more; sampled throughout.
         loop = asyncio.get_running_loop()
         start = loop.time()
         while loop.time() < start + 0.5 or conn.bytes_down <= MiB:
@@ -1443,11 +1450,15 @@ async def test_a_stalled_small_lane_queues_at_most_one_chunk_past_its_send_buffe
             assert loop.time() < start + 30, conn.bytes_down
             await sample()
         reading.clear()  # the reader stalls; the queues fill
+        stalled, stall = loop.time(), len(excess)
+        while max(excess[stall:], default=0) <= 0:
+            assert loop.time() < stalled + 30, "the stall never filled the send queue"
+            await sample()
         end = loop.time() + 1.0
         while loop.time() < end:
             await sample()
         assert conn.bytes_down > MiB  # it moved data before the stall
-        assert max(excess) > 0  # and the stall filled the send queue
+        assert max(excess[stall:]) > 0  # and the stall filled the send queue
         assert max(excess) <= broker_module.SMALL_READ_SIZE + broker_module.SKB_OVERHEAD
         # and the upstream receive queue at most its buffer plus one segment, as counted
         assert max(received) <= broker_module.SEGMENT, max(received)
