@@ -578,6 +578,7 @@ def _expected(**changes) -> readback.Expected:
         runtime_binary_sha256=RUNTIME_SHA256,
         relay_ca_sha256=None,
         volume_root=VOLUMES,
+        image_working_dir="",
     )
     values.update(changes)
     return readback.Expected(**values)
@@ -948,6 +949,199 @@ def test_the_relay_ca_bind_is_a_hosted_agents_only_and_its_bundle():
         "supervisor", expected=other, document__Mounts=_mounts("supervisor", True)
     )
     assert any("not the pinned file" in problem for problem in problems), problems
+
+
+# The workspace: OpenShell's rule on the task image's WorkingDir --------------------------------
+
+SUPERVISOR_ARGS = [
+    "/openshell-supervisor",
+    "--workdir",
+    "/app",
+    "--backend-descriptor-file=/.openshell/supervisor/runtime-descriptor.json",
+    "--auth-bundle-file=/.openshell/supervisor/auth.json",
+    "--health-socket-path=/run/openshell/supervisor-health.sock",
+]
+
+
+def _workdir_mounts() -> list:
+    """A WorkingDir image's workload mounts: the runtime binary and the two channel volumes,
+    no workspace volume."""
+    return [m for m in _mounts("workload") if m["Destination"] != "/sandbox"]
+
+
+def _workdir_side(side: str, *, args=None, working_dir="/", mounts=None, **changes):
+    """``_problems`` of a side of a sandbox whose image's WorkingDir is ``/app``: the
+    workload as the driver makes it (cwd ``/``, no workspace volume), the supervisor with the
+    workspace as its ``--workdir``."""
+    if side == "workload":
+        changes.setdefault(
+            "document__Config", {"Env": ["PATH=/usr/bin"], "WorkingDir": working_dir}
+        )
+        changes.setdefault(
+            "document__Mounts", _workdir_mounts() if mounts is None else mounts
+        )
+    else:
+        changes.setdefault(
+            "bundle__process",
+            {
+                "user": {"uid": 1000, "gid": 1000},
+                "noNewPrivileges": True,
+                "capabilities": {"bounding": []},
+                "args": SUPERVISOR_ARGS if args is None else args,
+            },
+        )
+    return _problems(side, expected=_expected(image_working_dir="/app"), **changes)
+
+
+def test_a_working_dir_images_three_workload_mounts_are_accepted():
+    """An image whose WorkingDir is its own directory: the workload has the runtime binary
+    read-only and the channel and control volumes read-write, and no workspace volume."""
+    expected = _expected(image_working_dir="/app")
+    assert set(readback.expected_mounts("workload", expected)) == {
+        ("bind", "/opt/openshell/bin/openshell-sandbox", False),
+        ("volume", "/.openshell/channel", True),
+        ("volume", "/.openshell/channel/control", True),
+    }
+    assert (
+        readback.mount_problems(
+            "workload",
+            {"Mounts": _workdir_mounts()},
+            expected,
+            lambda path: FILES.get(str(path)),
+        )
+        == []
+    )
+    assert _workdir_side("workload") == []
+    assert _workdir_side("supervisor") == []
+    # The supervisor's mounts do not depend on the workspace.
+    assert readback.expected_mounts("supervisor", expected) == readback.expected_mounts(
+        "supervisor", _expected()
+    )
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        # The managed workspace volume the driver makes for no WorkingDir.
+        _volume("openshell-sandbox-x-workspace", "/sandbox", True),
+        _volume("openshell-sandbox-x-workspace", "/sandbox", False),
+        # A volume over the image's WorkingDir, or anywhere else.
+        _volume("openshell-sandbox-x-workspace", "/app", True),
+        _volume("another", "/app/data", True),
+        _volume("another", "/data", True),
+        _bind(RUNTIME_SOURCE, "/app", False),
+    ],
+)
+def test_a_working_dir_image_refuses_a_stray_workspace_or_any_extra_volume(extra):
+    problems = _workdir_side("workload", mounts=_workdir_mounts() + [extra])
+    assert any("mounts" in problem for problem in problems), problems
+
+
+@pytest.mark.parametrize("working_dir", ["", "/", "/sandbox", "/sandbox/"])
+def test_the_managed_workspace_is_unchanged(working_dir):
+    """An image with no WorkingDir, ``/`` or ``/sandbox``: the workspace volume at /sandbox
+    is expected as before, and the WorkingDir checks of an image's own workspace do not
+    apply."""
+    expected = _expected(image_working_dir=working_dir)
+    assert readback.expected_mounts("workload", expected) == readback.expected_mounts(
+        "workload", _expected()
+    )
+    assert ("volume", "/sandbox", True) in readback.expected_mounts("workload", expected)
+    assert _problems("workload", expected=expected) == []
+    assert _problems("supervisor", expected=expected) == []
+    # Without its volume the workload refuses.
+    problems = _problems(
+        "workload", expected=expected, document__Mounts=_workdir_mounts()
+    )
+    assert any("mounts" in problem for problem in problems), problems
+    # The managed case reads neither the workload's working directory nor the supervisor's
+    # arguments.
+    assert (
+        _problems(
+            "workload",
+            expected=expected,
+            document__Config={"Env": ["PATH=/usr/bin"], "WorkingDir": "/elsewhere"},
+        )
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "working_dir",
+    [
+        "/app",  # the image's own WorkingDir, not the driver's
+        "/sandbox",
+        "",
+        None,
+    ],
+)
+def test_a_working_dir_images_workload_runs_in_the_drivers_directory(working_dir):
+    """The driver starts the workload in ``/`` (its spec's ``work_dir``) and hands the
+    workspace to the supervisor; any other working directory refuses."""
+    problems = _workdir_side("workload", working_dir=working_dir)
+    assert any("working directory" in problem for problem in problems), problems
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        [a for a in SUPERVISOR_ARGS if a not in ("--workdir", "/app")],
+        [a.replace("/app", "/sandbox") for a in SUPERVISOR_ARGS],
+        [a.replace("/app", "/app/sub") for a in SUPERVISOR_ARGS],
+        SUPERVISOR_ARGS + ["--workdir", "/app"],
+        [SUPERVISOR_ARGS[0], "--workdir=/app", *SUPERVISOR_ARGS[3:]],
+        SUPERVISOR_ARGS + ["-w", "/tmp"],
+        SUPERVISOR_ARGS[:2],
+        ["--workdir", "/app"],
+        None,
+    ],
+)
+def test_a_working_dir_images_supervisor_must_name_it_as_the_workspace(args):
+    """The supervisor's one ``--workdir`` is the image's WorkingDir (the driver's
+    ``--workdir <workspace root>``); a missing, other, repeated or respelled one refuses."""
+    changes = {}
+    if args is None:
+        changes["bundle__process"] = {
+            "user": {"uid": 1000, "gid": 1000},
+            "noNewPrivileges": True,
+        }
+    problems = _workdir_side("supervisor", args=args, **changes)
+    assert any("workspace" in problem for problem in problems), problems
+
+
+def test_the_workspace_root_is_the_normalized_working_dir():
+    assert readback.workspace_root("") == "/sandbox"
+    assert readback.workspace_root("/") == "/sandbox"
+    assert readback.workspace_root("/app") == "/app"
+    assert readback.workspace_root("/app/") == "/app"
+    assert readback.workspace_root("/workspace/project") == "/workspace/project"
+
+
+@pytest.mark.parametrize(
+    "working_dir",
+    ["app", "//", "/app//x", "/./app", "/app/..", "/app/.", " /app", "/app ",
+     "/a\tb", "/a\x7fb", None, 7],
+)  # fmt: skip
+def test_a_working_dir_the_driver_refuses_is_refused(working_dir):
+    with pytest.raises(ReadbackMismatch):
+        readback.workspace_root(working_dir)
+    with pytest.raises(ReadbackMismatch):
+        readback.expected_mounts("workload", _expected(image_working_dir=working_dir))
+
+
+def test_the_managed_workspace_values_are_openshells():
+    """The values for which OpenShell v0.1.10 (commit 152c59d3) gives the workload its
+    workspace volume: ``resolve_oci_workspace_root`` maps an empty WorkingDir and ``/`` to
+    ``DEFAULT_WORKSPACE_ROOT``, ``/sandbox`` (crates/openshell-core/src/driver_mounts.rs:32
+    and :108-111), and the Podman driver makes the volume only for that root
+    (crates/openshell-driver-podman/src/container.rs:289-299, ``uses_managed_workspace`` and
+    ``managed_workspace_volume``). The driver's own test lists the same values, ``/sandbox/``
+    among them, and no volume for ``/workspace/project`` (container.rs:2292-2306)."""
+    assert readback.WORKSPACE_DESTINATION == "/sandbox"
+    for working_dir in ("", "/", "/sandbox", "/sandbox/"):
+        assert readback.managed_workspace(working_dir), working_dir
+    for working_dir in ("/workspace/project", "/app", "/sandbox2", "/sandbox/app", "/srv"):
+        assert not readback.managed_workspace(working_dir), working_dir
 
 
 def test_a_bind_source_is_hashed_only_as_a_regular_file(tmp_path):

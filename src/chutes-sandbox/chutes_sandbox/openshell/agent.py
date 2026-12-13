@@ -154,10 +154,12 @@ def inputs(
     seccomp_path: Path,
     run_root: Path = layout_module.RUN_ROOT,
 ) -> lifecycle.VariantInputs:
-    """The start's inputs from a validated start payload v4 (``payload._check_variant``)."""
+    """The start's inputs from a validated start payload v4 (``payload._check_variant``) and
+    the pulled image (``pull.pull_image``: its WorkingDir is the pulled image's config's)."""
     import hashlib
 
     block = payload["openshell"]
+    config = (image.get("image_config") or {}).get("config") or {}
     return lifecycle.VariantInputs(
         sandbox_id=payload["sandbox_id"],
         key=key,
@@ -169,6 +171,7 @@ def inputs(
         runtime=payload["runtime"],
         image_reference=image["reference"],
         manifest_digest=image["reference"].rsplit("@", 1)[1],
+        image_working_dir=config.get("WorkingDir", ""),
         env=payload["process"]["env"],
         mask_args=mask_args,
         graphroot=paths.root,

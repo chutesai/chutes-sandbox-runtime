@@ -28,6 +28,13 @@ difference from the variant posture refuses (``ReadbackMismatch``, ``readback_mi
 * the supervisor: the pinned supervisor image, Podman "host" network, which is the egress netns
   (its inode), the TD's user namespace, the variant role's fixed limits.
 
+The workspace follows OpenShell's rule (``workspace_root``) on the task image's WorkingDir,
+as the pulled image's config names it: an image with none, ``/`` or ``/sandbox`` has the
+driver's workspace volume at ``/sandbox``; for any other WorkingDir that directory, in the
+workload's own filesystem, is the workspace, and no volume is made. Then the workload has no
+workspace volume, its working directory is the driver's ``/`` and the supervisor's
+``--workdir`` names the image's WorkingDir.
+
 Each side's ``Readback`` is returned with ``readback_sha256``, the sha256 of the
 canonical projection of every field compared.
 """
@@ -38,6 +45,7 @@ import hashlib
 import json
 import os
 import stat
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
@@ -211,35 +219,101 @@ class Expected:
     runtime_binary_sha256: str
     relay_ca_sha256: str | None
     volume_root: Path
+    # The task image's WorkingDir from the pulled image's config ("" when it names none): it
+    # decides the workload's workspace (``workspace_root``).
+    image_working_dir: str
 
 
 # The posture's binds and the driver's volumes:
 # the workload has the runtime binary read-only from the driver's cache, the channel and
-# control volumes and its workspace volume; the supervisor the channel read-only, the control
-# volume and, for a hosted agent only, the relay CA bundle read-only (the gateway TOML's
-# ``additional_ca_bundle``). Bind mounts for users are off in the driver.
+# control volumes and, for a managed workspace only, its workspace volume; the supervisor the
+# channel read-only, the control volume and, for a hosted agent only, the relay CA bundle
+# read-only (the gateway TOML's ``additional_ca_bundle``). Bind mounts for users are off in the
+# driver.
 RUNTIME_BINARY_DESTINATION = "/opt/openshell/bin/openshell-sandbox"
 RELAY_CA_DESTINATION = "/etc/openshell/tls/additional/ca-bundle.pem"
 CHANNEL_DESTINATION = "/.openshell/channel"
 CONTROL_DESTINATION = "/.openshell/channel/control"
 WORKSPACE_DESTINATION = "/sandbox"
 MAX_BIND_FILE_BYTES = 512 * 1024**2
+# The driver starts both containers in ``/`` and names the workspace to the supervisor alone,
+# by its ``--workdir`` argument.
+DRIVER_WORKING_DIR = "/"
+WORKDIR_OPTION = "--workdir"
+
+
+def workspace_root(working_dir: Any) -> str:
+    """The workspace root OpenShell v0.1.10 resolves from an image's WorkingDir
+    (``openshell-core`` ``driver_mounts::resolve_oci_workspace_root``): ``/sandbox`` for an
+    empty WorkingDir or ``/``; otherwise the WorkingDir without its trailing ``/``, which must
+    be absolute and normalized (no surrounding whitespace, no control character, no empty, ``.``
+    or ``..`` segment). ReadbackMismatch for a WorkingDir the driver refuses; it also refuses a
+    root overlapping its reserved paths, for which no container exists to read back.
+    """
+    if not isinstance(working_dir, str):
+        raise ReadbackMismatch(f"the image's WorkingDir {working_dir!r} is not a string")
+    if working_dir in ("", "/"):
+        return WORKSPACE_DESTINATION
+    segments = working_dir.split("/")[1:]
+    if (
+        working_dir != working_dir.strip()
+        or any(unicodedata.category(char) == "Cc" for char in working_dir)
+        or not working_dir.startswith("/")
+        or "" in segments[:-1]
+        or "." in segments
+        or ".." in segments
+    ):
+        raise ReadbackMismatch(
+            f"the image's WorkingDir {working_dir!r} is not a normalized absolute path"
+        )
+    return working_dir.rstrip("/")
+
+
+def managed_workspace(working_dir: Any) -> bool:
+    """Whether the driver gives the workload its workspace volume at ``/sandbox`` (the Podman
+    driver's ``uses_managed_workspace``: the resolved root is ``/sandbox``); for any other root
+    the image's own directory is the workspace and no volume is made."""
+    return workspace_root(working_dir) == WORKSPACE_DESTINATION
+
+
+def workdir_argument(args: Any) -> str | None:
+    """The value of the one ``--workdir`` option among a process's arguments (after the
+    program); None for none, a repeated one or another spelling of it (``--workdir=``,
+    ``-w``)."""
+    if not isinstance(args, list):
+        return None
+    rest = args[1:]
+    places = [index for index, argument in enumerate(rest) if argument == WORKDIR_OPTION]
+    if len(places) != 1 or places[0] + 1 >= len(rest):
+        return None
+    if any(
+        isinstance(argument, str)
+        and (argument.startswith(WORKDIR_OPTION + "=") or argument.startswith("-w"))
+        for argument in rest
+    ):
+        return None
+    value = rest[places[0] + 1]
+    return value if isinstance(value, str) else None
 
 
 def expected_mounts(side: str, expected: Expected) -> dict:
     """``{(type, destination, rw): (source rule, sha256)}`` of one side: a ``volume`` is one of
-    the sandbox service's named volumes, a ``file`` bind's source has the given sha256.
+    the sandbox service's named volumes, a ``file`` bind's source has the given sha256. The
+    workload's workspace volume is expected only where the driver makes it
+    (``managed_workspace``).
     """
     if side == "workload":
-        return {
+        mounts = {
             ("bind", RUNTIME_BINARY_DESTINATION, False): (
                 "file",
                 expected.runtime_binary_sha256,
             ),
             ("volume", CHANNEL_DESTINATION, True): ("volume", None),
             ("volume", CONTROL_DESTINATION, True): ("volume", None),
-            ("volume", WORKSPACE_DESTINATION, True): ("volume", None),
         }
+        if managed_workspace(expected.image_working_dir):
+            mounts[("volume", WORKSPACE_DESTINATION, True)] = ("volume", None)
+        return mounts
     mounts: dict = {
         ("volume", CHANNEL_DESTINATION, False): ("volume", None),
         ("volume", CONTROL_DESTINATION, True): ("volume", None),
@@ -447,6 +521,11 @@ def check_side(
         }
         if not set(expected.tmpfs_masks) <= tmpfs:
             problems.append("tmpfs masks missing")
+        working_dir = (document.get("Config") or {}).get("WorkingDir")
+        if not managed_workspace(expected.image_working_dir) and (
+            working_dir != DRIVER_WORKING_DIR
+        ):
+            problems.append(f"working directory {working_dir!r}")
         limits = expected.workload_limits
     else:
         if fields["image_id"] != expected.supervisor_image_id:
@@ -457,6 +536,10 @@ def check_side(
             problems.append("the supervisor is not in the egress netns")
         if proc.userns != expected.host_userns_inode or proc.uid_map != HOST_UID_MAP:
             problems.append("the supervisor is not in the TD's user namespace")
+        if not managed_workspace(expected.image_working_dir):
+            workdir = workdir_argument((bundle.get("process") or {}).get("args"))
+            if workdir != workspace_root(expected.image_working_dir):
+                problems.append(f"workspace {workdir!r}")
         limits = expected.supervisor_limits
     for name in ("memory_bytes", "nano_cpus", "cpuset", "pids_limit"):
         if name in limits and fields[name] != limits[name]:

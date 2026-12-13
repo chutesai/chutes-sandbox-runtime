@@ -294,6 +294,7 @@ def _inputs(tmp_path: Path, **changes) -> lifecycle.VariantInputs:
         runtime=ss.RUNTIME_POLICIES_V2["tmpfs"],
         image_reference="10.96.0.10:5002/sandbox/task@sha256:" + "1" * 64,
         manifest_digest="sha256:" + "1" * 64,
+        image_working_dir="",
         env={"LANG": "C.UTF-8"},
         mask_args=["--security-opt=mask=/proc/bus/pci:/sys/bus/pci"],
         graphroot=tmp_path / "store/openshell/root",
@@ -684,6 +685,7 @@ def _drivers(
                 graphroot,
             )
         )
+        log.append(("read_back_workspace", expected.image_working_dir))
         return {
             "ids": {"workload": "w", "supervisor": "s"},
             "workload": v5.readback("workload", session),
@@ -1109,6 +1111,61 @@ def test_a_direct_start_names_no_relay_issuer(tmp_path, monkeypatch):
     )
     assert not state.layout.relay_ca.exists()
     assert "additional_ca_bundle" not in state.layout.gateway_toml.read_text()
+
+
+@pytest.mark.parametrize(
+    "config, working_dir",
+    [
+        ({"User": "app", "WorkingDir": "/app", "Env": ["LANG=C.UTF-8"]}, "/app"),
+        ({"User": "app", "WorkingDir": ""}, ""),
+        ({"User": "app"}, ""),
+        ({}, ""),
+    ],
+)
+def test_the_start_takes_the_working_dir_from_the_pulled_images_config(
+    tmp_path, monkeypatch, config, working_dir
+):
+    """The workspace the read-back expects follows the task image's WorkingDir as the pulled
+    image's config names it (``pull.pull_image``'s ``image_config``), never the request's."""
+    import types
+
+    seccomp = tmp_path / "workload-seccomp.json"
+    seccomp.write_text("{}")
+    payload = {
+        "sandbox_id": "0f5b5c2a-0000-4000-8000-000000000001",
+        "role": "console",
+        "openshell": _block(),
+        "egress_plan": op.derive_fence(op.compile_policy(POLICY, PROVIDERS), PLATFORM),
+        "runtime": ss.RUNTIME_POLICIES_V2["tmpfs"],
+        "process": {"user": None, "workdir": "/request", "env": {}},
+        "run_id": None,
+    }
+    image = {
+        "reference": "10.96.0.10:5002/sandbox/task@sha256:" + "1" * 64,
+        "image_config": {"config": config},
+    }
+    store = tmp_path / "store/openshell"
+    inputs = openshell_agent.inputs(
+        payload,
+        key=payload["sandbox_id"],
+        platform=PLATFORM,
+        image=image,
+        mask_args=[],
+        own_store_root=tmp_path / "store/root",
+        paths=types.SimpleNamespace(
+            root=store / "root", runroot=store / "runroot", tmpdir=store / "tmp"
+        ),
+        seccomp_path=seccomp,
+        run_root=tmp_path / "run",
+    )
+    assert inputs.image_working_dir == working_dir
+    monkeypatch.setattr(release, "check_installed", lambda bin_dir: {})
+    monkeypatch.setattr(nss, "check", lambda: None)
+    monkeypatch.setattr(telemetry, "read_process_environ", _gateway_environ(tmp_path))
+    log: list = []
+    drivers = _drivers(tmp_path, log, _session_with_plan(inputs.plan))
+    asyncio.run(lifecycle.start(inputs, drivers))
+    assert ("read_back_workspace", working_dir) in log
 
 
 def test_a_unit_environment_without_telemetry_off_refuses_before_the_gateway_starts(

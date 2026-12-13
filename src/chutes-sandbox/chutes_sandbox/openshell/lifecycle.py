@@ -115,6 +115,9 @@ class VariantInputs:
     runtime: Mapping[str, Any]
     image_reference: str
     manifest_digest: str
+    # The task image's WorkingDir as the pulled image's config names it ("" for none): the
+    # read-back's workspace rule (``readback.workspace_root``).
+    image_working_dir: str
     env: Mapping[str, str]
     mask_args: Sequence[str]
     graphroot: Path
@@ -1008,6 +1011,7 @@ async def start(inputs: VariantInputs, drivers: Drivers) -> tuple:
             else None
         ),
         volume_root=Path(inputs.graphroot) / "volumes",
+        image_working_dir=inputs.image_working_dir,
     )
     result = await drivers.read_back(
         drivers.service,
