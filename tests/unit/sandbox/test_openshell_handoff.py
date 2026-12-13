@@ -68,8 +68,44 @@ def created_document(arguments) -> dict:
     }
 
 
+TASK_IMAGE = "3" * 64
+# The workload's mounts as the driver makes them: the runtime binary, the two channel volumes
+# and, for an image without a WorkingDir of its own, the workspace volume.
+CHANNEL_MOUNTS = [
+    {
+        "Type": "bind",
+        "Source": "/run/x/openshell-sandbox",
+        "Destination": "/opt/openshell/bin/openshell-sandbox",
+    },
+    {
+        "Type": "volume",
+        "Name": "openshell-sandbox-x-channel",
+        "Destination": "/.openshell/channel",
+    },
+    {
+        "Type": "volume",
+        "Name": "openshell-sandbox-x-control",
+        "Destination": "/.openshell/channel/control",
+    },
+]
+WORKSPACE_MOUNT = {
+    "Type": "volume",
+    "Name": "openshell-sandbox-x-workspace",
+    "Destination": "/sandbox",
+}
+
+
 class FakePodman:
-    def __init__(self, name, log, fail=None, ulimits=None, created=None):
+    def __init__(
+        self,
+        name,
+        log,
+        fail=None,
+        ulimits=None,
+        created=None,
+        working_dir="",
+        mounts=None,
+    ):
         self.name, self.log, self.fail = name, log, fail
         # the grader's HostConfig.Ulimits as podman 5.7 reads --ulimit=core=0:-1 back
         self.ulimits = (
@@ -79,6 +115,10 @@ class FakePodman:
         # sandboxd's own store: the grader as its create made it (``created`` edits it)
         self.created_edit = created
         self.created = None
+        # the task image's config WorkingDir (None: the config names none) and the
+        # workload's mounts
+        self.working_dir = working_dir
+        self.mounts = [WORKSPACE_MOUNT] if mounts is None else mounts
 
     def _ulimits(self) -> list:
         # podman 5.7's start adds its own NOFILE and NPROC to the spec, so a started container's
@@ -104,18 +144,20 @@ class FakePodman:
             document = json.loads(json.dumps(self.created))
             document["HostConfig"]["Ulimits"] = self._ulimits()
             return Result(stdout=json.dumps([document]).encode())
+        if arguments[:2] == ("image", "inspect"):
+            config = {"User": "app"}
+            if self.working_dir is not None:
+                config["WorkingDir"] = self.working_dir
+            return Result(
+                stdout=json.dumps([{"Id": arguments[2], "Config": config}]).encode()
+            )
         if arguments[:2] == ("container", "inspect"):
             return Result(
                 stdout=json.dumps(
                     [
                         {
-                            "Mounts": [
-                                {
-                                    "Type": "volume",
-                                    "Name": "openshell-sandbox-x-workspace",
-                                    "Destination": "/sandbox",
-                                }
-                            ],
+                            "Image": TASK_IMAGE,
+                            "Mounts": self.mounts,
                             "Config": {
                                 "Labels": {
                                     "openshell.ai/sandbox-id": "x",
@@ -148,7 +190,16 @@ class FakePodman:
 
 
 def _context(
-    tmp_path, log, built, fail=None, ulimits=None, created=None, protect=None, **posture
+    tmp_path,
+    log,
+    built,
+    fail=None,
+    ulimits=None,
+    created=None,
+    protect=None,
+    store=None,
+    own=None,
+    **posture,
 ):
     stopped_units = []
 
@@ -173,8 +224,9 @@ def _context(
         sandbox_id=built["session"]["sandbox_id"],
         stop_pair=stop_pair,
         stop_unit=stop_unit,
-        store=FakePodman("store", log, fail),
-        own=FakePodman(
+        store=store or FakePodman("store", log, fail),
+        own=own
+        or FakePodman(
             "own",
             log,
             fail if fail in ("load", "create", "start") else None,
@@ -588,3 +640,253 @@ def test_the_handoff_context_requires_the_init_protection():
             own=None, workload_container="w", scratch=Path("/run/x"), runtime=RUNTIME,
             masks=MASKS, read_back=None,
         )  # fmt: skip
+
+
+# The workspace of an image whose WorkingDir is its own directory --------------------------------
+
+
+class TreePodman(FakePodman):
+    """A store whose workload filesystem is a tree of files: the task image's (``image``)
+    and the container's writable layer (``layer``: a path's new content, or None where the
+    agent removed it). ``diff`` lists the layer as podman does (``A``, ``C``, ``D``),
+    ``commit`` applies it over the image's files and ``save`` writes the result to the
+    archive; another store's ``load`` reads that archive, and its ``create`` makes the
+    grader's filesystem of the loaded image."""
+
+    def __init__(self, name, log, *, image=None, layer=None, **kwargs):
+        super().__init__(name, log, **kwargs)
+        self.image = dict(image or {})
+        self.layer = dict(layer or {})
+        self.committed = None
+        self.archive = None
+        self.loaded = None
+        self.grader_tree = None
+
+    async def run(self, *arguments, timeout=None):
+        if arguments[0] == "diff":
+            self.log.append((self.name, arguments))
+            parents = sorted({path.rsplit("/", 1)[0] for path in self.layer})
+            lines = [f"C {parent}" for parent in parents]
+            for path, content in sorted(self.layer.items()):
+                code = "D" if content is None else "C" if path in self.image else "A"
+                lines.append(f"{code} {path}")
+            return Result(stdout=("\n".join(lines) + "\n").encode())
+        if arguments[0] == "commit":
+            tree = dict(self.image)
+            for path, content in self.layer.items():
+                if content is None:
+                    tree.pop(path, None)
+                else:
+                    tree[path] = content
+            self.committed = tree
+        if arguments[0] == "save":
+            self.log.append((self.name, arguments))
+            target = next(a for a in arguments if a.startswith("--output="))[9:]
+            self.archive = json.dumps(self.committed, sort_keys=True).encode()
+            Path(target).write_bytes(self.archive)
+            return Result()
+        if arguments[0] == "load":
+            source = next(a for a in arguments if a.startswith("--input="))[8:]
+            self.loaded = json.loads(Path(source).read_bytes())
+        result = await super().run(*arguments, timeout=timeout)
+        if arguments[0] == "create" and result.rc == 0:
+            self.grader_tree = dict(self.loaded)
+        return result
+
+
+TASK_FILES = {
+    "/app/keep.txt": "kept",
+    "/app/change.txt": "before",
+    "/app/remove.txt": "removed by the agent",
+    "/etc/hostname": "task",
+}
+AGENT_LAYER = {
+    "/app/change.txt": "after",
+    "/app/new.txt": "new",
+    "/app/remove.txt": None,
+    "/tmp/agent-tmp.txt": "tmp",
+}
+
+
+def test_a_working_dir_images_handoff_carries_the_agents_changes_and_removals(tmp_path):
+    """An image whose WorkingDir, /app, is its workspace: no volume is exported, created or
+    imported; the committed image, saved and loaded into sandboxd's store, is the grader's
+    filesystem, so a file the agent changed under /app reads back changed there and one it
+    removed is gone; the grader runs in /app. The WorkingDir is the task image's config's,
+    read on sandboxd's own store."""
+    built = v5.variant_session("agent")
+    log: list = []
+    store = TreePodman(
+        "store", log, image=TASK_FILES, layer=AGENT_LAYER, mounts=CHANNEL_MOUNTS
+    )
+    own = TreePodman("own", log, working_dir="/app")
+    outcome = asyncio.run(
+        handoff.run_handoff(_context(tmp_path, log, built, store=store, own=own))
+    )
+    assert outcome["status"] == "completed", outcome
+    ss._grade_handoff_ok(
+        {"stage": "outcome", "data": outcome}, built["session"], "grade_handoff"
+    )
+    assert own.grader_tree == {
+        "/app/keep.txt": "kept",
+        "/app/change.txt": "after",
+        "/app/new.txt": "new",
+        "/etc/hostname": "task",
+        "/tmp/agent-tmp.txt": "tmp",
+    }
+    assert "/app/remove.txt" not in own.grader_tree
+    # The diff names the change and the removal.
+    diff = sorted(
+        ["C /app", "C /tmp", "C /app/change.txt", "A /app/new.txt", "D /app/remove.txt",
+         "A /tmp/agent-tmp.txt"]
+    )  # fmt: skip
+    assert outcome["diff_entries"] == len(diff)
+    assert outcome["diff_sha256"] == ss.sha256_hex(("\n".join(diff) + "\n").encode())
+    assert ("own", ("image", "inspect", TASK_IMAGE)) in log
+    assert not any(
+        arguments[0] == "volume" for name, arguments in log if name in ("store", "own")
+    )
+    (create,) = [
+        arguments
+        for name, arguments in log
+        if name == "own" and arguments[0] == "create"
+    ]
+    assert "--workdir=/app" in create
+    assert not any(argument.startswith("--mount=type=volume") for argument in create)
+    # Without a volume, the committed image's archive carries the workspace.
+    assert outcome["workspace_sha256"] == ss.sha256_hex(store.archive)
+    assert not (tmp_path / "handoff" / "grade-image.tar").exists()
+
+
+def test_a_managed_workspace_is_still_exported_and_imported(tmp_path):
+    built = v5.variant_session("agent")
+    log: list = []
+    outcome = asyncio.run(handoff.run_handoff(_context(tmp_path, log, built)))
+    assert outcome["status"] == "completed", outcome
+    commands = [arguments[:2] for name, arguments in log if name in ("store", "own")]
+    assert ("volume", "export") in commands
+    assert ("volume", "create") in commands and ("volume", "import") in commands
+    (create,) = [
+        arguments
+        for name, arguments in log
+        if name == "own" and arguments[0] == "create"
+    ]
+    assert "--workdir=/sandbox" in create
+    assert (
+        f"--mount=type=volume,source={handoff.GRADE_VOLUME.format(key=KEY)},"
+        "destination=/sandbox"
+    ) in create
+    assert outcome["workspace_sha256"] == ss.sha256_hex(b"workspace tar")
+
+
+@pytest.mark.parametrize(
+    "working_dir, mounts, workspace",
+    [
+        ("", [WORKSPACE_MOUNT], ("openshell-sandbox-x-workspace", "/sandbox")),
+        ("/", CHANNEL_MOUNTS + [WORKSPACE_MOUNT], ("openshell-sandbox-x-workspace", "/sandbox")),
+        ("/sandbox", [WORKSPACE_MOUNT], ("openshell-sandbox-x-workspace", "/sandbox")),
+        ("/app", CHANNEL_MOUNTS, (None, "/app")),
+        ("/app/", CHANNEL_MOUNTS, (None, "/app")),
+        ("/workspace/project", [], (None, "/workspace/project")),
+    ],
+)  # fmt: skip
+def test_the_workspace_follows_the_images_working_dir(working_dir, mounts, workspace):
+    assert handoff.workspace_of({"Mounts": mounts}, working_dir) == workspace
+
+
+@pytest.mark.parametrize(
+    "working_dir, mounts",
+    [
+        # A managed workspace without its volume, or with two.
+        ("", CHANNEL_MOUNTS),
+        ("/sandbox", [WORKSPACE_MOUNT, dict(WORKSPACE_MOUNT, Name="y-workspace")]),
+        # A WorkingDir image with a workspace volume anywhere.
+        ("/app", CHANNEL_MOUNTS + [WORKSPACE_MOUNT]),
+        ("/app", CHANNEL_MOUNTS + [dict(WORKSPACE_MOUNT, Destination="/app")]),
+        # A WorkingDir image with any mount at, over or under its WorkingDir.
+        ("/app", CHANNEL_MOUNTS + [{"Type": "volume", "Name": "v", "Destination": "/app"}]),
+        ("/app", CHANNEL_MOUNTS + [{"Type": "volume", "Name": "v", "Destination": "/app/data"}]),
+        ("/app/src", CHANNEL_MOUNTS + [{"Type": "bind", "Source": "/x", "Destination": "/app"}]),
+        ("/app", CHANNEL_MOUNTS + [{"Type": "bind", "Source": "/x", "Destination": "/"}]),
+        ("/app", CHANNEL_MOUNTS + [{"Type": "tmpfs", "Destination": None}]),
+        # A WorkingDir the driver refuses.
+        ("app", CHANNEL_MOUNTS),
+        ("/app/../etc", CHANNEL_MOUNTS),
+        (None, CHANNEL_MOUNTS),
+    ],
+)  # fmt: skip
+def test_a_workspace_off_the_images_rule_fails_the_handoff(working_dir, mounts):
+    with pytest.raises(handoff.HandoffFailed) as refused:
+        handoff.workspace_of({"Mounts": mounts}, working_dir)
+    assert refused.value.code == "grade_handoff_failed"
+
+
+def test_a_mount_beside_the_working_dir_is_not_over_it():
+    mounts = CHANNEL_MOUNTS + [
+        {"Type": "volume", "Name": "v", "Destination": "/application"},
+        {"Type": "volume", "Name": "w", "Destination": "/ap"},
+    ]
+    assert handoff.workspace_of({"Mounts": mounts}, "/app") == (None, "/app")
+
+
+@pytest.mark.parametrize(
+    "store_mounts, own_kwargs",
+    [
+        # The image's config cannot be read on sandboxd's store.
+        (CHANNEL_MOUNTS, {"working_dir": "/app", "fail": "image"}),
+        # A WorkingDir image whose workload still has the workspace volume.
+        (CHANNEL_MOUNTS + [WORKSPACE_MOUNT], {"working_dir": "/app"}),
+        # An image without a WorkingDir whose workload has no workspace volume.
+        (CHANNEL_MOUNTS, {"working_dir": ""}),
+    ],
+)
+def test_a_handoff_whose_workspace_cannot_be_settled_fails_before_the_commit(
+    tmp_path, store_mounts, own_kwargs
+):
+    built = v5.variant_session("agent")
+    log: list = []
+    store = FakePodman("store", log, mounts=store_mounts)
+    own = FakePodman("own", log, **own_kwargs)
+    outcome = asyncio.run(
+        handoff.run_handoff(_context(tmp_path, log, built, store=store, own=own))
+    )
+    assert outcome["status"] == "failed"
+    assert outcome["error_code"] == "grade_handoff_failed"
+    assert not any(arguments[0] == "commit" for name, arguments in log)
+    ss._grade_handoff_ok(
+        {"stage": "outcome", "data": outcome}, built["session"], "grade_handoff"
+    )
+
+
+def test_a_workload_without_an_image_fails_the_handoff(tmp_path):
+    built = v5.variant_session("agent")
+    log: list = []
+
+    class NoImage(FakePodman):
+        async def run(self, *arguments, timeout=None):
+            result = await super().run(*arguments, timeout=timeout)
+            if arguments[:2] == ("container", "inspect"):
+                (document,) = json.loads(result.stdout)
+                document.pop("Image")
+                return Result(stdout=json.dumps([document]).encode())
+            return result
+
+    outcome = asyncio.run(
+        handoff.run_handoff(
+            _context(tmp_path, log, built, store=NoImage("store", log))
+        )
+    )
+    assert outcome["status"] == "failed"
+    assert not any(name == "own" for name, arguments in log)
+
+
+def test_the_grader_of_a_working_dir_image_has_no_volume_and_works_there():
+    arguments = handoff.grader_create_arguments(
+        KEY, "s-id", "localhost/chutes-openshell/grade:k", RUNTIME, MASKS,
+        volume=None, workspace="/app", clear_labels=[],
+    )  # fmt: skip
+    standard.check_arguments(arguments)
+    assert "--workdir=/app" in arguments
+    assert not any(argument.startswith("--mount=type=volume") for argument in arguments)
+    assert arguments.count(standard.RUNC_INIT_BIND) == 1
+    assert handoff.grader_init_problems(created_document(arguments)) == []

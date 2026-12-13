@@ -8,16 +8,23 @@ Triggered by the egress advance to ``grading`` on a hosted agent sandbox, and re
    runs;
 2. read the workload container's filesystem diff and commit it to an image in the service's own
    store (directly, the service being stopped: ``StorePodman``, which names the service's
-   additional image stores), and export its workspace volume;
+   additional image stores), and export its workspace volume when it has one. The workspace
+   follows OpenShell's rule on the task image's WorkingDir (``workspace_of``, read from the
+   image's config in sandboxd's own store, where the pull put it): an image with none, ``/``
+   or ``/sandbox`` has the driver's workspace volume; for any other WorkingDir that directory
+   is the workspace, in the workload's own filesystem, so the agent's changes there (files
+   written, changed and removed) are in that diff and the committed image, and there is no
+   volume;
 3. move the image into **sandboxd's own** store (``podman save`` / ``podman load``; a grader made
    through the OpenShell-managed service is stopped by the driver's reconciliation, because the
-   committed image carries ``openshell.ai/*`` labels) and import the workspace into
-   a volume there, its root owned by the grader's root (host 200000);
+   committed image carries ``openshell.ai/*`` labels) and import the workspace, when it has a
+   volume, into a volume there, its root owned by the grader's root (host 200000);
 4. create the grader there as ``sbx-<sandbox id>``, so every later exec, process and file
    operation acts on it as on a standard sandbox: root, our ten capabilities, our seccomp profile,
    no-new-privileges, the egress netns of the grading phase, the uid map ``0:200000:65536`` (the
    agent's files, host uid 201000, are the grader's uid 1000, so root can chown them), the
-   workspace at its path, the image's ``openshell.ai/*`` labels cleared, and the standard
+   workspace at its path and as its working directory, the image's ``openshell.ai/*`` labels
+   cleared, and the standard
    workload's init as its PID 1 (``container.RUNC_INIT_BIND``, ``--entrypoint=/.chutes-init/sh``,
    ``container.RUNC_INIT_COMMAND``: the measured static busybox's shell running the idle sleep as
    its child), so every process the grading re-parents to PID 1 is reaped;
@@ -30,8 +37,9 @@ Triggered by the egress advance to ``grading`` on a hosted agent sandbox, and re
    PID 1, which would end the container and every later exec; a failure fails the handoff.
 
 The outcome names what was stopped, the diff's sha256 and entry count, the workspace tar's
-sha256, the grader image id and the grader's read-back. A failure at any step is a ``failed``
-outcome with its code, and the advance is refused (``grade_handoff_failed``).
+sha256 (for a workspace without a volume, the sha256 of the committed image's archive, which
+carries it), the grader image id and the grader's read-back. A failure at any step is a
+``failed`` outcome with its code, and the advance is refused (``grade_handoff_failed``).
 """
 
 from __future__ import annotations
@@ -44,8 +52,10 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
 from .. import container as standard
+from ..errors import ReadbackMismatch
 from ..network import netns_name
 from . import layout as layout_module
+from . import readback
 
 logger = logging.getLogger("chutes_sandbox.openshell.handoff")
 
@@ -97,12 +107,13 @@ def grader_create_arguments(
     runtime: Mapping[str, Any],
     masks: Sequence[str],
     *,
-    volume: str,
+    volume: str | None,
     workspace: str,
     clear_labels: Sequence[str],
 ) -> list:
-    """The grader's ``podman create`` (the standard posture, root, the workspace volume and the
-    standard workload's init as PID 1)."""
+    """The grader's ``podman create`` (the standard posture, root, the workspace volume when the
+    workspace has one, the workspace as its working directory and the standard workload's init
+    as PID 1)."""
     from ..resources import CPUSET, container_resource_args
 
     arguments = [
@@ -127,7 +138,11 @@ def grader_create_arguments(
             f"--mount=type=bind,source={source},destination={destination},ro=true"
             for source, destination in standard.CONSTANT_BINDS
         ),
-        f"--mount=type=volume,source={volume},destination={workspace}",
+        *(
+            [f"--mount=type=volume,source={volume},destination={workspace}"]
+            if volume is not None
+            else []
+        ),
         # The standard workload's init: the measured busybox read-only at /.chutes-init/sh
         # (``container.check_arguments`` admits exactly this one init bind).
         standard.RUNC_INIT_BIND,
@@ -272,20 +287,73 @@ async def _inspect(podman, container: str) -> dict:
     return document
 
 
-def workspace_of(document: Mapping[str, Any]) -> tuple:
-    """``(volume, destination)`` of the workload's workspace volume (the driver's
-    ``openshell-sandbox-<id>-workspace``)."""
+async def image_working_dir(podman, image: Any) -> Any:
+    """The WorkingDir of the workload's image (its id, the inspect's ``Image``) as the image's
+    own config names it, ``""`` for none: ``podman image inspect`` on sandboxd's own store,
+    where the pull put the task image."""
+    if not isinstance(image, str) or not image:
+        raise HandoffFailed("grade_handoff_failed", f"the workload's image is {image!r}")
+    result = _ok(
+        await podman.run("image", "inspect", image, timeout=60), "image inspect"
+    )
+    try:
+        (document,) = json.loads(result.stdout)
+        return (document.get("Config") or {}).get("WorkingDir", "")
+    except (ValueError, TypeError, AttributeError):
+        raise HandoffFailed(
+            "grade_handoff_failed", "podman image inspect returned no single image"
+        ) from None
+
+
+def _overlaps(destination: Any, root: str) -> bool:
+    """Whether a mount's destination is ``root``, under it or over it (one that is not a
+    string counts as over it)."""
+    if not isinstance(destination, str):
+        return True
+    destination = destination.rstrip("/")
+    return (
+        destination == root
+        or destination.startswith(root + "/")
+        or root.startswith(destination + "/")
+    )
+
+
+def workspace_of(document: Mapping[str, Any], working_dir: Any) -> tuple:
+    """``(volume, destination)`` of the workload's workspace under OpenShell's rule on its
+    image's WorkingDir (``readback.managed_workspace``). A managed workspace is its one
+    workspace volume (the driver's ``openshell-sandbox-<id>-workspace``). Otherwise the
+    WorkingDir is the workspace, in the workload's own filesystem: ``(None, WorkingDir)``,
+    and only while the workload has no workspace volume and no mount at, over or under that
+    directory (whose files would not be in the container's diff)."""
+    try:
+        managed = readback.managed_workspace(working_dir)
+        root = readback.workspace_root(working_dir)
+    except ReadbackMismatch as exc:
+        raise HandoffFailed("grade_handoff_failed", str(exc)) from None
     found = [
         (mount.get("Name"), mount.get("Destination"))
         for mount in document.get("Mounts") or []
         if mount.get("Type") == "volume"
         and str(mount.get("Name", "")).endswith(WORKSPACE_SUFFIX)
     ]
-    if len(found) != 1 or not found[0][1]:
+    if managed:
+        if len(found) != 1 or not found[0][1]:
+            raise HandoffFailed(
+                "grade_handoff_failed", f"the workspace volume is {found!r}"
+            )
+        return found[0]
+    covering = [
+        mount.get("Destination")
+        for mount in document.get("Mounts") or []
+        if _overlaps(mount.get("Destination"), root)
+    ]
+    if found or covering:
         raise HandoffFailed(
-            "grade_handoff_failed", f"the workspace volume is {found!r}"
+            "grade_handoff_failed",
+            f"the workspace is the image's WorkingDir {root}, yet the workload has "
+            f"workspace volumes {found!r} and mounts {covering!r} over it",
         )
-    return found[0]
+    return None, root
 
 
 def sha256_file(path: Path) -> str:
@@ -318,7 +386,9 @@ async def run_handoff(context: HandoffContext) -> dict:
         context.stopped.append("podman-service")
         store, own, key = context.store, context.own, context.key
         document = await _inspect(store, context.workload_container)
-        volume, workspace = workspace_of(document)
+        volume, workspace = workspace_of(
+            document, await image_working_dir(own, document.get("Image"))
+        )
         diff = _ok(
             await store.run("diff", context.workload_container, timeout=120),
             "podman diff",
@@ -350,35 +420,38 @@ async def run_handoff(context: HandoffContext) -> dict:
             ),
             "podman save",
         )
-        _ok(
-            await store.run(
-                "volume", "export", f"--output={workspace_tar}", volume, timeout=600
-            ),
-            "volume export",
-        )
+        if volume is not None:
+            _ok(
+                await store.run(
+                    "volume", "export", f"--output={workspace_tar}", volume, timeout=600
+                ),
+                "volume export",
+            )
         _ok(await own.run("load", f"--input={archive}", timeout=600), "podman load")
-        grade_volume = GRADE_VOLUME.format(key=key)
-        # The volume's root owned by the grader's root (podman 5.7 makes a plain
-        # local volume's root host root's, which the grader's user namespace does not map, and
-        # ``volume import`` keeps it): the grader can write in its workspace. Its files keep
-        # their owners (the agent's, the grader's uid 1000).
-        uid, gid = grader_root_ids()
-        _ok(
-            await own.run(
-                "volume",
-                "create",
-                f"--opt=o=uid={uid},gid={gid}",
-                grade_volume,
-                timeout=60,
-            ),
-            "volume create",
-        )
-        _ok(
-            await own.run(
-                "volume", "import", grade_volume, str(workspace_tar), timeout=600
-            ),
-            "volume import",
-        )
+        grade_volume = None
+        if volume is not None:
+            grade_volume = GRADE_VOLUME.format(key=key)
+            # The volume's root owned by the grader's root (podman 5.7 makes a plain
+            # local volume's root host root's, which the grader's user namespace does not map,
+            # and ``volume import`` keeps it): the grader can write in its workspace. Its files
+            # keep their owners (the agent's, the grader's uid 1000).
+            uid, gid = grader_root_ids()
+            _ok(
+                await own.run(
+                    "volume",
+                    "create",
+                    f"--opt=o=uid={uid},gid={gid}",
+                    grade_volume,
+                    timeout=60,
+                ),
+                "volume create",
+            )
+            _ok(
+                await own.run(
+                    "volume", "import", grade_volume, str(workspace_tar), timeout=600
+                ),
+                "volume import",
+            )
         labels = [
             name
             for name in ((document.get("Config") or {}).get("Labels") or {})
@@ -427,7 +500,10 @@ async def run_handoff(context: HandoffContext) -> dict:
                 "grader_posture": posture,
                 "image_id": image_id,
                 "status": "completed",
-                "workspace_sha256": sha256_file(workspace_tar),
+                # Without a volume, the committed image's archive carries the workspace.
+                "workspace_sha256": sha256_file(
+                    workspace_tar if volume is not None else archive
+                ),
             }
         )
         for path in (archive, workspace_tar):
