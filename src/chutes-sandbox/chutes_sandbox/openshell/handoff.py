@@ -36,10 +36,13 @@ Triggered by the egress advance to ``grading`` on a hosted agent sandbox, and re
    workload's begin does), so an OOM in the grading ends a grading process and not the grader's
    PID 1, which would end the container and every later exec; a failure fails the handoff.
 
-The outcome names what was stopped, the diff's sha256 and entry count, the workspace tar's
-sha256 (for a workspace without a volume, the sha256 of the committed image's archive, which
-carries it), the grader image id and the grader's read-back. A failure at any step is a
-``failed`` outcome with its code, and the advance is refused (``grade_handoff_failed``).
+The outcome names what was stopped, the diff's sha256 and entry count, ``workspace_sha256``,
+the grader image id and the grader's read-back. ``workspace_sha256`` is the sha256 of what
+carries the workspace to the grader: for a managed workspace, the tar of its exported volume
+(``grade-workspace.tar``); for an image whose WorkingDir is its workspace, the archive of the
+committed grade image (``grade-image.tar``, the ``podman save`` of step 3). A failure at any
+step is a ``failed`` outcome with its code, and the advance is refused
+(``grade_handoff_failed``).
 """
 
 from __future__ import annotations
@@ -366,7 +369,10 @@ def sha256_file(path: Path) -> str:
 
 async def run_handoff(context: HandoffContext) -> dict:
     """The handoff's outcome data (the ``grade_handoff`` outcome); raises nothing: a
-    failure is a ``failed`` outcome naming what had been stopped."""
+    failure is a ``failed`` outcome naming what had been stopped. A completed outcome's
+    ``workspace_sha256`` is the sha256 of the exported workspace volume's tar for a managed
+    workspace, and of the committed grade image's archive for an image whose WorkingDir is its
+    workspace (the module docstring)."""
     outcome: dict[str, Any] = {
         "diff_entries": None,
         "diff_sha256": None,
@@ -500,7 +506,8 @@ async def run_handoff(context: HandoffContext) -> dict:
                 "grader_posture": posture,
                 "image_id": image_id,
                 "status": "completed",
-                # Without a volume, the committed image's archive carries the workspace.
+                # The volume's tar for a managed workspace; without a volume, the committed
+                # image's archive, which carries the workspace.
                 "workspace_sha256": sha256_file(
                     workspace_tar if volume is not None else archive
                 ),

@@ -247,8 +247,12 @@ def workspace_root(working_dir: Any) -> str:
     (``openshell-core`` ``driver_mounts::resolve_oci_workspace_root``): ``/sandbox`` for an
     empty WorkingDir or ``/``; otherwise the WorkingDir without its trailing ``/``, which must
     be absolute and normalized (no surrounding whitespace, no control character, no empty, ``.``
-    or ``..`` segment). ReadbackMismatch for a WorkingDir the driver refuses; it also refuses a
-    root overlapping its reserved paths, for which no container exists to read back.
+    or ``..`` segment). ReadbackMismatch for a WorkingDir that is not a string or not of that
+    form. The driver also refuses a root at, under or over one of its reserved paths (among
+    them ``/proc``, ``/sys``, ``/dev``, ``/.openshell``, ``/opt/openshell``, ``/etc/openshell``
+    and ``/run/openshell``, so ``/etc``, ``/opt`` and ``/run`` themselves too). That check is
+    not repeated here: the driver makes it before any container exists, so no such workload
+    reaches the read-back.
     """
     if not isinstance(working_dir, str):
         raise ReadbackMismatch(f"the image's WorkingDir {working_dir!r} is not a string")
